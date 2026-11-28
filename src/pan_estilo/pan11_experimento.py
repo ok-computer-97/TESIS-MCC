@@ -39,7 +39,7 @@ PUBLICADOS = [
     ("Kestemont et al.", "no supervisado", 0.17, 0.11, 0.43, 1.03),
     ("Akiva", "no supervisado", 0.08, 0.07, 0.13, 1.05),
     ("Rao et al.", "no supervisado", 0.07, 0.08, 0.11, 1.48),
-    ("Bensalem et al. 2014, cuadro 2 (el resumen dice 0.2666)", "supervisado", 0.28, 0.22, 0.50,
+    ("Bensalem et al. 2014, cuadro 2", "supervisado", 0.28, 0.22, 0.50,
      1.13),
 ]  # fmt: skip
 

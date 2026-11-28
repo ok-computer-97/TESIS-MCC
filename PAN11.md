@@ -82,7 +82,7 @@ y entrenar; los sistemas y las rejillas no cambian.
 |---|---|---|---|---|---|
 | Oberreuter et al., 2011 (publicado) | no sup. | 0.33 | 0.31 | 0.34 | 1.00 |
 | **supervisado** (este proyecto) | sup. | **0.292** [0.282, 0.303] | 0.347 | 0.325 | 1.22 |
-| Bensalem et al., 2014 (publicado; resumen: 0.2666) | sup. | 0.28 | 0.22 | 0.50 | 1.13 |
+| Bensalem et al., 2014 (publicado) | sup. | 0.28 | 0.22 | 0.50 | 1.13 |
 | **propuesta** (este proyecto) | no sup.* | **0.238** [0.226, 0.249] | 0.262 | 0.235 | 1.06 |
 | Stamatatos 2009 (publicado) | no sup. | 0.19 | 0.14 | 0.41 | 1.21 |
 | stamatatos_2009 (reimplementado) | no sup. | 0.174 | 0.148 | 0.430 | 1.41 |
@@ -124,3 +124,6 @@ granularidad: su F1 (≈ 0.10 y ≈ 0.09) tampoco supera ese valor, y la precisi
 **Diagnóstico** (optimista: ajustado y medido en los mismos documentos): mejor plagdet por
 señales, car 0.242; car+pos+func+punt+mascara 0.241; car+pos+func+punt 0.240; car+func+punt
 0.233; todas 0.225.
+
+> Corrección (2026-11-28): se retiró de la fila de Bensalem et al. una cifra atribuida al resumen
+> que no figura en el artículo consultado. El valor del cuadro 2 (0.28) no cambia.

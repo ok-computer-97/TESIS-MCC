@@ -26,7 +26,7 @@
 | Kestemont et al. | no supervisado | 0.170 | 0.110 | 0.430 | 1.030 |
 | Akiva | no supervisado | 0.080 | 0.070 | 0.130 | 1.050 |
 | Rao et al. | no supervisado | 0.070 | 0.080 | 0.110 | 1.480 |
-| Bensalem et al. 2014, cuadro 2 (el resumen dice 0.2666) | supervisado | 0.280 | 0.220 | 0.500 | 1.130 |
+| Bensalem et al. 2014, cuadro 2 | supervisado | 0.280 | 0.220 | 0.500 | 1.130 |
 
 ## Contrastes (diferencia de plagdet, IC 95 %)
 
