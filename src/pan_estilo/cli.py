@@ -45,6 +45,14 @@ def _argumentos() -> argparse.Namespace:
     pan.add_argument("--prueba", type=int, default=0, help="N documentos; solo comprueba ejecución")
     pan.add_argument("--verificar", default="", help="run_id a reproducir")
 
+    p10 = sub.add_parser("pan10", help="Desarrollo en PAN-PC-10 (PAN10.md)")
+    p10.add_argument("--prueba", type=int, default=0, help="N documentos; solo comprueba ejecución")
+
+    fin = sub.add_parser("pan10-final", help="Evaluación única en PAN-PC-11 (PAN10.md)")
+    fin.add_argument("--desde", required=True, help="run_id del desarrollo en PAN-PC-10")
+    fin.add_argument("--prueba", type=int, default=0)
+    fin.add_argument("--verificar", default="", help="run_id a reproducir")
+
     sub.add_parser("pan11-complemento", help="Corrección por oración y diagnóstico")
 
     sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
@@ -119,6 +127,16 @@ def main() -> None:
         from .pan11_experimento import ejecutar_pan11
 
         destino = ejecutar_pan11(Parametros(), a.prueba, a.verificar)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "pan10":
+        from .pan10_experimento import desarrollar
+
+        destino = desarrollar(Parametros(), a.prueba)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "pan10-final":
+        from .pan10_experimento import evaluar_final
+
+        destino = evaluar_final(Parametros(), a.desde, a.prueba, a.verificar)
         print(f"\nListo. Revisa {destino / 'reporte.md'}")
     elif a.comando == "pan11-complemento":
         from .pan11_complemento import ejecutar_complemento
