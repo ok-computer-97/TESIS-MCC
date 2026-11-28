@@ -1,0 +1,149 @@
+"""Línea de comandos: `uv run pan-estilo <comando>`."""
+
+import argparse
+from pathlib import Path
+
+from .config import DIR_SALIDAS, NIVELES, Parametros
+
+
+def _argumentos() -> argparse.Namespace:
+    p = Parametros()
+    parser = argparse.ArgumentParser(prog="pan-estilo", description=__doc__)
+    sub = parser.add_subparsers(dest="comando", required=True)
+    sub.add_parser("descargar", help="Descarga y verifica el dataset")
+
+    ev = sub.add_parser("evaluar", help="Ejecuta el experimento y genera los outputs")
+    ev.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
+    ev.add_argument("--docs-entrenamiento", type=int, default=p.docs_entrenamiento)
+    ev.add_argument("--docs-ajuste", type=int, default=p.docs_ajuste)
+    ev.add_argument("--docs-validacion", type=int, default=p.docs_validacion, help="0 = todos")
+    ev.add_argument("--bootstrap", type=int, default=p.replicas_bootstrap)
+    ev.add_argument("--procesos", type=int, default=p.procesos)
+    ev.add_argument("--semilla", type=int, default=p.semilla)
+    ev.add_argument("--salida", type=Path, default=DIR_SALIDAS)
+
+    pro = sub.add_parser("propuesta", help="Evalúa la propuesta de PROPUESTA.md")
+    pro.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
+    pro.add_argument("--docs-ajuste", type=int, default=p.docs_ajuste)
+    pro.add_argument("--docs-validacion", type=int, default=p.docs_validacion, help="0 = todos")
+    pro.add_argument("--bootstrap", type=int, default=p.replicas_bootstrap)
+    pro.add_argument("--salida", type=Path, default=DIR_SALIDAS / "propuesta")
+
+    v2 = sub.add_parser("propuesta-v2", help="Evalúa la propuesta de PROPUESTA_v2.md")
+    v2.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
+    v2.add_argument("--prueba", type=int, default=0, help="N documentos; no toca la reserva")
+    v2.add_argument("--salida", type=Path, default=DIR_SALIDAS / "propuesta_v2")
+
+    su = sub.add_parser("supervisado", help="Experimento de SUPERVISADO.md")
+    su.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
+    su.add_argument(
+        "--prueba", type=int, default=0, help="N documentos; no toca la partición final"
+    )
+    su.add_argument("--verificar", default="", help="run_id a reproducir")
+
+    pan = sub.add_parser("pan11", help="Experimento de PAN11.md")
+    pan.add_argument("--prueba", type=int, default=0, help="N documentos; solo comprueba ejecución")
+    pan.add_argument("--verificar", default="", help="run_id a reproducir")
+
+    sub.add_parser("pan11-complemento", help="Corrección por oración y diagnóstico")
+
+    sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
+
+    re = sub.add_parser("registro", help="Muestra o completa experimentos/registro.csv")
+    re.add_argument("--importar", action="store_true", help="Añade las corridas previas")
+    re.add_argument("--dataset", default="")
+
+    pr = sub.add_parser("predecir", help="Interfaz oficial: directorio de entrada -> soluciones")
+    pr.add_argument("-i", "--entrada", type=Path, required=True)
+    pr.add_argument("-o", "--salida", type=Path, required=True)
+    pr.add_argument("--modelo", type=Path, required=True, help="outputs/modelos/<nivel>.joblib")
+    pr.add_argument("--metodo", default="supervisado_combinado")
+    pr.add_argument("--regla", choices=("global", "documento"), default="global")
+    return parser.parse_args()
+
+
+def main() -> None:
+    a = _argumentos()
+    # Importaciones diferidas: `--help` responde sin cargar spaCy ni scikit-learn
+    if a.comando == "descargar":
+        from .descargar import descargar_dataset
+
+        descargar_dataset()
+    elif a.comando == "evaluar":
+        from .descargar import descargar_dataset
+        from .pipeline import ejecutar_nivel
+        from .reportes import generar_reportes
+
+        if a.docs_entrenamiento < 1 or a.docs_ajuste < 1:
+            raise SystemExit("--docs-entrenamiento y --docs-ajuste deben ser mayores que 0")
+        descargar_dataset()
+        p = Parametros(
+            semilla=a.semilla,
+            docs_entrenamiento=a.docs_entrenamiento,
+            docs_ajuste=a.docs_ajuste,
+            docs_validacion=a.docs_validacion,
+            replicas_bootstrap=a.bootstrap,
+            procesos=a.procesos,
+        )
+        tiempos: list = []
+        resultados = [ejecutar_nivel(n, p, tiempos) for n in a.niveles]
+        generar_reportes(resultados, p, tiempos, a.salida)
+        print(f"\nListo. Revisa {a.salida / 'reporte.md'}")
+    elif a.comando == "propuesta":
+        from .descargar import descargar_dataset
+        from .experimento_propuesta import ejecutar_propuesta
+
+        descargar_dataset()
+        p = Parametros(
+            docs_ajuste=a.docs_ajuste,
+            docs_validacion=a.docs_validacion,
+            replicas_bootstrap=a.bootstrap,
+        )
+        ejecutar_propuesta(a.niveles, p, a.salida)
+        print(f"\nListo. Revisa {a.salida / 'reporte.md'}")
+    elif a.comando == "propuesta-v2":
+        from .descargar import descargar_dataset
+        from .experimento_v2 import ejecutar_v2
+
+        if a.prueba and a.salida == DIR_SALIDAS / "propuesta_v2":
+            raise SystemExit("Con --prueba indica otra --salida")
+        descargar_dataset()
+        ejecutar_v2(a.niveles, Parametros(), a.salida, a.prueba)
+        print(f"\nListo. Revisa {a.salida / 'reporte.md'}")
+    elif a.comando == "supervisado":
+        from .experimento_supervisado import ejecutar_supervisado
+
+        destino = ejecutar_supervisado(a.niveles, Parametros(), a.prueba, a.verificar)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "pan11":
+        from .pan11_experimento import ejecutar_pan11
+
+        destino = ejecutar_pan11(Parametros(), a.prueba, a.verificar)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "pan11-complemento":
+        from .pan11_complemento import ejecutar_complemento
+
+        print(f"Listo. Revisa {ejecutar_complemento(Parametros()) / 'reporte.md'}")
+    elif a.comando == "comparar":
+        from .comparar import comparar
+
+        print(f"Listo. Revisa {comparar()}")
+    elif a.comando == "registro":
+        from .registro import importar_anteriores, leer_registro
+
+        if a.importar:
+            print(f"{importar_anteriores(DIR_SALIDAS)} filas importadas")
+        t = leer_registro()
+        if a.dataset:
+            t = t[t.dataset == a.dataset]
+        columnas = ["run_id", "paradigma", "particion", "nivel", "metodo", "valor"]
+        print(t[columnas].to_string(index=False))
+    else:
+        from .prediccion import predecir
+
+        n = predecir(a.entrada, a.salida, a.modelo, a.metodo, a.regla)
+        print(f"{n} soluciones escritas en {a.salida}")
+
+
+if __name__ == "__main__":
+    main()

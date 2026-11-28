@@ -1,0 +1,25 @@
+nivel,etapa,segundos
+easy,rasgos (entrenamiento),154.037
+easy,entrenar lr_distancias,0.274
+easy,entrenar gbm_distancias,4.805
+easy,entrenar gbm_basico,5.312
+easy,entrenar gbm_completo,9.811
+easy,rasgos (desarrollo),70.902
+easy,rasgos (final),47.716
+easy,rasgos (validation),78.488
+medium,rasgos (entrenamiento),373.527
+medium,entrenar lr_distancias,0.288
+medium,entrenar gbm_distancias,3.659
+medium,entrenar gbm_basico,5.479
+medium,entrenar gbm_completo,9.669
+medium,rasgos (desarrollo),122.767
+medium,rasgos (final),79.876
+medium,rasgos (validation),149.333
+hard,rasgos (entrenamiento),154.232
+hard,entrenar lr_distancias,0.212
+hard,entrenar gbm_distancias,4.573
+hard,entrenar gbm_basico,5.226
+hard,entrenar gbm_completo,7.889
+hard,rasgos (desarrollo),65.763
+hard,rasgos (final),44.392
+hard,rasgos (validation),73.352

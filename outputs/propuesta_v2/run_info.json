@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-11-28T03:26:05",
+  "parametros": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8
+  },
+  "particiones": {
+    "ajuste": 3000,
+    "desarrollo": 5000,
+    "reserva": 7000
+  },
+  "tamanos": {
+    "ajuste": 2000,
+    "desarrollo": 2000,
+    "reserva": 2250
+  },
+  "modo_prueba": 0
+}

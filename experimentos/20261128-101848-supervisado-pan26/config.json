@@ -1,0 +1,55 @@
+{
+  "run_id": "20261128-101848-supervisado-pan26",
+  "paradigma": "supervisado",
+  "dataset": "pan26",
+  "comando": "pan-estilo supervisado",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "niveles": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "particiones": {
+      "entrenamiento": [
+        "train",
+        0,
+        5000
+      ],
+      "desarrollo": [
+        "train",
+        5000,
+        2000
+      ],
+      "final": [
+        "train",
+        9250,
+        1250
+      ],
+      "validation": [
+        "validation",
+        0,
+        0
+      ]
+    },
+    "prueba": 0
+  },
+  "sha_codigo": "209f666ade7c705f",
+  "sha_lock": "243d94ca71082c40",
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}

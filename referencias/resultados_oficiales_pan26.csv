@@ -1,0 +1,14 @@
+equipo,easy,medium,hard,tipo
+stylefusion,1.000,0.767,0.775,equipo
+aimoment,1.000,0.741,0.773,equipo
+ulille,0.995,0.712,0.769,equipo
+spcrc,0.993,0.722,0.757,equipo
+datateam-tug,0.918,0.768,0.780,equipo
+holovchyk-ind,0.972,0.699,0.733,equipo
+avocadobeans,0.918,0.617,0.664,equipo
+rheaveauro,0.997,0.558,0.580,equipo
+stitze,0.999,0.536,0.441,equipo
+narrators,0.968,0.560,0.447,equipo
+redblinkinglight,0.410,0.489,0.441,equipo
+Baseline Predict 0,0.410,0.489,0.441,baseline
+Baseline Predict 1,0.234,0.042,0.173,baseline

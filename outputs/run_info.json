@@ -1,0 +1,79 @@
+{
+  "fecha": "2026-11-28T02:29:21",
+  "parametros": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8
+  },
+  "dataset_md5": "40008591e57ec4c72139426e55957456",
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "cpu_logicas": 11,
+  "ram_gb": 18.0,
+  "versiones": {
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "rapidfuzz": "3.14.6",
+    "pandas": "3.1.1",
+    "biopython": "1.88"
+  },
+  "git_commit": null,
+  "particiones": {
+    "easy": {
+      "entrenamiento": {
+        "documentos": 3000,
+        "pares": 155703,
+        "prevalencia": 0.3058258350834602
+      },
+      "ajuste": {
+        "documentos": 2000,
+        "pares": 107181,
+        "prevalencia": 0.29818717869771694
+      },
+      "validacion": {
+        "documentos": 2250,
+        "pares": 117435,
+        "prevalencia": 0.30285689956145956
+      }
+    },
+    "medium": {
+      "entrenamiento": {
+        "documentos": 3000,
+        "pares": 371986,
+        "prevalencia": 0.04299086524761685
+      },
+      "ajuste": {
+        "documentos": 2000,
+        "pares": 247843,
+        "prevalencia": 0.04397945473545753
+      },
+      "validacion": {
+        "documentos": 2250,
+        "pares": 278988,
+        "prevalencia": 0.04381908899307497
+      }
+    },
+    "hard": {
+      "entrenamiento": {
+        "documentos": 3000,
+        "pares": 170400,
+        "prevalencia": 0.21344483568075118
+      },
+      "ajuste": {
+        "documentos": 2000,
+        "pares": 108820,
+        "prevalencia": 0.20505421797463702
+      },
+      "validacion": {
+        "documentos": 2250,
+        "pares": 127380,
+        "prevalencia": 0.21247448579054798
+      }
+    }
+  }
+}
