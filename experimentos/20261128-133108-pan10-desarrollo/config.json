@@ -1,0 +1,32 @@
+{
+  "run_id": "20261128-133108-pan10-desarrollo",
+  "paradigma": "supervisado",
+  "dataset": "pan-pc-10",
+  "comando": "pan-estilo pan10",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "prueba": 0
+  },
+  "sha_codigo": "ef73bd75d07adf73",
+  "sha_lock": "243d94ca71082c40",
+  "git": {
+    "commit": "7bd6ad9457e5e1ed032f889b12995d73eb788938",
+    "sucio": false
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}

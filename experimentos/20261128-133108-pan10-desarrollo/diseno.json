@@ -1,0 +1,15 @@
+{
+  "solo_estilo": {
+    "base": 1000,
+    "posproceso": true,
+    "multi": true,
+    "estilo": true
+  },
+  "estilo_palabras": {
+    "base": 1000,
+    "posproceso": true,
+    "multi": true,
+    "estilo": true,
+    "palabras": true
+  }
+}
