@@ -156,6 +156,12 @@ done
 Un texto (`suspicious-document06125.txt`) queda partido entre volúmenes y no se extrae; no está en
 la selección. Los comprimidos se pueden borrar después de extraer.
 
+```bash
+uv run pan-estilo pan10                          # desarrollo; crea diseno.json
+uv run pan-estilo pan10-final --desde <run_id>   # evaluación única en PAN-PC-11
+uv run pan-estilo pan10-final --desde <run_id> --verificar <run_id_final>
+```
+
 ## Estructura
 
 ```

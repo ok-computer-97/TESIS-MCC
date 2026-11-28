@@ -8,6 +8,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 
 from . import pan10_datos, pan11_datos
 from .config import DIR_CACHE, Parametros
@@ -233,9 +234,13 @@ def _propuesta_pan10(desarrollo: list[dict], nuevos: list[dict], pesos, procesos
     """`propuesta` de PAN11.md con variante y umbral elegidos solo en PAN-PC-10."""
     casos = [d["casos"] for d in desarrollo]
     todos = np.arange(len(desarrollo))
+    variantes = rejilla_no_supervisada()["propuesta"]
+    mats = Parallel(n_jobs=procesos)(
+        delayed(matriz_conteos)(funcion(desarrollo, *args), casos, regla)
+        for _, (funcion, *args), regla in variantes
+    )
     mejor = None
-    for nombre, (funcion, *args), regla in rejilla_no_supervisada()["propuesta"]:
-        rejilla, m = matriz_conteos(funcion(desarrollo, *args), casos, regla)
+    for (nombre, (funcion, *args), regla), (rejilla, m) in zip(variantes, mats):
         j, valor = mejor_umbral(m * pesos[None, :, None], todos)
         if mejor is None or valor > mejor[0]:
             mejor = (valor, nombre, funcion, args, regla, float(rejilla[j]))

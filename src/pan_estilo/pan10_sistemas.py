@@ -62,7 +62,14 @@ def entrenar(docs: list[dict], pesos: np.ndarray, base: int, grupos, semilla: in
 
 
 def predecir(modelo, docs: list[dict], base: int, grupos) -> list[np.ndarray]:
-    return [modelo.predict_proba(rasgos(d, base, grupos))[:, 1].astype(np.float32) for d in docs]
+    salida = []
+    for d in docs:
+        if len(d["ventanas"][base]["tramos"]) == 0:  # documento sin texto analizable
+            salida.append(np.zeros(0, dtype=np.float32))
+            continue
+        x = rasgos(d, base, grupos)
+        salida.append(modelo.predict_proba(x)[:, 1].astype(np.float32))
+    return salida
 
 
 def probabilidades_cv(docs, pesos, pliegue, base, grupos, semilla) -> list[np.ndarray]:

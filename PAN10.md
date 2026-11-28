@@ -77,3 +77,9 @@ Texto en minúsculas sin caracteres fuera de a–z y espacios; ventanas de 400 p
 palabras), ni la normalización de `d` (aquí media, coherente con su figura entre 0 y 1), ni cómo
 ajustaba los parámetros según la longitud (no se reproduce). Referencia publicada en PAN-PC-11:
 precisión 0.34, cobertura 0.31, granularidad 1.00.
+
+## Comprobación de ejecución
+
+Antes de la evaluación final se ejecutan `pan10 --prueba 150` y `pan10-final --prueba 200` (150
+documentos de PAN-PC-10 y 200 de PAN-PC-11) solo para detectar errores; sus cifras no se usan para
+cambiar nada.
