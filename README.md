@@ -138,6 +138,24 @@ uv run pan-estilo pan11
 
 md5: part1 `b2930f859497dd48ba5bb606d3f4a4f3`, part2 `b23d86c17a47d2bfbdc4c314ea5810df`.
 
+## PAN-PC-10 (desarrollo)
+
+Reglas en [PAN10.md](PAN10.md). Descarga los dos volúmenes de
+[Zenodo 3250123](https://zenodo.org/records/3250123) (≈ 1.8 GB) en `data/raw/pan-pc-10/rar/`
+(md5: part1 `66e4f2801f097da2c1537453d6edf4ee`, part2 `629861d970aeda647ff7b7c4c1cc70f4`). Hay que
+extraer **de los dos**, porque algunos textos quedan en un volumen distinto al de su XML:
+
+```bash
+for n in 1 2; do
+  mkdir -p data/raw/pan-pc-10/corpus/v$n
+  bsdtar -xf data/raw/pan-pc-10/rar/pan-plagiarism-corpus-2010.part$n.rar \
+      -C data/raw/pan-pc-10/corpus/v$n '*suspicious-documents/*'
+done
+```
+
+Un texto (`suspicious-document06125.txt`) queda partido entre volúmenes y no se extrae; no está en
+la selección. Los comprimidos se pueden borrar después de extraer.
+
 ## Estructura
 
 ```
