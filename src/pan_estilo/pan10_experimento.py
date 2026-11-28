@@ -50,7 +50,6 @@ from .reportes import _tabla_md
 MEJORA_MINIMA = 0.005
 CORPUS = {"pan10": pan10_datos.cargar_corpus, "pan11": pan11_datos.cargar_corpus}
 ESTILO_PASOS = (
-    ("E1", "posproceso"),
     ("E2", "compuerta"),
     ("E3", "multi"),
     ("E4", "clases"),
@@ -178,9 +177,10 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
         pd.DataFrame(pasos).to_csv(corrida.dir / "pasos.csv", index=False)
         return r, acepta
 
-    bases = {t: probar("E0", f"base {t}", {"base": t})[0] for t in TAMANOS}
+    # Enmienda 1: cada tamaño base se compara ya con el posprocesado (E0 y E1 fusionados)
+    bases = {t: probar("E0+E1", f"base {t}", {"base": t, "posproceso": True})[0] for t in TAMANOS}
     base = max(bases, key=lambda t: bases[t]["plagdet"])
-    config, actual = {"base": base}, bases[base]
+    config, actual = {"base": base, "posproceso": True}, bases[base]
     for paso, cambio in ESTILO_PASOS:
         candidata = {**config, cambio: True}
         r, acepta = probar(paso, cambio, candidata, actual)

@@ -83,3 +83,15 @@ precisión 0.34, cobertura 0.31, granularidad 1.00.
 Antes de la evaluación final se ejecutan `pan10 --prueba 150` y `pan10-final --prueba 200` (150
 documentos de PAN-PC-10 y 200 de PAN-PC-11) solo para detectar errores; sus cifras no se usan para
 cambiar nada.
+
+## Enmienda 1 (2026-11-28, tras el desarrollo y antes de evaluar en PAN-PC-11)
+
+Corrida original: `20261128-133108-pan10-desarrollo` (plagdet de desarrollo: solo estilo 0.378,
+base 1000). **Defecto:** E0 elige el tamaño base antes de unir tramos y penaliza una
+fragmentación que E1 elimina: la base 400 tenía mayor F1 (≈ 0.37 frente a 0.33).
+
+**Cambio:** E0 y E1 se fusionan (cada tamaño base se evalúa ya con el posprocesado) y se repiten
+E2 a E6 sobre la base ganadora, con la misma regla de aceptación. El diseño que pase a la
+evaluación final es el de esta repetición. Solo usa PAN-PC-10; es una decisión tomada viendo
+resultados de desarrollo, lo que puede hacer algo optimista la cifra de desarrollo, no la de
+PAN-PC-11.
