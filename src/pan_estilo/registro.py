@@ -10,6 +10,7 @@ y añade una fila por sistema evaluado a `experimentos/registro.csv`.
 import hashlib
 import json
 import platform
+import subprocess
 import sys
 import tarfile
 from datetime import datetime
@@ -43,6 +44,20 @@ def huella(rutas: list[Path]) -> str:
     return h.hexdigest()[:16]
 
 
+def estado_git(raiz: Path = RAIZ) -> dict:
+    """Commit actual y si había cambios sin confirmar; vacío si no hay repositorio."""
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-C", str(raiz), *args], capture_output=True, text=True, check=True
+        ).stdout.strip()
+
+    try:
+        return {"commit": git("rev-parse", "HEAD"), "sucio": bool(git("status", "--porcelain"))}
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+
+
 class Corrida:
     def __init__(
         self,
@@ -57,6 +72,7 @@ class Corrida:
         self.paradigma, self.dataset, self.raiz = paradigma, dataset, raiz
         self.fecha = inicio.isoformat(timespec="seconds")
         self.semilla = config.get("semilla")
+        estado = estado_git()  # antes de crear archivos, para no marcarse a sí misma
         self.dir = raiz / self.run_id
         self.dir.mkdir(parents=True, exist_ok=False)
         archivos = archivos_de_codigo()
@@ -76,6 +92,7 @@ class Corrida:
                 "config": config,
                 "sha_codigo": self.sha_codigo,
                 "sha_lock": self.sha_lock,
+                "git": estado,
                 "python": platform.python_version(),
                 "plataforma": platform.platform(),
                 "versiones": {p: version(p) for p in PAQUETES},

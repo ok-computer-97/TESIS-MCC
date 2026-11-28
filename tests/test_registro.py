@@ -2,7 +2,7 @@ import tarfile
 
 import pytest
 
-from pan_estilo.registro import COLUMNAS, Corrida, anexar, leer_registro
+from pan_estilo.registro import COLUMNAS, Corrida, anexar, estado_git, leer_registro
 
 
 def test_corrida_guarda_codigo_y_registra(tmp_path):
@@ -32,3 +32,13 @@ def test_comparacion_separa_particiones(tmp_path):
     c.registrar([{**comun, "particion": p, "valor": 0.5} for p in ("a", "b")])
     texto = comparar(tmp_path / "C.md", tmp_path).read_text()
     assert "## pan26 · a" in texto and "## pan26 · b" in texto
+
+
+def test_estado_git_sin_repositorio(tmp_path):
+    assert estado_git(tmp_path) == {}
+
+
+def test_estado_git_del_proyecto():
+    estado = estado_git()
+    if estado:  # en una copia sin .git no hay nada que comprobar
+        assert len(estado["commit"]) == 40 and isinstance(estado["sucio"], bool)
