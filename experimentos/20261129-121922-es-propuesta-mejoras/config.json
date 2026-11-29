@@ -1,0 +1,35 @@
+{
+  "run_id": "20261129-121922-es-propuesta-mejoras",
+  "paradigma": "supervisado",
+  "dataset": "es-tesis",
+  "comando": "pan-estilo es-mejorar",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "desde": "20261129-113106-es-propuesta-desarrollo",
+    "sha256_desarrollo": "00d01f82e1ee04a1143493691e3a810a5a3e612978848e9a9477c9b3646f185a",
+    "sha256_desarrollo_s43": "3fc501f6d7c23cedd03fc0b9e430ec1ef0de0c1cafa691ac0169b47f85978b06"
+  },
+  "sha_codigo": "04f014c93adc538c",
+  "sha_lock": "9dc66db99ebe422a",
+  "git": {
+    "commit": "ffbe13b681474c714398001438555b8e39c6bbb4",
+    "sucio": false
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}
