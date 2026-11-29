@@ -75,7 +75,7 @@ def clave(r: dict) -> str:
 
 
 def _json(url: str) -> dict:
-    time.sleep(PAUSA / 3)
+    time.sleep(PAUSA)
     return json.loads(_pedir(url, intentos=2))
 
 

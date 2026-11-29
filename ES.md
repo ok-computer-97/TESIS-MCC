@@ -164,3 +164,7 @@ propia no cotejada con la oficial; el texto proviene de una extracción automát
 - La selección interna de `reentrenado` es algo optimista: los pliegues agrupan por anfitriona y
   los donantes se repiten entre anfitrionas de adaptación. La prueba no se ve afectada, porque sus
   donantes son distintos.
+
+**Nota sobre las pausas (2026-11-29):** en la primera descarga las consultas a la API usaron 1 s de
+pausa, no los 3 s indicados; solo la bajada del PDF esperaba 3 s. Corregido antes de la segunda
+descarga.
