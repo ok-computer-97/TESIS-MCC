@@ -1,0 +1,31 @@
+variante,metodo,con_insercion_marcados,sin_insercion_marcados
+mismo_tema,estilo_palabras (congelado),0.43333333333333335,0.16
+mismo_tema,estilo_palabras (solo umbral),0.8333333333333334,0.5333333333333333
+mismo_tema,estilo_palabras (reentrenado),0.62,0.24666666666666667
+mismo_tema,solo_estilo (congelado),0.18666666666666668,0.04666666666666667
+mismo_tema,solo_estilo (solo umbral),0.7733333333333333,0.44666666666666666
+mismo_tema,solo_estilo (reentrenado),0.74,0.3333333333333333
+mismo_tema,propuesta (congelada),0.22,0.07333333333333333
+mismo_tema,propuesta (adaptación),0.76,0.5333333333333333
+mismo_tema,tesis_corregida,1.0,1.0
+mismo_tema,tesis_publicada,1.0,1.0
+mismo_tema,tesis_corregida_unida,1.0,1.0
+mismo_tema,stamatatos_2009,0.94,0.9533333333333334
+mismo_tema,oberreuter_replica,0.8666666666666667,0.76
+mismo_tema,marcar_todo,1.0,1.0
+mismo_tema,marcar_al_azar,1.0,1.0
+otro_tema,estilo_palabras (congelado),0.7333333333333333,0.16
+otro_tema,estilo_palabras (solo umbral),0.84,0.37333333333333335
+otro_tema,estilo_palabras (reentrenado),0.8333333333333334,0.26
+otro_tema,solo_estilo (congelado),0.43333333333333335,0.04666666666666667
+otro_tema,solo_estilo (solo umbral),0.8266666666666667,0.3333333333333333
+otro_tema,solo_estilo (reentrenado),0.7266666666666667,0.19333333333333333
+otro_tema,propuesta (congelada),0.2866666666666667,0.07333333333333333
+otro_tema,propuesta (adaptación),0.8266666666666667,0.54
+otro_tema,tesis_corregida,1.0,1.0
+otro_tema,tesis_publicada,1.0,1.0
+otro_tema,tesis_corregida_unida,1.0,1.0
+otro_tema,stamatatos_2009,0.9666666666666667,0.9533333333333334
+otro_tema,oberreuter_replica,0.88,0.76
+otro_tema,marcar_todo,1.0,1.0
+otro_tema,marcar_al_azar,1.0,1.0

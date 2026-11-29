@@ -1,0 +1,91 @@
+variante,metodo,caso,casos,cobertura,casos_tocados
+mismo_tema,estilo_palabras (congelado),corto,167,0.035005746083590396,0.03592814371257485
+mismo_tema,estilo_palabras (congelado),medio,158,0.18416621227972343,0.1962025316455696
+mismo_tema,estilo_palabras (congelado),largo,91,0.359028519620227,0.4835164835164835
+mismo_tema,estilo_palabras (solo umbral),corto,167,0.20679183166495121,0.2155688622754491
+mismo_tema,estilo_palabras (solo umbral),medio,158,0.5357636786434309,0.569620253164557
+mismo_tema,estilo_palabras (solo umbral),largo,91,0.7023015511922606,0.8681318681318682
+mismo_tema,estilo_palabras (reentrenado),corto,167,0.13547199358195242,0.1437125748502994
+mismo_tema,estilo_palabras (reentrenado),medio,158,0.5484075692905692,0.5822784810126582
+mismo_tema,estilo_palabras (reentrenado),largo,91,0.6887418383558991,0.7692307692307693
+mismo_tema,solo_estilo (congelado),corto,167,0.005988023952095809,0.005988023952095809
+mismo_tema,solo_estilo (congelado),medio,158,0.09218291172825593,0.10126582278481013
+mismo_tema,solo_estilo (congelado),largo,91,0.11397227631557473,0.16483516483516483
+mismo_tema,solo_estilo (solo umbral),corto,167,0.20318118940027535,0.20359281437125748
+mismo_tema,solo_estilo (solo umbral),medio,158,0.4472483352412692,0.4936708860759494
+mismo_tema,solo_estilo (solo umbral),largo,91,0.5839209058198936,0.6813186813186813
+mismo_tema,solo_estilo (reentrenado),corto,167,0.2032878620175164,0.20958083832335328
+mismo_tema,solo_estilo (reentrenado),medio,158,0.6185584336546729,0.6392405063291139
+mismo_tema,solo_estilo (reentrenado),largo,91,0.7580320360402266,0.8351648351648352
+mismo_tema,propuesta (congelada),corto,167,0.017964071856287425,0.017964071856287425
+mismo_tema,propuesta (congelada),medio,158,0.04291493953793817,0.04430379746835443
+mismo_tema,propuesta (congelada),largo,91,0.19427546993588787,0.27472527472527475
+mismo_tema,propuesta (adaptación),corto,167,0.21802468366208838,0.2275449101796407
+mismo_tema,propuesta (adaptación),medio,158,0.3797304074121615,0.4430379746835443
+mismo_tema,propuesta (adaptación),largo,91,0.718736718874289,0.8351648351648352
+mismo_tema,tesis_corregida,corto,167,0.5448785906897177,0.8083832335329342
+mismo_tema,tesis_corregida,medio,158,0.4861505438159205,0.9936708860759493
+mismo_tema,tesis_corregida,largo,91,0.5128777362341769,1.0
+mismo_tema,tesis_publicada,corto,167,0.11361389024684251,0.17964071856287425
+mismo_tema,tesis_publicada,medio,158,0.15236797201827537,0.6012658227848101
+mismo_tema,tesis_publicada,largo,91,0.1560623621725554,0.8461538461538461
+mismo_tema,tesis_corregida_unida,corto,167,0.7571324755455398,0.9461077844311377
+mismo_tema,tesis_corregida_unida,medio,158,0.7524535236866237,0.9936708860759493
+mismo_tema,tesis_corregida_unida,largo,91,0.7813981195606303,1.0
+mismo_tema,stamatatos_2009,corto,167,0.36659852311071145,0.41317365269461076
+mismo_tema,stamatatos_2009,medio,158,0.5812017348306822,0.7974683544303798
+mismo_tema,stamatatos_2009,largo,91,0.5105748151077024,0.9120879120879121
+mismo_tema,oberreuter_replica,corto,167,0.23964428247099206,0.25149700598802394
+mismo_tema,oberreuter_replica,medio,158,0.5580483662338107,0.6455696202531646
+mismo_tema,oberreuter_replica,largo,91,0.48881540121741957,0.7142857142857143
+mismo_tema,marcar_todo,corto,167,1.0,1.0
+mismo_tema,marcar_todo,medio,158,1.0,1.0
+mismo_tema,marcar_todo,largo,91,1.0,1.0
+mismo_tema,marcar_al_azar,corto,167,0.19119949673959016,0.2694610778443114
+mismo_tema,marcar_al_azar,medio,158,0.23382156345559732,0.6455696202531646
+mismo_tema,marcar_al_azar,largo,91,0.2289231985192263,0.9230769230769231
+otro_tema,estilo_palabras (congelado),corto,167,0.09468231678236447,0.09580838323353294
+otro_tema,estilo_palabras (congelado),medio,158,0.5687370528447301,0.6012658227848101
+otro_tema,estilo_palabras (congelado),largo,91,0.6148830302039534,0.7472527472527473
+otro_tema,estilo_palabras (solo umbral),corto,167,0.18941909770898183,0.19161676646706588
+otro_tema,estilo_palabras (solo umbral),medio,158,0.6924363868662973,0.7215189873417721
+otro_tema,estilo_palabras (solo umbral),largo,91,0.783218422463467,0.8901098901098901
+otro_tema,estilo_palabras (reentrenado),corto,167,0.23736697961867223,0.23952095808383234
+otro_tema,estilo_palabras (reentrenado),medio,158,0.830594768084887,0.8417721518987342
+otro_tema,estilo_palabras (reentrenado),largo,91,0.9350529046468182,0.978021978021978
+otro_tema,solo_estilo (congelado),corto,167,0.03592814371257485,0.03592814371257485
+otro_tema,solo_estilo (congelado),medio,158,0.2845340385503452,0.31645569620253167
+otro_tema,solo_estilo (congelado),largo,91,0.3671573844704797,0.4725274725274725
+otro_tema,solo_estilo (solo umbral),corto,167,0.24941648055565607,0.25149700598802394
+otro_tema,solo_estilo (solo umbral),medio,158,0.7033837569120109,0.740506329113924
+otro_tema,solo_estilo (solo umbral),largo,91,0.7482872043802937,0.8461538461538461
+otro_tema,solo_estilo (reentrenado),corto,167,0.1457548133857457,0.1497005988023952
+otro_tema,solo_estilo (reentrenado),medio,158,0.6519261669375725,0.6708860759493671
+otro_tema,solo_estilo (reentrenado),largo,91,0.8016677261201302,0.8791208791208791
+otro_tema,propuesta (congelada),corto,167,0.03163519115614924,0.03592814371257485
+otro_tema,propuesta (congelada),medio,158,0.115899025484112,0.12658227848101267
+otro_tema,propuesta (congelada),largo,91,0.34021429609594095,0.43956043956043955
+otro_tema,propuesta (adaptación),corto,167,0.2362155487710435,0.24550898203592814
+otro_tema,propuesta (adaptación),medio,158,0.5212576002483063,0.569620253164557
+otro_tema,propuesta (adaptación),largo,91,0.896179944111034,0.9560439560439561
+otro_tema,tesis_corregida,corto,167,0.4260697647018072,0.7125748502994012
+otro_tema,tesis_corregida,medio,158,0.4099501809885605,0.9936708860759493
+otro_tema,tesis_corregida,largo,91,0.3813984969983459,1.0
+otro_tema,tesis_publicada,corto,167,0.11797283356073013,0.19760479041916168
+otro_tema,tesis_publicada,medio,158,0.1239437127406623,0.4873417721518987
+otro_tema,tesis_publicada,largo,91,0.12748564652574848,0.7802197802197802
+otro_tema,tesis_corregida_unida,corto,167,0.7831468943839627,0.9520958083832335
+otro_tema,tesis_corregida_unida,medio,158,0.8161301240682707,1.0
+otro_tema,tesis_corregida_unida,largo,91,0.7726643306928352,1.0
+otro_tema,stamatatos_2009,corto,167,0.40780864421108476,0.4431137724550898
+otro_tema,stamatatos_2009,medio,158,0.7457372709092822,0.9050632911392406
+otro_tema,stamatatos_2009,largo,91,0.5799074482174532,0.8901098901098901
+otro_tema,oberreuter_replica,corto,167,0.26401312488586326,0.2694610778443114
+otro_tema,oberreuter_replica,medio,158,0.7585370279772743,0.8227848101265823
+otro_tema,oberreuter_replica,largo,91,0.6294778966255645,0.8461538461538461
+otro_tema,marcar_todo,corto,167,1.0,1.0
+otro_tema,marcar_todo,medio,158,1.0,1.0
+otro_tema,marcar_todo,largo,91,1.0,1.0
+otro_tema,marcar_al_azar,corto,167,0.22092430690675066,0.32934131736526945
+otro_tema,marcar_al_azar,medio,158,0.2500614878932959,0.6708860759493671
+otro_tema,marcar_al_azar,largo,91,0.2217633676730889,0.9120879120879121

@@ -1,0 +1,180 @@
+{
+  "mismo_tema": {
+    "estilo_palabras (congelado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "palabras": true,
+      "suavizado": 3,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.2746801781654358,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.4414706679705738
+    },
+    "estilo_palabras (solo umbral)": {
+      "base": 400,
+      "suavizado": 1,
+      "hueco": 2000,
+      "minimo": 4000,
+      "umbral": 0.06548068948090076,
+      "plagdet_adaptacion": 0.3656103825306125
+    },
+    "estilo_palabras (reentrenado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "palabras": true,
+      "suavizado": 1,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.35598587989807073,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.43143141965719217
+    },
+    "solo_estilo (congelado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "suavizado": 3,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.26887129426002637,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.42455114945589373
+    },
+    "solo_estilo (solo umbral)": {
+      "base": 400,
+      "suavizado": 1,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.05808567110449073,
+      "plagdet_adaptacion": 0.36039709243799606
+    },
+    "solo_estilo (reentrenado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "suavizado": 5,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.18472284451127052,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.3869235723970322
+    },
+    "propuesta (congelada)": {
+      "variante": "1000|nd1|car+pos+func+punt+mascara|media|global",
+      "umbral": 0.23124609255790707,
+      "plagdet_pan10": 0.2886413674793377
+    },
+    "propuesta (adaptación)": {
+      "variante": "1000|cos|car|media|global",
+      "umbral": 0.0833155232667923,
+      "plagdet_pan10": 0.3047956352401449
+    },
+    "tesis_corregida": {
+      "variante": "global",
+      "umbral": 0.6833333373069763,
+      "plagdet_adaptacion": 0.05150208044359558
+    },
+    "tesis_publicada": {
+      "variante": "documento",
+      "umbral": 1.75,
+      "plagdet_adaptacion": 0.06136589068970837
+    },
+    "tesis_corregida_unida": {
+      "variante": "global",
+      "umbral": 0.6551724076271057,
+      "plagdet_adaptacion": 0.07576113320397475
+    }
+  },
+  "otro_tema": {
+    "estilo_palabras (congelado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "palabras": true,
+      "suavizado": 3,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.2746801781654358,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.4414706679705738
+    },
+    "estilo_palabras (solo umbral)": {
+      "base": 400,
+      "suavizado": 1,
+      "hueco": 2000,
+      "minimo": 4000,
+      "umbral": 0.13565817624330517,
+      "plagdet_adaptacion": 0.44867571413322355
+    },
+    "estilo_palabras (reentrenado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "palabras": true,
+      "suavizado": 1,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.28611433118581725,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.5147419949613661
+    },
+    "solo_estilo (congelado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "suavizado": 3,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.26887129426002637,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.42455114945589373
+    },
+    "solo_estilo (solo umbral)": {
+      "base": 400,
+      "suavizado": 1,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.0930754670500752,
+      "plagdet_adaptacion": 0.41361309364689064
+    },
+    "solo_estilo (reentrenado)": {
+      "base": 400,
+      "posproceso": true,
+      "estilo": true,
+      "suavizado": 3,
+      "hueco": 10000,
+      "minimo": 4000,
+      "umbral": 0.31524060368537854,
+      "compuerta_umbral": 0.0,
+      "plagdet_pan10": 0.4673847240436548
+    },
+    "propuesta (congelada)": {
+      "variante": "1000|nd1|car+pos+func+punt+mascara|media|global",
+      "umbral": 0.23124609255790707,
+      "plagdet_pan10": 0.2886413674793377
+    },
+    "propuesta (adaptación)": {
+      "variante": "1000|cos|car|media|global",
+      "umbral": 0.08222322873771191,
+      "plagdet_pan10": 0.358405013813398
+    },
+    "tesis_corregida": {
+      "variante": "global",
+      "umbral": 0.6987951993942261,
+      "plagdet_adaptacion": 0.05552257285045299
+    },
+    "tesis_publicada": {
+      "variante": "documento",
+      "umbral": 2.0,
+      "plagdet_adaptacion": 0.06679892921084592
+    },
+    "tesis_corregida_unida": {
+      "variante": "global",
+      "umbral": 0.65625,
+      "plagdet_adaptacion": 0.07374732469519989
+    }
+  }
+}
