@@ -99,3 +99,13 @@ Cada selección hace más optimista la cifra de desarrollo: solo la prueba nueva
 Ninguna mejora de la enmienda 1 cumplió la regla (`20261129-121922-es-propuesta-mejoras`) y se
 descartó probar BETO. La prueba nueva se evalúa con los modelos de
 `20261129-113106-es-propuesta-desarrollo`, mismo diseño que las dos corridas.
+
+## Enmienda 3: antes de construir la prueba nueva y de calcular puntuaciones
+
+- La segunda descarga reunió 480 tesis nuevas (461 tras la limpieza, ninguna de la primera). Se
+  excluyen de la prueba las que comparten más del 20 % de sus párrafos con tesis de desarrollo
+  (una, con el 38 %).
+- Además de plagdet se informan, como descripción y sin cambiar el criterio, medidas por carácter y
+  por documento: exactitud, sensibilidad, especificidad, precisión, F1 y exactitud balanceada.
+- Los niveles de falsa alarma de `20261129-124550-es-puntos-operacion` no forman parte de esta
+  evaluación fijada.

@@ -20,6 +20,7 @@ from .es_construccion import (
     BASE,
     VARIANTES,
     Tesis,
+    _huella_parrafo,
     cargar_tesis,
     construir,
     en_ingles,
@@ -110,6 +111,19 @@ def parte_prueba(tesis: list[Tesis], semilla: int, anfitrionas: int = ANFITRIONA
     }
 
 
+def sin_texto_visto(
+    nuevas: list[Tesis], vistas: list[Tesis], limite: float = 0.2
+) -> tuple[list[Tesis], int]:
+    """Quita las tesis nuevas que comparten más de `limite` de sus párrafos con las vistas."""
+    conocidos = {_huella_parrafo(p) for t in vistas for p in t.parrafos}
+    salida = [
+        t
+        for t in nuevas
+        if sum(_huella_parrafo(p) in conocidos for p in t.parrafos) <= limite * len(t.parrafos)
+    ]
+    return salida, len(nuevas) - len(salida)
+
+
 def construir_v2(nombre: str, semilla: int = 42) -> dict:
     """`desarrollo` usa las tesis de la primera descarga; `prueba_nueva`, solo las posteriores."""
     destino = DIR_CORPUS / nombre
@@ -123,6 +137,8 @@ def construir_v2(nombre: str, semilla: int = 42) -> dict:
             semilla, desfase = 43, 1
     else:
         tesis, cuenta = cargar_tesis(excluir="descargas_v1.csv")
+        vistas, _ = cargar_tesis(registro="descargas_v1.csv")
+        tesis, cuenta["tesis_con_texto_de_desarrollo"] = sin_texto_visto(tesis, vistas)
         partes = parte_prueba(tesis, semilla)
     receta = construir(tesis, destino, semilla, partes=partes, desfase=desfase)
     receta["depuracion"] = {**cuenta, "tesis_utiles": len(tesis)}

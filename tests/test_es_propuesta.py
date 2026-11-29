@@ -12,6 +12,7 @@ from pan_estilo.es_propuesta import (
     partes_desarrollo,
     rasgos,
     ruta_receta,
+    sin_texto_visto,
 )
 from pan_estilo.pan10_sistemas import rasgos as rasgos_pan10
 from pan_estilo.pan11_rasgos import NOMBRES, TAMANOS
@@ -87,3 +88,10 @@ def test_ningun_autor_cruza_pliegues():
             for clave in claves:
                 grupos.setdefault(clave, set()).add(d["parte"])
     assert grupos and all(len(g) == 1 for g in grupos.values())
+
+
+def test_se_excluyen_tesis_con_texto_ya_visto():
+    vieja = Tesis("v", "1.01", "cc", ["uno", "dos", "tres"])
+    copia = Tesis("c", "1.01", "cc", ["uno", "otro"])
+    nueva = Tesis("n", "1.01", "cc", ["uno", "a", "b", "c", "d"])
+    assert sin_texto_visto([copia, nueva], [vieja]) == ([nueva], 1)
