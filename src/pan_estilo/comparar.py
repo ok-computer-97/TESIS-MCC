@@ -23,7 +23,9 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
     r["etiquetas"] = r.paradigma.map(
         {"supervisado": "entrena", "no_supervisado": "solo elige umbral/variante"}
     )
-    sin_etiquetas = ("predict_0", "marcar_todo", "marcar_al_azar", "stamatatos_2009")
+    sin_etiquetas = (
+        "predict_0", "marcar_todo", "marcar_al_azar", "stamatatos_2009", "oberreuter_replica"
+    )  # fmt: skip
     r.loc[r.metodo.str.startswith(sin_etiquetas), "etiquetas"] = "no usa"
 
     texto = [
@@ -31,7 +33,7 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
         "Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único "
         "corpus y partición: **no compares cifras entre tablas**.",
         "PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo "
-        "= 0.112). Las cifras publicadas por otros están en `PAN11.md` y `referencias/`.",
+        "= 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`.",
     ]
     for (dataset, particion), t in r.groupby(["dataset", "particion"], sort=True):
         texto.append(f"## {dataset} · {particion}")

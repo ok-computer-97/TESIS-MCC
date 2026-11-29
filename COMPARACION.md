@@ -2,7 +2,7 @@
 
 Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único corpus y partición: **no compares cifras entre tablas**.
 
-PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Las cifras publicadas por otros están en `PAN11.md` y `referencias/`.
+PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`.
 
 ## pan-pc-10 · PAN-PC-10 desarrollo (CV 10 por autor, equilibrado)
 
@@ -47,7 +47,7 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 |---|---|---|---|---|---|---|---|---|
 | estilo_palabras | entrena | 0.385 | 0.372 | 0.399 | 0.510 | 0.310 | 1.000 | 20261128-223713-pan10-final |
 | solo_estilo | entrena | 0.372 | 0.358 | 0.386 | 0.509 | 0.294 | 1.001 | 20261128-223713-pan10-final |
-| oberreuter_replica | solo elige umbral/variante | 0.237 | 0.228 | 0.246 | 0.216 | 0.365 | 1.209 | 20261128-223713-pan10-final |
+| oberreuter_replica | no usa | 0.237 | 0.228 | 0.246 | 0.216 | 0.365 | 1.209 | 20261128-223713-pan10-final |
 | propuesta_pan10 | solo elige umbral/variante | 0.230 | 0.218 | 0.242 | 0.376 | 0.179 | 1.075 | 20261128-223713-pan10-final |
 | stamatatos_2009 | no usa | 0.174 | 0.165 | 0.182 | 0.148 | 0.430 | 1.407 | 20261128-223713-pan10-final |
 
