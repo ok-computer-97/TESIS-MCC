@@ -1,0 +1,39 @@
+{
+  "run_id": "20261129-151648-es-propuesta-final",
+  "paradigma": "ambos",
+  "dataset": "es-tesis",
+  "comando": "pan-estilo es-propuesta-final --desde 20261129-113106-es-propuesta-desarrollo",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "prueba": 0,
+    "desde": "20261129-113106-es-propuesta-desarrollo",
+    "sha256": {
+      "modelo_propuesta.joblib": "d9e2efd49214d5cd44b4c2be16f06ed38490977ba6021edc2a92c9986dc0aed7",
+      "modelo_propuesta_sin_gramatical.joblib": "6f639dcd22b11e3765aacdeda25ba19e47bda3d1dafc33675432cd555abc0712"
+    },
+    "sha256_receta": "bd00f14fe5e6f017cc3369fa3735a0ec66c9f9645d48bd48cabb796586c81dec"
+  },
+  "sha_codigo": "f05e92faf24abf8d",
+  "sha_lock": "9dc66db99ebe422a",
+  "git": {
+    "commit": "6b74052077bda3c16097d63f9a5d639be32bbc91",
+    "sucio": false
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}
