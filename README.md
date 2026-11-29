@@ -178,6 +178,19 @@ uv run pan-estilo es-evaluar --verificar <run_id>
 `es-evaluar` necesita los modelos de `pan10-final` (no se versionan). Una descarga posterior puede
 no coincidir si cambian los repositorios; la receta guarda las huellas de cada texto.
 
+### Propuesta reformulada (PROPUESTA_ES.md)
+
+```bash
+uv run pan-estilo es-construir-v2 desarrollo      # y desarrollo_s43, prueba_nueva
+uv run pan-estilo es-desarrollar
+uv run pan-estilo es-mejorar
+uv run pan-estilo es-propuesta-final --desde <run_id_desarrollo> [--verificar <run_id>]
+uv run pan-estilo es-analizar documento.pdf --desde <run_id_desarrollo>
+```
+
+La primera descarga se identifica con `data/es/descargas_v1.csv`; las tesis posteriores forman la
+prueba nueva. `es-analizar` señala fragmentos para revisión humana; no prueba plagio.
+
 ## Estructura
 
 ```

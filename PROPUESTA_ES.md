@@ -109,3 +109,33 @@ descartó probar BETO. La prueba nueva se evalúa con los modelos de
   por documento: exactitud, sensibilidad, especificidad, precisión, F1 y exactitud balanceada.
 - Los niveles de falsa alarma de `20261129-124550-es-puntos-operacion` no forman parte de esta
   evaluación fijada.
+
+## Resultados en la prueba nueva (`20261129-151648-es-propuesta-final`)
+
+Reproducida desde cero, rasgos incluidos, con los 24 resultados idénticos. 300 documentos por
+variante, de tesis no usadas antes.
+
+**Criterio principal: no cumplido.** En `mismo_tema` la propuesta supera a `stamatatos_2009`
+(+0.201 [0.162, 0.234]) y a `marcar_todo` (+0.235 [0.197, 0.269]), pero la diferencia con el
+`estilo_palabras` reentrenado anterior no está demostrada (+0.031 [−0.008, 0.066]).
+
+| plagdet | mismo_tema | otro_tema |
+|---|---|---|
+| propuesta | 0.402 | 0.471 |
+| propuesta sin gramaticales | 0.392 | 0.478 |
+| estilo_palabras reentrenado (anterior) | 0.370 | 0.521 |
+| oberreuter_replica | 0.296 | 0.361 |
+| stamatatos_2009 | 0.201 | 0.225 |
+| marcar_todo | 0.167 | 0.167 |
+| mejor variante del método de la tesis | 0.072 | 0.069 |
+
+- En `otro_tema` la propuesta queda **por debajo** de la anterior (−0.049 [−0.080, −0.023]). La
+  anterior se entrenó con documentos de esa variante; la propuesta, solo con `mismo_tema`.
+- Aporte gramatical no demostrado: +0.010 [−0.011, 0.032] y −0.007 [−0.026, 0.010].
+- Medidas clásicas, propuesta en `mismo_tema` (`medidas_clasicas.md`): por carácter, sensibilidad
+  67 %, especificidad 86 %, precisión 35 %; por documento, 70 %, 71 % y 71 % (la mitad de los
+  documentos tiene inserciones).
+- Casos tocados por longitud en `mismo_tema`: cortos 20 %, medios 56 %, largos 81 %.
+
+Los límites de `ES.md` se mantienen: inserciones artificiales, dos repositorios y métrica propia.
+Este conjunto de prueba ya está usado.

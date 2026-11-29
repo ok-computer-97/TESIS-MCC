@@ -4,6 +4,76 @@ Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un �
 
 PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`. Conjunto en español: `ES.md`.
 
+## es-tesis · español desarrollo (CV 5 grupos, mismo_tema)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| pasos | entrena | 0.370 | 0.344 | 0.396 | 0.343 | 0.402 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.369 | 0.345 | 0.394 | 0.348 | 0.395 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.361 | 0.335 | 0.386 | 0.341 | 0.384 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.356 | 0.331 | 0.382 | 0.348 | 0.367 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.355 | 0.330 | 0.381 | 0.321 | 0.400 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| pasos | entrena | 0.355 | 0.332 | 0.380 | 0.307 | 0.424 | 1.006 | 20261129-113106-es-propuesta-desarrollo |
+| pasos | entrena | 0.354 | 0.328 | 0.380 | 0.318 | 0.399 | 1.000 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.353 | 0.329 | 0.377 | 0.316 | 0.401 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.352 | 0.327 | 0.376 | 0.300 | 0.428 | 1.004 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.350 | 0.325 | 0.375 | 0.302 | 0.418 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| pasos | entrena | 0.350 | 0.326 | 0.374 | 0.313 | 0.398 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| pasos | entrena | 0.337 | 0.309 | 0.366 | 0.286 | 0.411 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.322 | 0.295 | 0.348 | 0.283 | 0.374 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.287 | 0.262 | 0.311 | 0.233 | 0.377 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.267 | 0.241 | 0.292 | 0.212 | 0.361 | 1.000 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.247 | 0.221 | 0.272 | 0.169 | 0.461 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.216 | 0.192 | 0.242 | 0.162 | 0.328 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.207 | 0.184 | 0.231 | 0.155 | 0.316 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
+| ablacion | entrena | 0.191 | 0.168 | 0.215 | 0.127 | 0.390 | 1.000 | 20261129-113106-es-propuesta-desarrollo |
+
+## es-tesis · español desarrollo, comparación preliminar (mismo_tema)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| propuesta (fuera de muestra, CV) | entrena | 0.370 | 0.345 | 0.396 | 0.344 | 0.402 | 1.002 | 20261129-115331-es-propuesta-preliminar |
+| oberreuter_replica | no usa | 0.260 | 0.240 | 0.278 | 0.251 | 0.340 | 1.162 | 20261129-115331-es-propuesta-preliminar |
+| propuesta (adaptación) | solo elige umbral/variante | 0.250 | 0.229 | 0.271 | 0.220 | 0.317 | 1.055 | 20261129-115331-es-propuesta-preliminar |
+| estilo_palabras (congelado) | entrena | 0.200 | 0.173 | 0.228 | 0.457 | 0.128 | 1.000 | 20261129-115331-es-propuesta-preliminar |
+| stamatatos_2009 | no usa | 0.180 | 0.168 | 0.192 | 0.161 | 0.432 | 1.471 | 20261129-115331-es-propuesta-preliminar |
+| marcar_todo | no usa | 0.164 | 0.150 | 0.177 | 0.089 | 1.000 | 1.000 | 20261129-115331-es-propuesta-preliminar |
+| marcar_al_azar | no usa | 0.098 | 0.092 | 0.105 | 0.100 | 0.212 | 1.608 | 20261129-115331-es-propuesta-preliminar |
+| tesis_corregida_unida | solo elige umbral/variante | 0.073 | 0.068 | 0.079 | 0.099 | 0.745 | 4.180 | 20261129-115331-es-propuesta-preliminar |
+| tesis_publicada | solo elige umbral/variante | 0.065 | 0.060 | 0.070 | 0.111 | 0.138 | 2.747 | 20261129-115331-es-propuesta-preliminar |
+| tesis_corregida | solo elige umbral/variante | 0.050 | 0.046 | 0.053 | 0.113 | 0.471 | 11.858 | 20261129-115331-es-propuesta-preliminar |
+
+## es-tesis · español desarrollo, mejoras (CV 5 grupos, mismo_tema)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| M2 semilla 43 | entrena | 0.373 | 0.349 | 0.396 | 0.335 | 0.420 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| M3 vecindad | entrena | 0.371 | 0.347 | 0.397 | 0.358 | 0.386 | 1.000 | 20261129-121922-es-propuesta-mejoras |
+| M0 punto de partida | entrena | 0.370 | 0.344 | 0.396 | 0.343 | 0.402 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| M1 otro_tema | entrena | 0.364 | 0.338 | 0.387 | 0.350 | 0.379 | 1.000 | 20261129-121922-es-propuesta-mejoras |
+| M4 regular | entrena | 0.361 | 0.336 | 0.386 | 0.337 | 0.391 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| final sin gramatical | entrena | 0.361 | 0.335 | 0.386 | 0.341 | 0.384 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| M4 lento | entrena | 0.360 | 0.335 | 0.386 | 0.337 | 0.388 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| M4 pequeno | entrena | 0.355 | 0.329 | 0.379 | 0.340 | 0.373 | 1.002 | 20261129-121922-es-propuesta-mejoras |
+| M4 grande | entrena | 0.353 | 0.326 | 0.378 | 0.324 | 0.388 | 1.000 | 20261129-121922-es-propuesta-mejoras |
+
+## es-tesis · español mismo_tema (prueba nueva)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| propuesta | entrena | 0.402 | 0.358 | 0.441 | 0.371 | 0.438 | 1.000 | 20261129-151648-es-propuesta-final |
+| propuesta_sin_gramatical | entrena | 0.392 | 0.347 | 0.432 | 0.388 | 0.396 | 1.000 | 20261129-151648-es-propuesta-final |
+| estilo_palabras (reentrenado) | entrena | 0.370 | 0.320 | 0.417 | 0.369 | 0.372 | 1.000 | 20261129-151648-es-propuesta-final |
+| oberreuter_replica | no usa | 0.296 | 0.260 | 0.329 | 0.294 | 0.380 | 1.176 | 20261129-151648-es-propuesta-final |
+| propuesta (adaptación) | solo elige umbral/variante | 0.288 | 0.249 | 0.322 | 0.245 | 0.376 | 1.043 | 20261129-151648-es-propuesta-final |
+| estilo_palabras (congelado) | entrena | 0.265 | 0.208 | 0.319 | 0.487 | 0.182 | 1.000 | 20261129-151648-es-propuesta-final |
+| stamatatos_2009 | no usa | 0.201 | 0.176 | 0.225 | 0.165 | 0.497 | 1.353 | 20261129-151648-es-propuesta-final |
+| marcar_todo | no usa | 0.167 | 0.144 | 0.189 | 0.091 | 1.000 | 1.000 | 20261129-151648-es-propuesta-final |
+| marcar_al_azar | no usa | 0.098 | 0.085 | 0.110 | 0.104 | 0.201 | 1.638 | 20261129-151648-es-propuesta-final |
+| tesis_corregida_unida | solo elige umbral/variante | 0.072 | 0.062 | 0.081 | 0.092 | 0.781 | 3.892 | 20261129-151648-es-propuesta-final |
+| tesis_publicada | solo elige umbral/variante | 0.069 | 0.060 | 0.078 | 0.119 | 0.159 | 2.891 | 20261129-151648-es-propuesta-final |
+| tesis_corregida | solo elige umbral/variante | 0.050 | 0.045 | 0.056 | 0.122 | 0.510 | 13.887 | 20261129-151648-es-propuesta-final |
+
 ## es-tesis · español mismo_tema (prueba)
 
 | enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
@@ -23,6 +93,23 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 | tesis_corregida_unida | solo elige umbral/variante | 0.073 | 0.063 | 0.082 | 0.096 | 0.761 | 4.103 | 20261129-095030-es-final |
 | tesis_publicada | solo elige umbral/variante | 0.065 | 0.056 | 0.073 | 0.112 | 0.138 | 2.752 | 20261129-095030-es-final |
 | tesis_corregida | solo elige umbral/variante | 0.054 | 0.048 | 0.060 | 0.131 | 0.516 | 13.689 | 20261129-095030-es-final |
+
+## es-tesis · español otro_tema (prueba nueva)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| estilo_palabras (reentrenado) | entrena | 0.521 | 0.479 | 0.559 | 0.449 | 0.619 | 1.000 | 20261129-151648-es-propuesta-final |
+| propuesta_sin_gramatical | entrena | 0.478 | 0.436 | 0.515 | 0.424 | 0.548 | 1.000 | 20261129-151648-es-propuesta-final |
+| propuesta | entrena | 0.471 | 0.429 | 0.509 | 0.398 | 0.577 | 1.000 | 20261129-151648-es-propuesta-final |
+| estilo_palabras (congelado) | entrena | 0.424 | 0.381 | 0.468 | 0.601 | 0.328 | 1.000 | 20261129-151648-es-propuesta-final |
+| oberreuter_replica | no usa | 0.361 | 0.322 | 0.395 | 0.307 | 0.504 | 1.082 | 20261129-151648-es-propuesta-final |
+| propuesta (adaptación) | solo elige umbral/variante | 0.303 | 0.263 | 0.339 | 0.233 | 0.446 | 1.016 | 20261129-151648-es-propuesta-final |
+| stamatatos_2009 | no usa | 0.225 | 0.199 | 0.250 | 0.178 | 0.604 | 1.334 | 20261129-151648-es-propuesta-final |
+| marcar_todo | no usa | 0.167 | 0.144 | 0.188 | 0.091 | 1.000 | 1.000 | 20261129-151648-es-propuesta-final |
+| marcar_al_azar | no usa | 0.101 | 0.088 | 0.113 | 0.103 | 0.209 | 1.586 | 20261129-151648-es-propuesta-final |
+| tesis_corregida_unida | solo elige umbral/variante | 0.069 | 0.059 | 0.078 | 0.084 | 0.809 | 3.599 | 20261129-151648-es-propuesta-final |
+| tesis_publicada | solo elige umbral/variante | 0.064 | 0.056 | 0.072 | 0.128 | 0.117 | 2.739 | 20261129-151648-es-propuesta-final |
+| tesis_corregida | solo elige umbral/variante | 0.054 | 0.047 | 0.060 | 0.124 | 0.413 | 10.770 | 20261129-151648-es-propuesta-final |
 
 ## es-tesis · español otro_tema (prueba)
 
@@ -146,6 +233,10 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 | 20261128-141920-pan10-desarrollo | 2026-11-28T14:19:20 | 47e62ba2ceed94fc | 243d94ca71082c40 |  |
 | 20261128-223713-pan10-final | 2026-11-28T22:37:13 | 47e62ba2ceed94fc | 243d94ca71082c40 |  |
 | 20261129-095030-es-final | 2026-11-29T09:50:30 | df841fd5b49353f2 | 9dc66db99ebe422a |  |
+| 20261129-113106-es-propuesta-desarrollo | 2026-11-29T11:31:06 | af0eae10ccce1a82 | 9dc66db99ebe422a |  |
+| 20261129-115331-es-propuesta-preliminar | 2026-11-29T11:53:31 | af0eae10ccce1a82 | 9dc66db99ebe422a |  |
+| 20261129-121922-es-propuesta-mejoras | 2026-11-29T12:19:22 | 04f014c93adc538c | 9dc66db99ebe422a |  |
+| 20261129-151648-es-propuesta-final | 2026-11-29T15:16:48 | f05e92faf24abf8d | 9dc66db99ebe422a |  |
 | retro-evaluar |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta-v2 |  |  |  | importada; el código no se capturó al ejecutarla |
