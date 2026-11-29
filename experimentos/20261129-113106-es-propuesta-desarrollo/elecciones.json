@@ -1,0 +1,37 @@
+{
+  "propuesta": {
+    "base": 400,
+    "multi": false,
+    "clases": true,
+    "grupos": [
+      "gramatical",
+      "funcionales",
+      "caracteres",
+      "puntuacion",
+      "oraciones",
+      "estilometria",
+      "palabras"
+    ],
+    "suavizado": 3,
+    "hueco": 10000,
+    "minimo": 4000,
+    "umbral": 0.23373480677604672
+  },
+  "propuesta_sin_gramatical": {
+    "base": 400,
+    "multi": false,
+    "clases": true,
+    "grupos": [
+      "funcionales",
+      "caracteres",
+      "puntuacion",
+      "oraciones",
+      "estilometria",
+      "palabras"
+    ],
+    "suavizado": 3,
+    "hueco": 10000,
+    "minimo": 4000,
+    "umbral": 0.2523582518100738
+  }
+}
