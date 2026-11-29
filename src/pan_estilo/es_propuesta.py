@@ -30,7 +30,6 @@ from .es_limpieza import filtrar_parrafo, parrafos_limpios
 from .es_rasgos import activar, rasgos_documento
 from .pan10_experimento import MEJORA_MINIMA, _bootstrap
 from .pan10_sistemas import (
-    MAX_VENTANAS,
     POSPROCESOS,
     conteos_elegidos,
     elegir,
@@ -72,6 +71,15 @@ VISTAS_DE = {
 }
 GRUPOS = (*VISTAS_DE, "estilometria", "palabras")
 P0 = {"base": 400, "multi": False, "clases": False}
+DESARROLLO = "20261129-113106-es-propuesta-desarrollo"
+MAX_VENTANAS = 1_000_000
+VECINDAD = 4  # posiciones; con paso de un cuarto de ventana no hay solapamiento
+AJUSTES = {
+    "lento": dict(max_iter=600, learning_rate=0.03),
+    "pequeno": dict(max_leaf_nodes=15),
+    "regular": dict(min_samples_leaf=200, l2_regularization=1.0),
+    "grande": dict(max_leaf_nodes=63, min_samples_leaf=100),
+}
 
 
 def ruta_receta(nombre: str) -> Path:
@@ -107,13 +115,16 @@ def construir_v2(nombre: str, semilla: int = 42) -> dict:
     destino = DIR_CORPUS / nombre
     if destino.exists():
         raise SystemExit(f"{destino} ya existe: bórralo a propósito para reconstruir")
-    if nombre == "desarrollo":
+    desfase = 0
+    if nombre.startswith("desarrollo"):
         tesis, cuenta = cargar_tesis(registro="descargas_v1.csv")
-        partes = partes_desarrollo(tesis, semilla)
+        partes = partes_desarrollo(tesis, 42)  # los mismos grupos en todas las construcciones
+        if nombre == "desarrollo_s43":  # otras inserciones, en la otra mitad de anfitrionas
+            semilla, desfase = 43, 1
     else:
         tesis, cuenta = cargar_tesis(excluir="descargas_v1.csv")
         partes = parte_prueba(tesis, semilla)
-    receta = construir(tesis, destino, semilla, partes=partes)
+    receta = construir(tesis, destino, semilla, partes=partes, desfase=desfase)
     receta["depuracion"] = {**cuenta, "tesis_utiles": len(tesis)}
     ruta_receta(nombre).write_text(
         json.dumps(receta, indent=1, ensure_ascii=False), encoding="utf-8"
@@ -188,7 +199,26 @@ def rasgos(d: dict, c: dict, grupos: tuple[str, ...]) -> np.ndarray:
     for nombre in extra:
         y = v[nombre].astype(np.float32)
         salida += [y, z(y)]
-    return np.hstack(salida)
+    x = np.hstack(salida)
+    if c.get("vecinas"):
+        x = np.hstack([x, *(diferencia_con_vecina(x, s) for s in (-VECINDAD, VECINDAD))])
+    return x
+
+
+def diferencia_con_vecina(x: np.ndarray, salto: int) -> np.ndarray:
+    """x[i] - x[i + salto]; NaN donde no hay vecina (el clasificador lo admite)."""
+    d = np.full_like(x, np.nan)
+    if len(x) > abs(salto):
+        if salto > 0:
+            d[:-salto] = x[:-salto] - x[salto:]
+        else:
+            d[-salto:] = x[-salto:] - x[:salto]
+    return d
+
+
+def crear_clasificador(ajuste: str, semilla: int):
+    modelo = crear_modelo("gbm_ventanas", semilla)
+    return modelo.set_params(**AJUSTES[ajuste]) if ajuste != "actual" else modelo
 
 
 def entrenar(docs: list[dict], c: dict, grupos: tuple, semilla: int):
@@ -199,7 +229,7 @@ def entrenar(docs: list[dict], c: dict, grupos: tuple, semilla: int):
     if len(y) > MAX_VENTANAS:
         filas = np.random.default_rng(semilla).choice(len(y), MAX_VENTANAS, replace=False)
         x, y, w = x[filas], y[filas], w[filas]
-    return crear_modelo("gbm_ventanas", semilla).fit(x, y, sample_weight=w)
+    return crear_clasificador(c.get("clf", "actual"), semilla).fit(x, y, sample_weight=w)
 
 
 def probabilidades(modelo, docs: list[dict], c: dict, grupos: tuple) -> list[np.ndarray]:
@@ -220,13 +250,23 @@ def _detectar_uno(d: dict, p: np.ndarray, base: int, posproceso: tuple, umbral: 
     return posprocesar(d["ventanas"][base]["tramos"], marcadas, hueco, minimo)
 
 
-def evaluar_cv(docs: list[dict], c: dict, grupos: tuple, p: Parametros) -> dict:
-    """Modelo, umbral y posprocesado de cada grupo salen de los otros grupos."""
+def entrenamiento_pliegue(docs: list[dict], extras: list[dict], k: int) -> list[dict]:
+    """Documentos de los demás grupos; ningún autor del grupo k entra en entrenamiento."""
+    return [d for d in (*docs, *extras) if d["grupo"] != k]
+
+
+def evaluar_cv(
+    docs: list[dict], c: dict, grupos: tuple, p: Parametros, extras: list[dict] | None = None
+) -> dict:
+    """Modelo, umbral y posprocesado de cada grupo salen de los otros grupos.
+
+    `extras` solo se usa para entrenar; se evalúan siempre los documentos de `docs`.
+    """
     pliegue = np.array([d["grupo"] for d in docs])
     probs: list = [None] * len(docs)
     for k in np.unique(pliegue):
         modelo = entrenar(
-            [docs[i] for i in np.flatnonzero(pliegue != k)], c, grupos, p.semilla + int(k)
+            entrenamiento_pliegue(docs, extras or [], k), c, grupos, p.semilla + int(k)
         )
         prueba = np.flatnonzero(pliegue == k)
         for i, s in zip(prueba, probabilidades(modelo, [docs[i] for i in prueba], c, grupos)):
@@ -332,6 +372,101 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
         parte = t[t.tabla == tabla].drop(columns="tabla").dropna(axis=1, how="all").fillna("")
         texto += [f"## {tabla}", _tabla_md(parte)]
     texto.append(f"Diseño: `{json.dumps(config)}`")
+    (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
+    return corrida.dir
+
+
+# ---------------------------------------------------------------- mejoras (enmienda 1)
+
+
+def documentos_extra(c: dict, p: Parametros) -> list[dict]:
+    """Documentos adicionales de entrenamiento según las mejoras activas."""
+    fuentes = []
+    if c.get("otro"):
+        fuentes.append(("desarrollo", "otro_tema"))
+    if c.get("s43"):
+        fuentes.append(("desarrollo_s43", "mismo_tema"))
+        if c.get("otro"):
+            fuentes.append(("desarrollo_s43", "otro_tema"))
+    salida = []
+    for nombre, variante in fuentes:
+        for d in preparar(nombre, variante, p.procesos):
+            # Sin inserciones, `otro_tema` repite exactamente los documentos de `mismo_tema`
+            if variante == "mismo_tema" or d["casos"]:
+                salida.append({**d, "id": f"{nombre}/{variante}/{d['id']}"})
+    return salida
+
+
+def mejorar(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
+    anterior = json.loads((raiz / DESARROLLO / "elecciones.json").read_text())["propuesta"]
+    config = {k: anterior[k] for k in ("base", "multi", "clases")}
+    corrida = Corrida(
+        "es-propuesta-mejoras", "supervisado", "es-tesis",
+        {**p.__dict__, "desde": DESARROLLO,
+         **{f"sha256_{n}": hashlib.sha256(ruta_receta(n).read_bytes()).hexdigest()
+            for n in ("desarrollo", "desarrollo_s43")}},
+        raiz,
+    )  # fmt: skip
+    docs = preparar("desarrollo", "mismo_tema", p.procesos)
+    pasos, filas = [], []
+
+    def probar(nombre: str, c: dict, grupos: tuple = GRUPOS, referencia=None):
+        inicio = time.time()
+        extras = documentos_extra(c, p)
+        ventanas = sum(len(d["ventanas"][c["base"]]["tramos"]) for d in (*docs, *extras))
+        r = evaluar_cv(docs, c, grupos, p, extras)
+        inf, sup = np.quantile(r["bolsa"], [0.025, 0.975])
+        info = {"paso": nombre, "plagdet": r["plagdet"], "precision": r["precision"],
+                "recall": r["recall"], "documentos_extra": len(extras),
+                "ventanas_totales": ventanas}  # fmt: skip
+        acepta = None
+        if referencia is not None:
+            dif = np.quantile(r["bolsa"] - referencia["bolsa"], [0.025, 0.975])
+            mejora = r["plagdet"] - referencia["plagdet"]
+            acepta = bool(mejora >= MEJORA_MINIMA and dif[0] > 0)
+            info |= {"diferencia": mejora, "dif_inf": float(dif[0]), "dif_sup": float(dif[1]),
+                     "cumple": acepta}  # fmt: skip
+        pasos.append(info)
+        filas.append(
+            {"particion": "español desarrollo, mejoras (CV 5 grupos, mismo_tema)",
+             "nivel": "intrinseco", "metodo": nombre, "metrica": "plagdet", "valor": r["plagdet"],
+             "ic95_inf": float(inf), "ic95_sup": float(sup), "precision": r["precision"],
+             "recall": r["recall"], "granularidad": r["granularidad"],
+             "notas": json.dumps(r["eleccion"])}
+        )  # fmt: skip
+        pd.DataFrame(pasos).to_csv(corrida.dir / "pasos.csv", index=False)
+        print(f"[{nombre}] plagdet {r['plagdet']:.4f} cumple={acepta} ventanas {ventanas} "
+              f"({time.time() - inicio:.0f} s)", flush=True)  # fmt: skip
+        return r, acepta
+
+    actual, _ = probar("M0 punto de partida", config)
+    for nombre, cambio in (("M1 otro_tema", "otro"), ("M2 semilla 43", "s43"),
+                           ("M3 vecindad", "vecinas")):  # fmt: skip
+        candidata = {**config, cambio: True}
+        r, ok = probar(nombre, candidata, referencia=actual)
+        if ok:
+            config, actual = candidata, r
+    ajustes = [(probar(f"M4 {a}", {**config, "clf": a}, referencia=actual), a) for a in AJUSTES]
+    validos = [(r["plagdet"], a, r) for (r, ok), a in ajustes if ok]
+    if validos:
+        _, elegido, actual = max(validos, key=lambda x: x[0])
+        config = {**config, "clf": elegido}
+    sin = tuple(g for g in GRUPOS if g != "gramatical")
+    sin_r, _ = probar("final sin gramatical", config, sin)
+
+    elecciones = {"propuesta": actual["eleccion"], "propuesta_sin_gramatical": sin_r["eleccion"]}
+    extras = documentos_extra(config, p)
+    for nombre, e in elecciones.items():
+        modelo = entrenar([*docs, *extras], e, tuple(e["grupos"]), p.semilla)
+        joblib.dump(modelo, corrida.dir / f"modelo_{nombre}.joblib")
+    corrida.registrar(filas)
+    corrida.guardar_json("elecciones.json", elecciones)
+    texto = [
+        "# Propuesta en español: mejoras sobre el desarrollo",
+        "Reglas en la enmienda 1 de `PROPUESTA_ES.md`. Cifras de desarrollo, no de prueba.",
+        _tabla_md(pd.DataFrame(pasos).fillna("")),
+        f"Diseño final: `{json.dumps(config)}`",
+    ]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
     return corrida.dir
 

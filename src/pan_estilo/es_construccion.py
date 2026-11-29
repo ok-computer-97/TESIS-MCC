@@ -270,6 +270,7 @@ def construir(
     semilla: int = 42,
     anfitrionas: int = ANFITRIONAS,
     partes: dict[str, tuple[list[Tesis], list[Tesis]]] | None = None,
+    desfase: int = 0,
 ) -> dict:
     """Escribe las dos variantes de cada parte y devuelve la receta (sin texto).
 
@@ -285,7 +286,7 @@ def construir(
         for j, t in enumerate(hospedan):
             a, b = tramo(t, azar)
             palabras = sum(len(p.split()) for p in t.parrafos[a:b])
-            casos = sortear_casos(palabras, b - a, azar) if j % 2 == 0 else []
+            casos = sortear_casos(palabras, b - a, azar) if (j + desfase) % 2 == 0 else []
             plan.append((t, a, b, casos))
         vectores = TfidfVectorizer(sublinear_tf=True, stop_words=sorted(VACIAS_ES), min_df=2)
         matriz = vectores.fit_transform(

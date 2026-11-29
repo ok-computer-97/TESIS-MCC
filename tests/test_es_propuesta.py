@@ -1,7 +1,18 @@
+import json
+
 import numpy as np
+import pytest
 
 from pan_estilo.es_construccion import Tesis
-from pan_estilo.es_propuesta import GRUPOS, parte_prueba, partes_desarrollo, rasgos
+from pan_estilo.es_propuesta import (
+    GRUPOS,
+    diferencia_con_vecina,
+    entrenamiento_pliegue,
+    parte_prueba,
+    partes_desarrollo,
+    rasgos,
+    ruta_receta,
+)
 from pan_estilo.pan10_sistemas import rasgos as rasgos_pan10
 from pan_estilo.pan11_rasgos import NOMBRES, TAMANOS
 
@@ -47,3 +58,32 @@ def test_grupos_disjuntos_y_prueba_sin_solapamiento():
     assert all(h == d for h, d in partes.values())
     ((hospedan, donan),) = parte_prueba(tesis, 42, 40).values()
     assert len(hospedan) == 40 and not {t.clave for t in hospedan} & {t.clave for t in donan}
+
+
+def test_vecindad_y_ausencia_de_mejoras():
+    x = np.arange(12, dtype=np.float32).reshape(6, 2)
+    antes, despues = diferencia_con_vecina(x, -4), diferencia_con_vecina(x, 4)
+    assert np.isnan(antes[:4]).all() and np.array_equal(antes[4:], x[4:] - x[:2])
+    assert np.isnan(despues[2:]).all() and np.array_equal(despues[:2], x[:2] - x[4:])
+    d, c = _doc(), {"base": 400, "multi": False, "clases": False}
+    ancho = rasgos(d, c, GRUPOS).shape[1]
+    assert rasgos(d, {**c, "vecinas": True}, GRUPOS).shape[1] == 3 * ancho
+
+
+def test_ningun_autor_cruza_pliegues():
+    docs = [{"grupo": k % 5, "id": k} for k in range(20)]
+    extras = [{"grupo": k % 5, "id": 100 + k} for k in range(40)]
+    for k in range(5):
+        assert all(d["grupo"] != k for d in entrenamiento_pliegue(docs, extras, k))
+    grupos: dict[str, set] = {}
+    for nombre in ("desarrollo", "desarrollo_s43"):
+        ruta = ruta_receta(nombre)
+        if not ruta.exists():
+            pytest.skip(f"falta {ruta.name}")
+        for d in json.loads(ruta.read_text(encoding="utf-8"))["documentos"]:
+            claves = {d["anfitriona"]} | {
+                c["donante"] for v in d["variantes"].values() for c in v["casos"]
+            }
+            for clave in claves:
+                grupos.setdefault(clave, set()).add(d["parte"])
+    assert grupos and all(len(g) == 1 for g in grupos.values())

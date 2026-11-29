@@ -44,6 +44,7 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["experimentos"]  # copias de lo ejecutado: no se reescriben
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

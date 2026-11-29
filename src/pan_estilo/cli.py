@@ -62,10 +62,12 @@ def _argumentos() -> argparse.Namespace:
     es.add_argument("--verificar", default="", help="run_id a reproducir")
 
     c2 = sub.add_parser("es-construir-v2", help="Documentos de PROPUESTA_ES.md")
-    c2.add_argument("conjunto", choices=("desarrollo", "prueba_nueva"))
+    c2.add_argument("conjunto", choices=("desarrollo", "desarrollo_s43", "prueba_nueva"))
 
     d2 = sub.add_parser("es-desarrollar", help="Desarrollo de la propuesta en español")
     d2.add_argument("--prueba", type=int, default=0)
+
+    sub.add_parser("es-mejorar", help="Mejoras de la enmienda 1 de PROPUESTA_ES.md")
 
     f2 = sub.add_parser("es-propuesta-final", help="Evaluación única en tesis nuevas")
     f2.add_argument("--desde", required=True)
@@ -185,6 +187,10 @@ def main() -> None:
 
         destino = desarrollar(Parametros(), a.prueba)
         print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "es-mejorar":
+        from .es_propuesta import mejorar
+
+        print(f"\nListo. Revisa {mejorar(Parametros()) / 'reporte.md'}")
     elif a.comando == "es-propuesta-final":
         from .es_propuesta import evaluar_final
 
