@@ -107,3 +107,22 @@ Efecto sobre 900 tesis y 168 315 párrafos: el filtro de formato quita 1 093 pá
 - **`otro_tema`:** donante al azar de la misma parte con otra área de un nivel.
 - La receta (`referencias/es_receta.json`) guarda identificadores, licencias, tramos y desfases, sin
   texto ni nombres.
+
+## Enmienda 2: detalle de la evaluación (antes de calcular puntuaciones en español)
+
+- **Resultado principal:** `estilo_palabras` en transferencia congelada, variante `mismo_tema`,
+  con el criterio de «generaliza» de arriba. Los demás modelos y escenarios son secundarios y se
+  informan con los mismos contrastes.
+- `solo umbral` y `reentrenado` usan la parte de adaptación de la misma variante. En `reentrenado`
+  se mantiene el diseño (tamaño de ventana y grupos de rasgos) y se vuelven a entrenar el
+  clasificador y a elegir umbral y posprocesado.
+- `propuesta` se informa congelada (variante y umbral de PAN-PC-10) y elegida en adaptación.
+- El método de la tesis necesita elegir regla y umbral: se eligen en adaptación, lo que le da
+  ventaja frente a la transferencia congelada. A `tesis_corregida` y `tesis_publicada` se añade
+  `tesis_corregida_unida`, que junta oraciones marcadas consecutivas (corrección ya usada en
+  PAN-PC-11 y favorable al método).
+- Desglose por longitud de caso: cobertura media y proporción de casos tocados (la precisión no se
+  puede repartir por longitud). Por longitud de documento: tercios.
+- Secundario, como cribado: proporción de documentos con y sin inserciones que reciben alguna marca.
+- Intervalos y contrastes: bootstrap por documento, pareado.
+- La prueba de funcionamiento (`--prueba`) usa solo documentos de adaptación.
