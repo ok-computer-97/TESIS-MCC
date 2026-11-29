@@ -156,3 +156,11 @@ por variante; reporte completo en `experimentos/20261129-095030-es-final/reporte
 
 **Límites:** inserciones artificiales de tesis distintas, no plagio real; dos repositorios; métrica
 propia no cotejada con la oficial; el texto proviene de una extracción automática de PDF.
+
+- **Los casos cortos quedan fuera del alcance del diseño:** con ventanas de 400 palabras y la regla
+  de etiquetar como positiva una ventana con más de la mitad de sus caracteres en un caso, una
+  inserción de 150 palabras no genera ventanas positivas, y todas las elecciones de los modelos
+  usaron un tramo mínimo de 4 000 caracteres. Su baja detección es un límite de resolución.
+- La selección interna de `reentrenado` es algo optimista: los pliegues agrupan por anfitriona y
+  los donantes se repiten entre anfitrionas de adaptación. La prueba no se ve afectada, porque sus
+  donantes son distintos.
