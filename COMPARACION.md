@@ -28,6 +28,14 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 | ablacion | entrena | 0.207 | 0.184 | 0.231 | 0.155 | 0.316 | 1.002 | 20261129-113106-es-propuesta-desarrollo |
 | ablacion | entrena | 0.191 | 0.168 | 0.215 | 0.127 | 0.390 | 1.000 | 20261129-113106-es-propuesta-desarrollo |
 
+## es-tesis · español desarrollo, BETO (CV 5 grupos, mismo_tema)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| M0 punto de partida | entrena | 0.370 | 0.344 | 0.396 | 0.343 | 0.402 | 1.002 | 20261129-160826-es-propuesta-beto |
+| M5 con BETO | entrena | 0.367 | 0.341 | 0.393 | 0.345 | 0.392 | 1.000 | 20261129-160826-es-propuesta-beto |
+| solo BETO (informativo) | entrena | 0.217 | 0.193 | 0.240 | 0.145 | 0.436 | 1.004 | 20261129-160826-es-propuesta-beto |
+
 ## es-tesis · español desarrollo, comparación preliminar (mismo_tema)
 
 | enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
@@ -237,6 +245,7 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 | 20261129-115331-es-propuesta-preliminar | 2026-11-29T11:53:31 | af0eae10ccce1a82 | 9dc66db99ebe422a |  |
 | 20261129-121922-es-propuesta-mejoras | 2026-11-29T12:19:22 | 04f014c93adc538c | 9dc66db99ebe422a |  |
 | 20261129-151648-es-propuesta-final | 2026-11-29T15:16:48 | f05e92faf24abf8d | 9dc66db99ebe422a |  |
+| 20261129-160826-es-propuesta-beto | 2026-11-29T16:08:26 | 9971d2e2f408ea15 | b01b17e3a8706aae |  |
 | retro-evaluar |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta-v2 |  |  |  | importada; el código no se capturó al ejecutarla |

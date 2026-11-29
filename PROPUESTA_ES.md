@@ -158,3 +158,10 @@ grupos, semilla y regla de aceptación (≥ 0.005 e IC 95 % pareado sobre 0).
 - Cálculo en CPU con algoritmos deterministas.
 - Si M5 no se acepta, el modelo sigue siendo el de `20261129-113106`. Si se acepta, es una cifra de
   desarrollo: confirmarla exige tesis nuevas, porque la prueba nueva ya está usada.
+
+### Resultado de la enmienda 4 (`20261129-160826-es-propuesta-beto`, desarrollo)
+
+**M5 no se acepta:** 0.367 con BETO frente a 0.370 sin él (−0.003 [−0.015, 0.011]). Solo BETO:
+0.217. Se procesaron 156 712 bloques en 30 minutos en CPU (290 recortados a 128 piezas). El modelo
+sigue siendo el de `20261129-113106`. El resultado se refiere a BETO sin ajustar y resumido como
+distancia al documento; no evalúa otras formas de usarlo.
