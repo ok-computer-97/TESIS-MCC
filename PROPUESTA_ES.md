@@ -93,3 +93,9 @@ iteraciones y tasa 0.03; `pequeno` 15 hojas; `regular` 200 muestras por hoja y L
 El límite de ventanas de entrenamiento sube a 1 000 000 para no descartar las añadidas. El modelo
 final y su versión sin el grupo gramatical se entrenan con la misma definición que la validación.
 Cada selección hace más optimista la cifra de desarrollo: solo la prueba nueva cuenta.
+
+## Decisión antes de la prueba final (2026-11-29)
+
+Ninguna mejora de la enmienda 1 cumplió la regla (`20261129-121922-es-propuesta-mejoras`) y se
+descartó probar BETO. La prueba nueva se evalúa con los modelos de
+`20261129-113106-es-propuesta-desarrollo`, mismo diseño que las dos corridas.
