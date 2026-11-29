@@ -68,3 +68,28 @@ umbrales de cada variante), `propuesta` por distancias, el método de la tesis (
 
 Los textos y modelos quedan en `data/` o fuera de git. Sigue pendiente la autorización para usar
 trabajos de estudiantes (OBS-020).
+
+## Enmienda 1: mejoras sobre el desarrollo (antes de ejecutarlas; la prueba nueva sigue sin usarse)
+
+Punto de partida: el diseño de `20261129-113106-es-propuesta-desarrollo` (0.370). La validación
+usa siempre **los mismos 877 documentos de `mismo_tema`, los mismos grupos y la misma semilla de
+bootstrap**; los documentos añadidos solo entran en entrenamiento. Para el pliegue k se entrena
+únicamente con documentos de los otros grupos, de cualquier variante o construcción.
+
+Candidatas, en este orden y sin añadir otras después de ver resultados. Cada una se acepta, sobre
+lo ya aceptado, si mejora plagdet al menos 0.005 y el IC 95 % pareado queda sobre 0.
+
+| Paso | Cambio |
+|---|---|
+| M1 | añadir al entrenamiento los documentos con inserciones de `otro_tema` (los demás son idénticos a los de `mismo_tema`) |
+| M2 | segunda construcción de las mismas tesis y grupos (semilla 43, inserciones en la otra mitad de anfitrionas), en las variantes que estén en uso |
+| M3 | rasgos de vecindad: diferencia de cada ventana con las situadas 4 posiciones antes y después (sin solapamiento con ventanas de 400); ausente en los extremos |
+| M4 | clasificador: se prueban cuatro ajustes frente al actual y se acepta el mejor de los que cumplan la regla |
+
+Ajustes de M4 (gradient boosting; el actual usa 300 iteraciones y tasa 0.05): `lento` 600
+iteraciones y tasa 0.03; `pequeno` 15 hojas; `regular` 200 muestras por hoja y L2 = 1; `grande`
+63 hojas y 100 muestras por hoja.
+
+El límite de ventanas de entrenamiento sube a 1 000 000 para no descartar las añadidas. El modelo
+final y su versión sin el grupo gramatical se entrenan con la misma definición que la validación.
+Cada selección hace más optimista la cifra de desarrollo: solo la prueba nueva cuenta.
