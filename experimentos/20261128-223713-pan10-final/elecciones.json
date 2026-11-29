@@ -1,0 +1,34 @@
+{
+  "solo_estilo": {
+    "base": 400,
+    "posproceso": true,
+    "estilo": true,
+    "suavizado": 3,
+    "hueco": 10000,
+    "minimo": 4000,
+    "umbral": 0.26887129426002637,
+    "compuerta_umbral": 0.0,
+    "plagdet_pan10": 0.42455114945589373
+  },
+  "estilo_palabras": {
+    "base": 400,
+    "posproceso": true,
+    "estilo": true,
+    "palabras": true,
+    "suavizado": 3,
+    "hueco": 10000,
+    "minimo": 4000,
+    "umbral": 0.2746801781654358,
+    "compuerta_umbral": 0.0,
+    "plagdet_pan10": 0.4414706679705738
+  },
+  "propuesta_pan10": {
+    "variante": "1000|nd1|car+pos+func+punt+mascara|media|global",
+    "umbral": 0.23124609255790707,
+    "plagdet_pan10": 0.2886413674793377
+  },
+  "oberreuter_replica": {
+    "tam": 400,
+    "delta": 0.075
+  }
+}

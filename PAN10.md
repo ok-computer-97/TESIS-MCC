@@ -95,3 +95,33 @@ E2 a E6 sobre la base ganadora, con la misma regla de aceptación. El diseño qu
 evaluación final es el de esta repetición. Solo usa PAN-PC-10; es una decisión tomada viendo
 resultados de desarrollo, lo que puede hacer algo optimista la cifra de desarrollo, no la de
 PAN-PC-11.
+
+## Resultados
+
+Desarrollo: `20261128-133108-pan10-desarrollo` (reglas originales) y `20261128-141920-pan10-desarrollo`
+(enmienda 1; diseño usado). Evaluación única: `20261128-223713-pan10-final`.
+
+| metodo | paradigma | valor | ic95_inf | ic95_sup | precision | recall | granularidad |
+|---|---|---|---|---|---|---|---|
+| estilo_palabras | supervisado | 0.385 | 0.372 | 0.399 | 0.510 | 0.310 | 1.000 |
+| solo_estilo | supervisado | 0.372 | 0.358 | 0.386 | 0.509 | 0.294 | 1.001 |
+| oberreuter_replica | no_supervisado | 0.237 | 0.228 | 0.246 | 0.216 | 0.365 | 1.209 |
+| propuesta_pan10 | no_supervisado | 0.230 | 0.218 | 0.242 | 0.376 | 0.179 | 1.075 |
+| stamatatos_2009 | no_supervisado | 0.174 | 0.165 | 0.182 | 0.148 | 0.430 | 1.407 |
+
+| contraste | diferencia | ic95_inf | ic95_sup |
+|---|---|---|---|
+| estilo_palabras − solo_estilo | 0.013 | 0.008 | 0.019 |
+| solo_estilo − oberreuter_replica | 0.135 | 0.124 | 0.146 |
+
+- **Criterio cumplido:** las dos versiones supervisadas superan 0.33 con el IC 95 % entero por
+  encima («solo estilo» 0.372, IC 0.358–0.386).
+- **No se supera sin etiquetas:** `propuesta_pan10` queda en 0.230.
+- **La réplica de Oberreuter no reproduce lo publicado** (0.237; P 0.216, R 0.365, gran. 1.209,
+  frente a 0.33; 0.31, 0.34, 1.00). El artículo no fija paso, normalización ni ajuste por longitud.
+  No sirve de control de la métrica ni mide la fuerza real del ganador; no se reajustó.
+- `stamatatos_2009` coincide con la corrida `20261128-105216-pan11`.
+- La métrica sigue siendo una implementación propia, sin cotejar con el script oficial.
+- Se compara un sistema supervisado (entrenado en PAN-PC-10) con un ganador no supervisado.
+- En desarrollo, la compuerta por documento, la combinación de ventanas y las clases de trigramas
+  no se aceptaron.

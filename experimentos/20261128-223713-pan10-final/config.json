@@ -1,0 +1,46 @@
+{
+  "run_id": "20261128-223713-pan10-final",
+  "paradigma": "ambos",
+  "dataset": "pan-pc-11",
+  "comando": "pan-estilo pan10-final --desde 20261128-141920-pan10-desarrollo",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "prueba": 0,
+    "desde": "20261128-141920-pan10-desarrollo",
+    "diseno": {
+      "solo_estilo": {
+        "base": 400,
+        "posproceso": true,
+        "estilo": true
+      },
+      "estilo_palabras": {
+        "base": 400,
+        "posproceso": true,
+        "estilo": true,
+        "palabras": true
+      }
+    }
+  },
+  "sha_codigo": "47e62ba2ceed94fc",
+  "sha_lock": "243d94ca71082c40",
+  "git": {
+    "commit": "ebd8e606c9221b72472676ef45810f36379a63fb",
+    "sucio": false
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}
