@@ -28,7 +28,8 @@ COLUMNAS = [
     "sha_codigo", "sha_lock", "notas",
 ]  # fmt: skip
 PAQUETES = ("numpy", "scipy", "pandas", "scikit-learn", "spacy", "en-core-web-sm",
-            "es-core-news-lg", "rapidfuzz")  # fmt: skip
+            "es-core-news-lg", "rapidfuzz",
+            "torch", "transformers")  # fmt: skip
 
 
 def archivos_de_codigo() -> list[Path]:

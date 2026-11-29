@@ -20,6 +20,8 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "spacy>=3.8.18",
+    "torch>=2.15.0",
+    "transformers>=5.22.2",
 ]
 
 [project.scripts]
@@ -49,3 +51,7 @@ extend-exclude = ["experimentos"]  # copias de lo ejecutado: no se reescriben
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["B905"]  # los zip del proyecto tienen longitudes iguales por construcción
+
+[tool.uv]
+# Librerías de BETO: no instalar versiones publicadas hace pocos días
+exclude-newer-package = { torch = "2026-11-10T00:00:00Z", transformers = "2026-11-10T00:00:00Z", huggingface-hub = "2026-11-10T00:00:00Z", hf-xet = "2026-11-10T00:00:00Z", tokenizers = "2026-11-10T00:00:00Z", safetensors = "2026-11-10T00:00:00Z", regex = "2026-11-10T00:00:00Z", filelock = "2026-11-10T00:00:00Z", fsspec = "2026-11-10T00:00:00Z", httpx2 = "2026-11-10T00:00:00Z", httpcore2 = "2026-11-10T00:00:00Z", truststore = "2026-11-10T00:00:00Z", networkx = "2026-11-10T00:00:00Z", sympy = "2026-11-10T00:00:00Z", mpmath = "2026-11-10T00:00:00Z" }

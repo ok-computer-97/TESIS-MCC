@@ -139,3 +139,22 @@ variante, de tesis no usadas antes.
 
 Los límites de `ES.md` se mantienen: inserciones artificiales, dos repositorios y métrica propia.
 Este conjunto de prueba ya está usado.
+
+## Enmienda 4: BETO sin ajustar (antes de calcular nada)
+
+Candidata única **M5**, posterior a la prueba nueva, frente a M0 (0.370) con los mismos documentos,
+grupos, semilla y regla de aceptación (≥ 0.005 e IC 95 % pareado sobre 0).
+
+- **Modelo:** `dccuchile/bert-base-spanish-wwm-cased` (BETO, con mayúsculas), revisión
+  `35695e6a39cb1254b606e9d72d89dd53fb1e384d`: conversión a safetensors del bot de Hugging Face
+  (solicitud de cambio 3, no aprobada por los autores). Licencia CC BY 4.0 según los autores, que
+  advierten no garantizar la de todos los textos de entrenamiento. Solo se cargan safetensors.
+- **Uso:** sin ajustar. Cada bloque de 50 palabras (como máximo 128 piezas) se representa con la
+  media de la última capa, sin `[CLS]`, `[SEP]` ni relleno. Ventana = media de sus bloques;
+  documento = media de todos.
+- **Rasgos añadidos:** distancia coseno de la ventana a su documento y su valor estandarizado
+  dentro del documento. No se ajusta nada sobre el conjunto.
+- Informativo: un modelo «solo BETO» (con el tamaño del documento).
+- Cálculo en CPU con algoritmos deterministas.
+- Si M5 no se acepta, el modelo sigue siendo el de `20261129-113106`. Si se acepta, es una cifra de
+  desarrollo: confirmarla exige tesis nuevas, porque la prueba nueva ya está usada.
