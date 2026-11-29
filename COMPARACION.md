@@ -2,7 +2,47 @@
 
 Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único corpus y partición: **no compares cifras entre tablas**.
 
-PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`.
+PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`. Conjunto en español: `ES.md`.
+
+## es-tesis · español mismo_tema (prueba)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| estilo_palabras (reentrenado) | entrena | 0.423 | 0.378 | 0.464 | 0.433 | 0.413 | 1.000 | 20261129-095030-es-final |
+| solo_estilo (reentrenado) | entrena | 0.399 | 0.357 | 0.438 | 0.340 | 0.482 | 1.000 | 20261129-095030-es-final |
+| estilo_palabras (solo umbral) | entrena | 0.382 | 0.343 | 0.420 | 0.351 | 0.440 | 1.029 | 20261129-095030-es-final |
+| solo_estilo (solo umbral) | entrena | 0.324 | 0.283 | 0.361 | 0.282 | 0.379 | 1.000 | 20261129-095030-es-final |
+| oberreuter_replica | no usa | 0.307 | 0.271 | 0.337 | 0.274 | 0.415 | 1.105 | 20261129-095030-es-final |
+| propuesta (adaptación) | solo elige umbral/variante | 0.284 | 0.245 | 0.316 | 0.233 | 0.389 | 1.038 | 20261129-095030-es-final |
+| estilo_palabras (congelado) | entrena | 0.246 | 0.200 | 0.293 | 0.506 | 0.163 | 1.000 | 20261129-095030-es-final |
+| stamatatos_2009 | no usa | 0.199 | 0.176 | 0.219 | 0.181 | 0.480 | 1.504 | 20261129-095030-es-final |
+| marcar_todo | no usa | 0.169 | 0.147 | 0.192 | 0.092 | 1.000 | 1.000 | 20261129-095030-es-final |
+| propuesta (congelada) | solo elige umbral/variante | 0.116 | 0.080 | 0.155 | 0.492 | 0.066 | 1.000 | 20261129-095030-es-final |
+| solo_estilo (congelado) | entrena | 0.111 | 0.069 | 0.153 | 0.504 | 0.062 | 1.000 | 20261129-095030-es-final |
+| marcar_al_azar | no usa | 0.106 | 0.093 | 0.118 | 0.110 | 0.216 | 1.584 | 20261129-095030-es-final |
+| tesis_corregida_unida | solo elige umbral/variante | 0.073 | 0.063 | 0.082 | 0.096 | 0.761 | 4.103 | 20261129-095030-es-final |
+| tesis_publicada | solo elige umbral/variante | 0.065 | 0.056 | 0.073 | 0.112 | 0.138 | 2.752 | 20261129-095030-es-final |
+| tesis_corregida | solo elige umbral/variante | 0.054 | 0.048 | 0.060 | 0.131 | 0.516 | 13.689 | 20261129-095030-es-final |
+
+## es-tesis · español otro_tema (prueba)
+
+| enfoque | etiquetas | valor | ic95_inf | ic95_sup | precision | recall | granularidad | run_id |
+|---|---|---|---|---|---|---|---|---|
+| estilo_palabras (reentrenado) | entrena | 0.519 | 0.480 | 0.555 | 0.449 | 0.615 | 1.000 | 20261129-095030-es-final |
+| solo_estilo (reentrenado) | entrena | 0.503 | 0.458 | 0.546 | 0.527 | 0.481 | 1.000 | 20261129-095030-es-final |
+| estilo_palabras (solo umbral) | entrena | 0.488 | 0.446 | 0.523 | 0.481 | 0.510 | 1.022 | 20261129-095030-es-final |
+| solo_estilo (solo umbral) | entrena | 0.476 | 0.434 | 0.513 | 0.431 | 0.531 | 1.000 | 20261129-095030-es-final |
+| estilo_palabras (congelado) | entrena | 0.473 | 0.431 | 0.512 | 0.604 | 0.389 | 1.000 | 20261129-095030-es-final |
+| oberreuter_replica | no usa | 0.371 | 0.334 | 0.407 | 0.322 | 0.532 | 1.115 | 20261129-095030-es-final |
+| propuesta (adaptación) | solo elige umbral/variante | 0.324 | 0.288 | 0.356 | 0.249 | 0.489 | 1.028 | 20261129-095030-es-final |
+| solo_estilo (congelado) | entrena | 0.317 | 0.259 | 0.370 | 0.725 | 0.203 | 1.000 | 20261129-095030-es-final |
+| stamatatos_2009 | no usa | 0.222 | 0.194 | 0.245 | 0.177 | 0.574 | 1.329 | 20261129-095030-es-final |
+| propuesta (congelada) | solo elige umbral/variante | 0.208 | 0.162 | 0.254 | 0.596 | 0.131 | 1.045 | 20261129-095030-es-final |
+| marcar_todo | no usa | 0.170 | 0.148 | 0.193 | 0.093 | 1.000 | 1.000 | 20261129-095030-es-final |
+| marcar_al_azar | no usa | 0.111 | 0.098 | 0.122 | 0.113 | 0.232 | 1.586 | 20261129-095030-es-final |
+| tesis_corregida_unida | solo elige umbral/variante | 0.073 | 0.064 | 0.081 | 0.096 | 0.793 | 4.083 | 20261129-095030-es-final |
+| tesis_publicada | solo elige umbral/variante | 0.067 | 0.059 | 0.076 | 0.118 | 0.122 | 2.442 | 20261129-095030-es-final |
+| tesis_corregida | solo elige umbral/variante | 0.057 | 0.051 | 0.062 | 0.137 | 0.410 | 11.390 | 20261129-095030-es-final |
 
 ## pan-pc-10 · PAN-PC-10 desarrollo (CV 10 por autor, equilibrado)
 
@@ -105,6 +145,7 @@ PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar 
 | 20261128-133108-pan10-desarrollo | 2026-11-28T13:31:08 | ef73bd75d07adf73 | 243d94ca71082c40 |  |
 | 20261128-141920-pan10-desarrollo | 2026-11-28T14:19:20 | 47e62ba2ceed94fc | 243d94ca71082c40 |  |
 | 20261128-223713-pan10-final | 2026-11-28T22:37:13 | 47e62ba2ceed94fc | 243d94ca71082c40 |  |
+| 20261129-095030-es-final | 2026-11-29T09:50:30 | df841fd5b49353f2 | 9dc66db99ebe422a |  |
 | retro-evaluar |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta |  |  |  | importada; el código no se capturó al ejecutarla |
 | retro-propuesta-v2 |  |  |  | importada; el código no se capturó al ejecutarla |

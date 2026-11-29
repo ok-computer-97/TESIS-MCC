@@ -162,6 +162,22 @@ uv run pan-estilo pan10-final --desde <run_id>   # evaluación única en PAN-PC-
 uv run pan-estilo pan10-final --desde <run_id> --verificar <run_id_final>
 ```
 
+## Conjunto en español (tesis peruanas)
+
+Reglas, enmiendas y resultados en [ES.md](ES.md). Los textos son de uso local: no se versionan ni se
+redistribuyen.
+
+```bash
+uv run python -m pan_estilo.es_cosecha          # metadatos OAI-PMH
+uv run python -m pan_estilo.es_descarga         # ≈ 900 PDF (≈ 5 GB), reanudable
+uv run pan-estilo es-construir                  # dos variantes y referencias/es_receta.json
+uv run pan-estilo es-evaluar --prueba 60        # solo adaptación
+uv run pan-estilo es-evaluar --verificar <run_id>
+```
+
+`es-evaluar` necesita los modelos de `pan10-final` (no se versionan). Una descarga posterior puede
+no coincidir si cambian los repositorios; la receta guarda las huellas de cada texto.
+
 ## Estructura
 
 ```
@@ -175,6 +191,7 @@ src/pan_estilo/
   registro.py    seguimiento de corridas
   supervisado.py, experimento_supervisado.py
   pan11_datos.py, pan11_rasgos.py, pan11_sistemas.py, pan11_medidas.py, pan11_experimento.py
+  pan10_*.py, es_*.py
 tests/           pruebas
 referencias/     cuadro oficial de resultados
 data/  outputs/  generados (no se versionan)

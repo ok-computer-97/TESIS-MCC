@@ -126,3 +126,33 @@ Efecto sobre 900 tesis y 168 315 párrafos: el filtro de formato quita 1 093 pá
 - Secundario, como cribado: proporción de documentos con y sin inserciones que reciben alguna marca.
 - Intervalos y contrastes: bootstrap por documento, pareado.
 - La prueba de funcionamiento (`--prueba`) usa solo documentos de adaptación.
+
+## Resultados (corrida `20261129-095030-es-final`, 2026-11-29)
+
+Reproducida desde cero, rasgos incluidos, con los 30 resultados idénticos. 300 documentos de prueba
+por variante; reporte completo en `experimentos/20261129-095030-es-final/reporte.md`.
+
+| plagdet (IC 95 % en el reporte) | mismo_tema | otro_tema |
+|---|---|---|
+| estilo_palabras reentrenado | 0.423 | 0.519 |
+| estilo_palabras solo umbral | 0.382 | 0.488 |
+| oberreuter_replica (sin entrenamiento) | 0.307 | 0.371 |
+| propuesta, elegida en adaptación | 0.284 | 0.324 |
+| **estilo_palabras congelado (principal)** | **0.246** | 0.473 |
+| stamatatos_2009 | 0.199 | 0.222 |
+| marcar_todo | 0.169 | 0.170 |
+| marcar_al_azar | 0.106 | 0.111 |
+| mejor variante del método de la tesis | 0.073 | 0.073 |
+
+- **Criterio principal cumplido, por poco:** frente a `stamatatos_2009`, +0.047 [0.004, 0.093];
+  frente a `marcar_todo`, +0.077 [0.031, 0.125].
+- **Contraste no previsto (posterior):** en `mismo_tema` el modelo congelado queda por debajo de
+  `oberreuter_replica`, −0.061 [−0.104, −0.012]. Con solo el umbral ajustado la supera en 0.075
+  [0.040, 0.112] y reentrenado en 0.116 [0.075, 0.157].
+- **El tema ayuda:** el modelo congelado pasa de 0.246 a 0.473 cuando el donante es de otra área.
+- Los casos cortos casi no se detectan (reentrenado, `mismo_tema`: 14 % tocados; largos: 77 %).
+- Como cribado en `mismo_tema`, reentrenado marca el 62 % de los documentos con inserciones y el
+  25 % de los que no tienen; congelado, 43 % y 16 %. El método de la tesis marca el 100 % de ambos.
+
+**Límites:** inserciones artificiales de tesis distintas, no plagio real; dos repositorios; métrica
+propia no cotejada con la oficial; el texto proviene de una extracción automática de PDF.

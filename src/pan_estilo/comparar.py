@@ -33,7 +33,8 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
         "Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único "
         "corpus y partición: **no compares cifras entre tablas**.",
         "PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo "
-        "= 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`.",
+        "= 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`. "
+        "Conjunto en español: `ES.md`.",
     ]
     for (dataset, particion), t in r.groupby(["dataset", "particion"], sort=True):
         texto.append(f"## {dataset} · {particion}")
