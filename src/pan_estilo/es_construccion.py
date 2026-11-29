@@ -81,9 +81,21 @@ def depurar(crudas: dict[str, list[str]]) -> tuple[dict[str, list[str]], Counter
     return salida, cuenta
 
 
-def cargar_tesis(base: Path = BASE) -> tuple[list[Tesis], Counter]:
-    with (base / "descargas.csv").open(encoding="utf-8") as f:
-        filas = {x["clave"]: x for x in csv.DictReader(f) if x["estado"] == "ok"}
+def descargadas(registro: Path) -> dict[str, dict]:
+    with registro.open(encoding="utf-8") as f:
+        return {x["clave"]: x for x in csv.DictReader(f) if x["estado"] == "ok"}
+
+
+def cargar_tesis(
+    base: Path = BASE, registro: str = "descargas.csv", excluir: str = ""
+) -> tuple[list[Tesis], Counter]:
+    """Tesis de un registro de descargas, sin las que figuren en el registro `excluir`.
+
+    La depuración de repetidos actúa solo entre las tesis cargadas.
+    """
+    filas = descargadas(base / registro)
+    if excluir:
+        filas = {k: v for k, v in filas.items() if k not in descargadas(base / excluir)}
     crudas = {
         k: json.loads((base / "texto" / f"{k}.json").read_text(encoding="utf-8"))
         for k in sorted(filas)
@@ -257,10 +269,16 @@ def construir(
     destino: Path = DIR_CORPUS,
     semilla: int = 42,
     anfitrionas: int = ANFITRIONAS,
+    partes: dict[str, tuple[list[Tesis], list[Tesis]]] | None = None,
 ) -> dict:
-    """Escribe las dos variantes de cada parte y devuelve la receta (sin texto)."""
+    """Escribe las dos variantes de cada parte y devuelve la receta (sin texto).
+
+    `partes` (nombre -> anfitrionas y donantes) sustituye al reparto en adaptación y prueba.
+    """
     azar = np.random.default_rng(semilla)
-    partes = repartir(tesis, azar, anfitrionas)
+    if partes is None:
+        partes = repartir(tesis, azar, anfitrionas)
+    anteriores = 0
     receta = {"semilla": semilla, "documentos": [], "licencias": {}, "reservas": 0}
     for n_parte, (parte, (hospedan, donan)) in enumerate(partes.items()):
         plan = []
@@ -276,7 +294,8 @@ def construir(
         )
         similitudes = (matriz[: len(plan)] @ matriz[len(plan) :].T).toarray()
         # La numeración no revela el área ni si hay inserciones
-        numeros = azar.permutation(len(plan)) + n_parte * len(plan) + 1
+        numeros = azar.permutation(len(plan)) + anteriores + 1
+        anteriores += len(plan)
         registros = {}
         for n_variante, variante in enumerate(VARIANTES):
             sorteo = np.random.default_rng([semilla, n_parte, n_variante])
@@ -288,6 +307,8 @@ def construir(
                 insertos, usados = [], []
                 for k, caso in enumerate(casos):
                     orden = ordenar_donantes(t, donan, similitudes[j], variante, k, sorteo)
+                    # Una tesis nunca es donante de sí misma
+                    orden = [(i, r) for i, r in orden if donan[i].clave != t.clave]
                     for i, es_reserva in orden:  # noqa: B007 (se usa tras el bucle)
                         encontrado = donantes[i].pasaje(caso["categoria"], caso["objetivo"], sorteo)
                         if encontrado:
@@ -326,7 +347,7 @@ def construir(
 def resumen(receta: dict) -> dict:
     """Cifras efectivas por parte y variante."""
     salida = {}
-    for parte in PARTES:
+    for parte in dict.fromkeys(d["parte"] for d in receta["documentos"]):
         docs = [d for d in receta["documentos"] if d["parte"] == parte]
         for variante in VARIANTES:
             casos = [c for d in docs for c in d["variantes"][variante]["casos"]]

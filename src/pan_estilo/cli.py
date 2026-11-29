@@ -61,6 +61,21 @@ def _argumentos() -> argparse.Namespace:
     es.add_argument("--prueba", type=int, default=0, help="N documentos de adaptación")
     es.add_argument("--verificar", default="", help="run_id a reproducir")
 
+    c2 = sub.add_parser("es-construir-v2", help="Documentos de PROPUESTA_ES.md")
+    c2.add_argument("conjunto", choices=("desarrollo", "prueba_nueva"))
+
+    d2 = sub.add_parser("es-desarrollar", help="Desarrollo de la propuesta en español")
+    d2.add_argument("--prueba", type=int, default=0)
+
+    f2 = sub.add_parser("es-propuesta-final", help="Evaluación única en tesis nuevas")
+    f2.add_argument("--desde", required=True)
+    f2.add_argument("--prueba", type=int, default=0, help="N documentos de desarrollo")
+    f2.add_argument("--verificar", default="")
+
+    an = sub.add_parser("es-analizar", help="Marca fragmentos sospechosos de un PDF")
+    an.add_argument("pdf", type=Path)
+    an.add_argument("--desde", required=True, help="run_id de es-desarrollar")
+
     sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
 
     re = sub.add_parser("registro", help="Muestra o completa experimentos/registro.csv")
@@ -159,6 +174,26 @@ def main() -> None:
 
         destino = evaluar_es(Parametros(), a.prueba, a.verificar)
         print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "es-construir-v2":
+        import json
+
+        from .es_propuesta import construir_v2
+
+        print(json.dumps(construir_v2(a.conjunto), indent=2, ensure_ascii=False))
+    elif a.comando == "es-desarrollar":
+        from .es_propuesta import desarrollar
+
+        destino = desarrollar(Parametros(), a.prueba)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "es-propuesta-final":
+        from .es_propuesta import evaluar_final
+
+        destino = evaluar_final(Parametros(), a.desde, a.prueba, a.verificar)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
+    elif a.comando == "es-analizar":
+        from .es_propuesta import analizar_pdf
+
+        print(f"Listo. Revisa {analizar_pdf(a.pdf, a.desde)}")
     elif a.comando == "comparar":
         from .comparar import comparar
 
