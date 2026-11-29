@@ -160,6 +160,33 @@ def cuerpo(bloques: list[str]) -> list[str]:
     return [b for b in bloques[inicio:fin] if not b.startswith("\x00")]
 
 
+_VINETAS = "•●▪■□◦‣∙❖➢✓✔►▶◆◇○⮚"
+_SIN_VINETAS = str.maketrans(dict.fromkeys(_VINETAS, " "))
+_MARCA_INICIAL = re.compile(
+    r"^(?:(?:[-–—−*>·.,;:=%]|[ox](?= [A-ZÁÉÍÓÚÑ¿¡])|(?:\d{1,2}|[a-zA-Z])[.)](?= ))\s*)+"
+)
+
+
+def _letra_ajena(c: str) -> str:
+    if not c.isalpha():
+        return ""
+    nombre = unicodedata.name(c, "")
+    return "" if nombre.startswith("LATIN") else "griega" if "GREEK" in nombre else "otra"
+
+
+def filtrar_parrafo(p: str) -> str | None:
+    """Segundo filtro (ES.md, enmienda 1): viñetas, glifos privados y fórmulas mal codificadas."""
+    # Co: glifos privados (viñetas de Symbol y Wingdings); Cc y Cf: controles
+    p = "".join(" " if unicodedata.category(c) in ("Co", "Cc", "Cf") else c for c in p)
+    p = " ".join(p.translate(_SIN_VINETAS).split())
+    p = _MARCA_INICIAL.sub("", p)
+    letras = sum(c.isalpha() for c in p)
+    ajenas = Counter(map(_letra_ajena, p))
+    if not letras or ajenas["otra"] > 0.01 * letras or ajenas["griega"] > 0.03 * letras:
+        return None
+    return p if len(p.split()) >= MIN_PALABRAS_PARRAFO else None
+
+
 def parrafos_limpios(ruta: Path) -> list[str]:
     candidatos = (limpiar_parrafo(p) for p in cuerpo(_parrafos(lineas(ruta))))
     return [p for p in candidatos if p]

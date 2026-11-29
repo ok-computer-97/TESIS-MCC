@@ -65,3 +65,44 @@ en libros y puede impedir detectar casos cortos: se lee junto al desglose.
 
 **«Generaliza»** significa que, en `mismo_tema`, el IC 95 % de la diferencia de plagdet frente a
 `stamatatos_2009` y frente a `marcar_todo` queda sobre 0.
+
+## Enmienda 1 (antes de construir y de calcular puntuaciones)
+
+La revisión de una muestra del texto limpio mostró marcas de formato que viajarían con el pasaje
+insertado y permitirían detectarlo sin atender al estilo. Cambios, aplicados a los párrafos ya
+extraídos y por igual a anfitrionas y donantes:
+
+1. Se quitan viñetas, glifos privados y caracteres de control, y las marcas iniciales de lista
+   (guion, asterisco, «o»/«x» ante mayúscula, «1.», «a)»).
+2. Se descarta el párrafo con más del 1 % de letras de alfabetos ajenos o más del 3 % griegas
+   (fórmulas mal codificadas), o que quede con menos de 25 palabras.
+3. Se descartan los párrafos mayormente en inglés y las tesis con más de la mitad así.
+4. Se eliminan todas las apariciones de párrafos repetidos, dentro de una tesis o entre tesis.
+5. Se excluyen las tesis sin área; después se exige otra vez un mínimo de 3 000 palabras.
+
+Efecto sobre 900 tesis y 168 315 párrafos: el filtro de formato quita 1 093 párrafos, el de inglés
+1 806 y el de repetidos 1 120; salen 6 tesis en inglés, 16 sin área y 7 quedan cortas (con
+solapamientos). **Quedan 877 tesis.**
+
+## Detalle de la construcción (fijado antes de construirla)
+
+- **Reparto:** las tesis se ordenan por área (dos niveles OCDE) y al azar dentro del área, y se
+  alternan entre adaptación y prueba. En cada parte, 300 anfitrionas se toman a intervalos regulares
+  de esa lista y el resto son donantes. Una anfitriona nunca es donante.
+- La mitad de las anfitrionas de cada parte, alternas en la lista por área, recibe inserciones.
+- **Documento:** tramo contiguo de párrafos de la anfitriona con longitud objetivo uniforme entre
+  3 000 y 15 000 palabras (o toda la tesis si es menor). Párrafos separados siempre por una línea en
+  blanco; UTF-8 sin BOM.
+- **Casos:** de 1 a 5 por documento, categoría con probabilidad 35 / 38 / 27 y longitud uniforme
+  dentro de ella. Si suman más de 2/3 de las palabras de la anfitriona (40 % del resultado) se
+  sortean de nuevo, así que las proporciones efectivas se informan. Se insertan entre párrafos, en
+  fronteras distintas.
+- **Pasaje:** oraciones consecutivas y completas del donante, entre el 80 % y el 100 % de la longitud
+  objetivo (y nunca bajo el mínimo de la categoría). Ningún tramo de un donante se usa dos veces en
+  la misma variante. Un donante puede servir a varias anfitrionas.
+- **`mismo_tema`:** donantes de la misma parte y área de dos niveles, del más al menos parecido por
+  TF-IDF; cada caso del documento usa el siguiente. Si ninguno puede aportar el pasaje, se pasa a la
+  misma área de un nivel (se cuenta y se informa).
+- **`otro_tema`:** donante al azar de la misma parte con otra área de un nivel.
+- La receta (`referencias/es_receta.json`) guarda identificadores, licencias, tramos y desfases, sin
+  texto ni nombres.

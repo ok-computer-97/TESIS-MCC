@@ -29,3 +29,14 @@ def test_citas_entre_corchetes_con_anio_y_formulas():
     p = limpiar_parrafo(PROSA + "según se indica [Scheffer, 1996].")
     assert "Scheffer" not in p and "[CITA]" in p
     assert limpiar_parrafo(PROSA + "donde x = 1 y por tanto z = 2.") is None
+
+
+def test_filtrar_quita_vinetas_y_formulas_mal_codificadas():
+    from pan_estilo.es_limpieza import filtrar_parrafo
+
+    prosa = "El sistema propuesto mejora la medición en campo " * 4 + "según lo observado."
+    for marca in ("\uf0b7 ", "• ", "- ", "o ", "x ", "a) ", "1. "):
+        assert filtrar_parrafo(marca + prosa) == prosa
+    assert filtrar_parrafo("o sea que " + prosa).startswith("o sea")
+    assert filtrar_parrafo(prosa + " \u0d48\u0d4e\u074e\u0bdc\u0d4c" * 3) is None
+    assert filtrar_parrafo("El ángulo α se mide en cada ensayo. " + prosa) is not None
