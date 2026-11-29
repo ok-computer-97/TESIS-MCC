@@ -69,6 +69,12 @@ def _argumentos() -> argparse.Namespace:
 
     sub.add_parser("es-mejorar", help="Mejoras de la enmienda 1 de PROPUESTA_ES.md")
 
+    be = sub.add_parser("es-beto-vectores", help="Representaciones de BETO por bloque")
+    be.add_argument("--conjunto", default="desarrollo")
+    be.add_argument("--variante", default="mismo_tema")
+    be.add_argument("--prueba", type=int, default=0, help="N documentos; solo mide el tiempo")
+    sub.add_parser("es-beto", help="Evalúa BETO en desarrollo (enmienda 4)")
+
     f2 = sub.add_parser("es-propuesta-final", help="Evaluación única en tesis nuevas")
     f2.add_argument("--desde", required=True)
     f2.add_argument("--prueba", type=int, default=0, help="N documentos de desarrollo")
@@ -191,6 +197,14 @@ def main() -> None:
         from .es_propuesta import mejorar
 
         print(f"\nListo. Revisa {mejorar(Parametros()) / 'reporte.md'}")
+    elif a.comando == "es-beto-vectores":
+        from .es_beto import incrustar_conjunto
+
+        incrustar_conjunto(a.conjunto, a.variante, a.prueba)
+    elif a.comando == "es-beto":
+        from .es_beto import mejorar_beto
+
+        print(f"\nListo. Revisa {mejorar_beto(Parametros()) / 'reporte.md'}")
     elif a.comando == "es-propuesta-final":
         from .es_propuesta import evaluar_final
 

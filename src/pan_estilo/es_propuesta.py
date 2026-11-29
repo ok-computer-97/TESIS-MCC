@@ -215,6 +215,9 @@ def rasgos(d: dict, c: dict, grupos: tuple[str, ...]) -> np.ndarray:
     for nombre in extra:
         y = v[nombre].astype(np.float32)
         salida += [y, z(y)]
+    if c.get("beto"):  # distancia de BETO ya calculada (es_beto.anadir_rasgo)
+        y = v["beto"][:, None]
+        salida += [y, z(y)]
     x = np.hstack(salida)
     if c.get("vecinas"):
         x = np.hstack([x, *(diferencia_con_vecina(x, s) for s in (-VECINDAD, VECINDAD))])
