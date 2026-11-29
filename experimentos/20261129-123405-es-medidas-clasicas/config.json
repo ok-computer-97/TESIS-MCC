@@ -1,0 +1,33 @@
+{
+  "run_id": "20261129-123405-es-medidas-clasicas",
+  "paradigma": "ambos",
+  "dataset": "es-tesis",
+  "comando": "pan-estilo",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "nota": "desarrollo, no es la prueba final"
+  },
+  "sha_codigo": "04f014c93adc538c",
+  "sha_lock": "9dc66db99ebe422a",
+  "git": {
+    "commit": "0b557b4a8250a94cf9878db363a09f9c374e568d",
+    "sucio": false
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6"
+  }
+}
