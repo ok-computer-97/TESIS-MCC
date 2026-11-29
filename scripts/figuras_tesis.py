@@ -108,9 +108,71 @@ def flujo(destino: Path) -> None:
     fig.savefig(destino / "fig_flujo.png", dpi=200)
 
 
+def ejemplo_estilometria(destino: Path) -> None:
+    """Ventanas de desarrollo en dos rasgos: propias frente a insertadas (sin texto)."""
+    import numpy as np
+
+    from pan_estilo.es_propuesta import preparar
+    from pan_estilo.pan11_rasgos import NOMBRES
+    from pan_estilo.pan11_sistemas import etiquetas_ventana
+
+    docs = preparar("desarrollo", "mismo_tema", 8)
+    j = NOMBRES.index("func_cos")
+    x, y, e = [], [], []
+    for d in docs:
+        if not d["casos"]:
+            continue
+        v = d["ventanas"][400]
+        x.append(v["x"][:, j])
+        y.append(v["palabras"][:, 0])
+        e.append(etiquetas_ventana(d, 400))
+    x, y, e = map(np.concatenate, (x, y, e))
+    azar = np.random.default_rng(42)
+    fig, ax = plt.subplots(figsize=(5.8, 4))
+    for etiqueta, color, nombre in ((0, "#9aa5b1", "Texto del autor"),
+                                    (1, "#c0392b", "Fragmento insertado")):  # fmt: skip
+        idx = np.flatnonzero(e == etiqueta)
+        idx = azar.choice(idx, min(1500, len(idx)), replace=False)
+        ax.scatter(x[idx], y[idx], s=6, alpha=0.5, color=color, label=nombre)
+    ax.set_xlabel("Distancia de palabras funcionales a su documento (coseno)")
+    ax.set_ylabel("Señal de palabras poco repetidas")
+    ax.legend(frameon=False, markerscale=3)
+    fig.tight_layout()
+    fig.savefig(destino / "fig_ejemplo_estilometria.png", dpi=200)
+
+
+def taxonomia(destino: Path) -> None:
+    grupos = [
+        (
+            "Basados en distancia",
+            "Perfiles de n-gramas\nde caracteres\nÁrboles gramaticales\n(pq-gram)",
+        ),
+        ("Estadísticos", "Cambios de estilo\nsin referencia\nLSI y estilometría\nTF-IDF"),
+        ("No supervisados", "Agrupamiento\n(DBSCAN)\nVentanas de\noraciones"),
+        ("Supervisados", "Ensambles de\nclasificadores\nClases de n-gramas\nBERT"),
+    ]
+    fig, ax = plt.subplots(figsize=(7, 3.2))
+    ax.set_axis_off()
+    ax.add_patch(FancyBboxPatch((0.3, 0.78), 0.4, 0.14, boxstyle="round,pad=0.01",
+                                fc="#2a6f97", ec="#2a6f97"))  # fmt: skip
+    ax.text(0.5, 0.85, "Detección intrínseca", ha="center", va="center", color="white",
+            fontsize=10)  # fmt: skip
+    for i, (titulo, ejemplos) in enumerate(grupos):
+        x = 0.02 + i * 0.245
+        ax.annotate("", (x + 0.105, 0.6), (0.5, 0.77), arrowprops=dict(arrowstyle="->"))
+        ax.add_patch(FancyBboxPatch((x, 0.47), 0.21, 0.12, boxstyle="round,pad=0.01",
+                                    fc="#dbe9f4", ec="#2a6f97"))  # fmt: skip
+        ax.text(x + 0.105, 0.53, titulo, ha="center", va="center", fontsize=8.5)
+        ax.text(x + 0.105, 0.3, ejemplos, ha="center", va="center", fontsize=7)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0.15, 0.95)
+    fig.tight_layout()
+    fig.savefig(destino / "fig_taxonomia.png", dpi=200)
+
+
 if __name__ == "__main__":
     destino = Path(sys.argv[1])
     destino.mkdir(parents=True, exist_ok=True)
-    for f in (barras, longitud, curva, flujo):
+    for f in (barras, longitud, curva, flujo, ejemplo_estilometria, taxonomia):
         f(destino)
     print("Figuras en", destino)
