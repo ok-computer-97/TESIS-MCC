@@ -27,7 +27,8 @@ COLUMNAS = [
     "valor", "ic95_inf", "ic95_sup", "precision", "recall", "granularidad", "semilla",
     "sha_codigo", "sha_lock", "notas",
 ]  # fmt: skip
-PAQUETES = ("numpy", "scipy", "pandas", "scikit-learn", "spacy", "en-core-web-sm", "rapidfuzz")
+PAQUETES = ("numpy", "scipy", "pandas", "scikit-learn", "spacy", "en-core-web-sm",
+            "es-core-news-lg", "rapidfuzz")  # fmt: skip
 
 
 def archivos_de_codigo() -> list[Path]:

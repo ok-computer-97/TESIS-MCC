@@ -57,6 +57,10 @@ def _argumentos() -> argparse.Namespace:
 
     sub.add_parser("es-construir", help="Construye el conjunto en español (ES.md)")
 
+    es = sub.add_parser("es-evaluar", help="Evaluación única en español (ES.md)")
+    es.add_argument("--prueba", type=int, default=0, help="N documentos de adaptación")
+    es.add_argument("--verificar", default="", help="run_id a reproducir")
+
     sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
 
     re = sub.add_parser("registro", help="Muestra o completa experimentos/registro.csv")
@@ -150,6 +154,11 @@ def main() -> None:
         from .es_construccion import construir_corpus
 
         print(json.dumps(construir_corpus(), indent=2, ensure_ascii=False))
+    elif a.comando == "es-evaluar":
+        from .es_experimento import evaluar_es
+
+        destino = evaluar_es(Parametros(), a.prueba, a.verificar)
+        print(f"\nListo. Revisa {destino / 'reporte.md'}")
     elif a.comando == "comparar":
         from .comparar import comparar
 
