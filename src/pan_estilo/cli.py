@@ -55,6 +55,8 @@ def _argumentos() -> argparse.Namespace:
 
     sub.add_parser("pan11-complemento", help="Corrección por oración y diagnóstico")
 
+    sub.add_parser("es-construir", help="Construye el conjunto en español (ES.md)")
+
     sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
 
     re = sub.add_parser("registro", help="Muestra o completa experimentos/registro.csv")
@@ -142,6 +144,12 @@ def main() -> None:
         from .pan11_complemento import ejecutar_complemento
 
         print(f"Listo. Revisa {ejecutar_complemento(Parametros()) / 'reporte.md'}")
+    elif a.comando == "es-construir":
+        import json
+
+        from .es_construccion import construir_corpus
+
+        print(json.dumps(construir_corpus(), indent=2, ensure_ascii=False))
     elif a.comando == "comparar":
         from .comparar import comparar
 

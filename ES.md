@@ -81,8 +81,8 @@ extraídos y por igual a anfitrionas y donantes:
 5. Se excluyen las tesis sin área; después se exige otra vez un mínimo de 3 000 palabras.
 
 Efecto sobre 900 tesis y 168 315 párrafos: el filtro de formato quita 1 093 párrafos, el de inglés
-1 806 y el de repetidos 1 120; salen 6 tesis en inglés, 16 sin área y 7 quedan cortas (con
-solapamientos). **Quedan 877 tesis.**
+1 806 y el de repetidos 1 120; salen 6 tesis en inglés, 1 más queda corta y 16 no tienen área.
+**Quedan 877 tesis.**
 
 ## Detalle de la construcción (fijado antes de construirla)
 
@@ -98,7 +98,8 @@ solapamientos). **Quedan 877 tesis.**
   sortean de nuevo, así que las proporciones efectivas se informan. Se insertan entre párrafos, en
   fronteras distintas.
 - **Pasaje:** oraciones consecutivas y completas del donante, entre el 80 % y el 100 % de la longitud
-  objetivo (y nunca bajo el mínimo de la categoría). Ningún tramo de un donante se usa dos veces en
+  objetivo (y nunca bajo el mínimo de la categoría; en casos cercanos a las 50 palabras se admite
+  hasta 60). Ningún tramo de un donante se usa dos veces en
   la misma variante. Un donante puede servir a varias anfitrionas.
 - **`mismo_tema`:** donantes de la misma parte y área de dos niveles, del más al menos parecido por
   TF-IDF; cada caso del documento usa el siguiente. Si ninguno puede aportar el pasaje, se pasa a la
