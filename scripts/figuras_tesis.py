@@ -17,16 +17,16 @@ RAIZ = Path(__file__).resolve().parents[1]
 FINAL = RAIZ / "experimentos" / "20261129-151648-es-propuesta-final"
 CURVA = RAIZ / "experimentos" / "20261129-115844-es-curva-aprendizaje"
 NOMBRES = {
-    "propuesta": "Modelo propuesto",
-    "propuesta_sin_gramatical": "Modelo propuesto sin rasgos POS",
-    "estilo_palabras (reentrenado)": "Versión anterior (reentrenada)",
+    "propuesta": "Método propuesto",
+    "propuesta_sin_gramatical": "Método propuesto sin rasgos POS",
+    "estilo_palabras (reentrenado)": "Primera versión (PAN-PC-10), reentrenada",
     "oberreuter_replica": "Réplica Oberreuter et al. (2011)",
     "propuesta (adaptación)": "Distancias por ventana",
     "estilo_palabras (congelado)": "Modelo entrenado en inglés",
     "stamatatos_2009": "Stamatatos (2009)",
     "marcar_todo": "Marcar todo",
     "marcar_al_azar": "Marcar al azar",
-    "tesis_corregida_unida": "Método POS por oración (corregido)",
+    "tesis_corregida_unida": "Variante por oración (mejor)",
 }
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 
