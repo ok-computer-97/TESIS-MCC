@@ -17,6 +17,29 @@ TEXTOS = RAIZ / "data" / "es" / "corpus_v2" / "prueba_nueva" / "prueba_nueva" / 
 VELOCIDADES = {"media": 238, "lenta": 175, "rapida": 300}
 
 
+def comparar(por_caracter: float) -> pd.DataFrame:
+    """Mismo cálculo para los métodos de referencia y para leer todo el documento."""
+    todos = pd.read_csv(FINAL / "metricas_por_documento.csv")
+    todos = todos[todos.variante == "mismo_tema"]
+    filas = []
+    for metodo in ("propuesta", "oberreuter_replica", "stamatatos_2009", "marcar_todo"):
+        g = todos[todos.metodo == metodo]
+        senaladas = ((g.VP + g.FP) * por_caracter).mean()
+        falsas = (g.FP * por_caracter).mean()
+        con, sin = g[g.casos > 0], g[g.casos == 0]
+        filas.append(
+            {
+                "metodo": metodo,
+                "palabras_senaladas": round(senaladas),
+                "min_senalado_media": round(senaladas / VELOCIDADES["media"], 1),
+                "min_falsa_alarma_media": round(falsas / VELOCIDADES["media"], 1),
+                "docs_con_fragmentos_detectados": round(con.marcado.mean(), 3),
+                "docs_sin_fragmentos_con_alerta": round(sin.marcado.mean(), 3),
+            }
+        )
+    return pd.DataFrame(filas)
+
+
 def main() -> None:
     m = pd.read_csv(FINAL / "metricas_por_documento.csv")
     m = m[(m.variante == "mismo_tema") & (m.metodo == "propuesta")].copy()
@@ -43,6 +66,8 @@ def main() -> None:
     tabla = pd.DataFrame(filas)
     print(f"Palabras por carácter: {por_caracter:.4f}")
     print(tabla.to_string(index=False))
+    comparacion = comparar(por_caracter)
+    print(comparacion.to_string(index=False))
     total = m.senaladas.sum() / VELOCIDADES["media"] / 60
     todo = m.documento.sum() / VELOCIDADES["media"] / 60
     print(f"300 documentos: {total:.1f} h leyendo lo señalado frente a {todo:.1f} h leyendo todo")
