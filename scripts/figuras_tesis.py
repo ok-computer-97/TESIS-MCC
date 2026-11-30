@@ -20,7 +20,7 @@ NOMBRES = {
     "propuesta": "Método propuesto",
     "propuesta_sin_gramatical": "Método propuesto sin rasgos POS",
     "estilo_palabras (reentrenado)": "Primera versión (PAN-PC-10), reentrenada",
-    "oberreuter_replica": "Réplica Oberreuter et al. (2011)",
+    "oberreuter_replica": "Oberreuter et al. (2011)",
     "propuesta (adaptación)": "Distancias por ventana",
     "estilo_palabras (congelado)": "Primera versión, sin ajuste",
     "stamatatos_2009": "Stamatatos (2009)",
