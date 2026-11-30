@@ -170,9 +170,48 @@ def taxonomia(destino: Path) -> None:
     fig.savefig(destino / "fig_taxonomia.png", dpi=200)
 
 
+def prisma(destino: Path) -> None:
+    """Diagrama de flujo PRISMA 2020 con los conteos registrados de la revisión sistemática."""
+    fig, ax = plt.subplots(figsize=(7.4, 7.2))
+    ax.set_axis_off()
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+
+    def caja(x, y, w, h, texto, color="#dbe9f4"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02", fc=color,
+                                    ec="#2a6f97", lw=1))  # fmt: skip
+        ax.text(x + w / 2, y + h / 2, texto, ha="center", va="center", fontsize=8.2)
+
+    def flecha(x0, y0, x1, y1):
+        ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="->", lw=1))
+
+    for y, etapa in ((8.25, "Identificación"), (4.9, "Selección"), (1.05, "Inclusión")):
+        ax.text(0.15, y, etapa, rotation=90, ha="center", va="center", fontsize=9,
+                fontweight="bold", color="#2a6f97")  # fmt: skip
+    caja(0.5, 7.6, 4.6, 1.3, "Registros identificados en Google Scholar,\nIEEE Xplore y revistas "
+         "indexadas\n(ScienceDirect, entre otras)\n(n = 29 400)")  # fmt: skip
+    caja(5.8, 7.6, 3.9, 1.3, "No se eliminaron duplicados\nantes de la selección", "#f2f2f2")
+    caja(0.5, 5.85, 4.6, 0.9, "Registros revisados por título\n(n = 29 400)")
+    caja(5.8, 5.85, 3.9, 0.9, "Excluidos por título\n(n = 29 307)", "#f2f2f2")
+    caja(0.5, 4.1, 4.6, 0.9, "Registros revisados por resumen\n(n = 93)")
+    caja(5.8, 4.1, 3.9, 0.9, "Excluidos por resumen\n(n = 41)", "#f2f2f2")
+    caja(0.5, 2.35, 4.6, 0.9, "Artículos evaluados a texto completo\n(n = 52)")
+    caja(5.8, 2.35, 3.9, 0.9, "Excluidos tras la lectura\ndel texto completo (n = 32)", "#f2f2f2")
+    caja(0.5, 0.4, 4.6, 1.2, "Estudios incluidos en la síntesis,\nclasificados por enfoque "
+         "y calidad\n(n = 20)")  # fmt: skip
+    caja(5.8, 0.4, 3.9, 1.2, "Fase complementaria (fuera de\nla búsqueda): trabajos de la\n"
+         "competencia PAN y métodos\nde referencia", "#fdf1e4")  # fmt: skip
+    for y0, y1 in ((7.6, 6.75), (5.85, 5.0), (4.1, 3.25), (2.35, 1.6)):
+        flecha(2.8, y0, 2.8, y1)
+    for y in (6.3, 4.55, 2.8):
+        flecha(5.1, y, 5.8, y)
+    fig.tight_layout()
+    fig.savefig(destino / "fig_prisma.png", dpi=200)
+
+
 if __name__ == "__main__":
     destino = Path(sys.argv[1])
     destino.mkdir(parents=True, exist_ok=True)
-    for f in (barras, longitud, curva, flujo, ejemplo_estilometria, taxonomia):
+    for f in (barras, longitud, curva, flujo, ejemplo_estilometria, taxonomia, prisma):
         f(destino)
     print("Figuras en", destino)
