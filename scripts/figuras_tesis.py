@@ -195,10 +195,18 @@ def prisma(destino: Path) -> None:
     caja(5.8, 5.85, 3.9, 0.9, "Excluidos por título\n(n = 29 307)", "#f2f2f2")
     caja(0.5, 4.1, 4.6, 0.9, "Registros revisados por resumen\n(n = 93)")
     caja(5.8, 4.1, 3.9, 0.9, "Excluidos por resumen\n(n = 41)", "#f2f2f2")
-    caja(0.5, 2.35, 4.6, 0.9, "Artículos evaluados a texto completo\n(n = 52)")
-    caja(5.8, 2.35, 3.9, 0.9, "Excluidos tras la lectura\ndel texto completo (n = 32)", "#f2f2f2")
-    caja(0.5, 0.4, 4.6, 1.2, "Estudios incluidos en la síntesis,\nclasificados por enfoque "
-         "y calidad\n(n = 20)")  # fmt: skip
+    caja(0.5, 2.35, 4.6, 0.9, "Artículos leídos a texto completo\n(n = 52)")
+    caja(
+        5.8,
+        2.35,
+        3.9,
+        0.9,
+        "No incluidos tras la lectura completa,\npor su relación con los objetivos\n(n = 32)",
+        "#f2f2f2",
+    )
+    caja(0.5, 0.4, 4.6, 1.2, "Estudios incluidos en la síntesis,\n"
+         "evaluados con los criterios del protocolo\n"
+         "y clasificados por enfoque y calidad\n(n = 20)")  # fmt: skip
     caja(5.8, 0.4, 3.9, 1.2, "Fase complementaria (fuera de\nla búsqueda): trabajos de la\n"
          "competencia PAN y métodos\nde referencia", "#fdf1e4")  # fmt: skip
     for y0, y1 in ((7.6, 6.75), (5.85, 5.0), (4.1, 3.25), (2.35, 1.6)):
