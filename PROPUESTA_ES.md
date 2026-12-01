@@ -165,3 +165,21 @@ grupos, semilla y regla de aceptación (≥ 0.005 e IC 95 % pareado sobre 0).
 0.217. Se procesaron 156 712 bloques en 30 minutos en CPU (290 recortados a 128 piezas). El modelo
 sigue siendo el de `20261129-113106`. El resultado se refiere a BETO sin ajustar y resumido como
 distancia al documento; no evalúa otras formas de usarlo.
+
+## Análisis posterior a la prueba final (no registrado de antemano)
+
+Calculado el 30-11-2026, después de ver los resultados de la prueba nueva, con los conteos por
+documento de `20261129-151648-es-propuesta-final` y el mismo bootstrap pareado (1 000 réplicas,
+semilla 42). Script: `scripts/contraste_oberreuter.py`, que antes reproduce los contrastes
+registrados.
+
+| variante | contraste | diferencia | IC 95 % |
+|---|---|---|---|
+| mismo_tema | propuesta − oberreuter_replica | +0.106 | [0.071, 0.140] |
+| otro_tema | propuesta − oberreuter_replica | +0.111 | [0.074, 0.146] |
+
+`oberreuter_replica` figuraba entre los métodos comparados, pero no en el criterio principal. Es
+una verificación complementaria y no cambia el veredicto registrado: el criterio principal, con sus
+tres contrastes, **no se cumplió**. La tesis presenta las hipótesis agrupadas de otra forma (las
+dos líneas base publicadas en H2; el aporte gramatical y la mejora sobre la versión anterior en H3)
+y declara que el criterio registrado las exigía juntas.
