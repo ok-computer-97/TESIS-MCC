@@ -171,7 +171,7 @@ def taxonomia(destino: Path) -> None:
 
 
 def prisma(destino: Path) -> None:
-    """Diagrama de flujo PRISMA 2020 con los conteos registrados de la revisión sistemática."""
+    """Diagrama de flujo, con el formato de PRISMA 2020, de la revisión estructurada."""
     fig, ax = plt.subplots(figsize=(7.4, 7.2))
     ax.set_axis_off()
     ax.set_xlim(0, 10)
@@ -204,11 +204,11 @@ def prisma(destino: Path) -> None:
         "No incluidos tras la lectura completa,\npor su relación con los objetivos\n(n = 32)",
         "#f2f2f2",
     )
-    caja(0.5, 0.4, 4.6, 1.2, "Estudios incluidos en la síntesis,\n"
-         "evaluados con los criterios del protocolo\n"
-         "y clasificados por enfoque y calidad\n(n = 20)")  # fmt: skip
-    caja(5.8, 0.4, 3.9, 1.2, "Fase complementaria (fuera de\nla búsqueda): trabajos de la\n"
-         "competencia PAN y métodos\nde referencia", "#fdf1e4")  # fmt: skip
+    caja(0.5, 0.4, 4.6, 1.2, "Estudios retenidos (n = 20):\n"
+         "6 cumplen el protocolo y 14 son\n"
+         "estudios de contexto, clasificados\npor enfoque y calidad")  # fmt: skip
+    caja(5.8, 0.4, 3.9, 1.2, "Fase complementaria (fuera de\nla búsqueda): competencia PAN,\n"
+         "métodos de referencia y\nantecedentes en español", "#fdf1e4")  # fmt: skip
     for y0, y1 in ((7.6, 6.75), (5.85, 5.0), (4.1, 3.25), (2.35, 1.6)):
         flecha(2.8, y0, 2.8, y1)
     for y in (6.3, 4.55, 2.8):
