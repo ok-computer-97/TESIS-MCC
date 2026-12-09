@@ -183,3 +183,153 @@ una verificación complementaria y no cambia el veredicto registrado: el criteri
 tres contrastes, **no se cumplió**. La tesis presenta las hipótesis agrupadas de otra forma (las
 dos líneas base publicadas en H2; el aporte gramatical y la mejora sobre la versión anterior en H3)
 y declara que el criterio registrado las exigía juntas.
+
+## Enmienda 5: controles pedidos en la revisión (2026-12-09, antes de calcularlos)
+
+Escrita antes de ejecutar cualquiera de estos análisis. Todos son **posteriores a la prueba final y
+exploratorios**: no cambian el veredicto registrado ni las hipótesis. La prueba nueva ya está usada;
+cuando un análisis la vuelve a leer se indica. Salvo que se diga otra cosa:
+
+- **Modelo:** configuración final de `20261129-121922-es-propuesta-mejoras` (ventana de 400
+  palabras, clases de trigramas, todos los grupos, sin vecindad ni documentos extra).
+- **Desarrollo:** CV de 5 grupos en `desarrollo/mismo_tema`, con `evaluar_cv` (umbral y posprocesado
+  elegidos en los otros grupos).
+- **Prueba:** modelo entrenado con todo el desarrollo, elección de toda la CV, aplicado una vez a
+  `prueba_nueva` en ambas variantes.
+- **Incertidumbre:** bootstrap por documento, 1 000 réplicas, semilla 42, diferencias pareadas.
+- **Semillas de entrenamiento:** 42, 43 y 44 cuando se reentrena; se informa cada una y la media.
+- El código nuevo va en módulos nuevos para no cambiar las huellas de los rasgos ya calculados.
+
+### C1. Evaluador oficial de PAN (N-09)
+
+Se descarga el script oficial de medidas de PAN (detección de plagio, 2009–2011) en una carpeta
+propia. Si está en Python 2, solo se adapta la sintaxis y se guarda la diferencia. Se ejecuta con
+las mismas detecciones y anotaciones que la implementación propia:
+
+1. PAN-PC-11 intrínseco, todos los sistemas de `20261128-105216-pan11`.
+2. Las detecciones de `20261129-151648-es-propuesta-final`, ambas variantes.
+3. Casos límite escritos a mano: detecciones solapadas, contiguas, una detección sobre dos casos,
+   documento vacío y documento sin casos.
+
+Antes de comparar, se comprueba que el script lea el mismo número de casos. **Tolerancia:** 1e-6
+en precisión, cobertura, granularidad y plagdet (macro). Toda diferencia mayor se explica.
+
+### C2. Pesos de entrenamiento (R3-07)
+
+- **Actual:** peso del documento repetido en cada ventana.
+- **Normalizado:** peso del documento dividido por su número de ventanas y multiplicado por la media
+  de ventanas, de modo que todos los documentos de una clase aportan lo mismo.
+- **Prueba automática:** la suma de pesos por documento es constante en el esquema normalizado y
+  proporcional al número de ventanas en el actual.
+- **Comparación:** desarrollo con tres semillas, y prueba como lectura secundaria.
+
+### C3. Ablaciones de lo gramatical (R3-03)
+
+Por columnas, no por los grupos de la ablación anterior:
+
+- **a. N-gramas POS:** `pos` y `pos3`.
+- **b. Todo lo que depende del etiquetador:** `pos`, `pos3`, `funcsec` y `mascara`. Las dos últimas
+  dependen de la etiqueta POS para separar palabras cerradas y abiertas.
+- **c. Rasgos de superficie:** `car`, `punt`, `func` (lista fija de palabras vacías), `estilo`,
+  `clases` y `palabras`.
+
+`long` (longitud de oración, que usa el segmentador de spaCy pero no el etiquetador) y el tamaño
+del documento quedan en todas las variantes. Cada variante frente al modelo completo se informa en
+desarrollo con tres semillas y diferencias pareadas, y en prueba como lectura secundaria. La
+conclusión se limita al grupo retirado.
+
+### C4. Posprocesamiento y localización (N-03, R3-06)
+
+**Métodos:** propuesta, propuesta sin POS, `oberreuter_replica` y `stamatatos_2009`. Condiciones:
+
+1. **Nativa:** la registrada.
+2. **Sin posprocesamiento:** propuesta sin suavizado, sin unión de huecos y sin mínimo, con el umbral
+   elegido de nuevo en la CV de desarrollo. Las referencias sin entrenamiento quedan con su salida
+   propia sin unir.
+3. **Común:** la misma unión de huecos y el mismo mínimo de la rejilla registrada (huecos 0, 2 000
+   o 10 000; mínimos 0, 1 500 o 4 000) aplicados a la salida sin posprocesar de todos los métodos.
+   Se elige en desarrollo el par con mayor plagdet medio entre los cuatro métodos, y el umbral de la
+   propuesta se elige de nuevo en la CV con ese par.
+4. **Sensibilidad:** la rejilla completa de huecos y mínimos en prueba, sin elegir nada en ella.
+
+Medidas por condición:
+
+- plagdet, precisión, cobertura y granularidad;
+- **exceso de caracteres señalados:** caracteres marcados fuera de los casos, en total y por
+  documento;
+- **error de frontera:** para cada caso tocado, distancia en caracteres entre su inicio y fin y los
+  de la unión de las detecciones que lo tocan (mediana y percentil 90);
+- longitud y número de segmentos falsos, es decir, detecciones que no tocan ningún caso, por
+  documento;
+- **triaje documental**, por separado: sensibilidad, especificidad y precisión de «el documento
+  recibe alguna marca».
+
+### C5. Subgrupos y emparejamiento (R3-05)
+
+Con las detecciones registradas de la prueba final, sin recalcular nada:
+
+- resultados por área OCDE de un nivel, repositorio (UNI o PUCP), tercio de longitud del documento
+  y longitud de caso, con IC 95 %;
+- en `mismo_tema`, proporción de casos con donante de la misma área de dos niveles y de reserva;
+- similitud TF-IDF entre anfitriona y donante.
+
+### C6. Perfil sin la ventana (*leave-window-out*, R3-08)
+
+En todos los rasgos que comparan la ventana con su documento, la referencia pasa a ser el documento
+menos la ventana:
+
+- las 7 vistas con coseno y nd1, con la norma de (D − w) en cada fila;
+- la longitud media de oración;
+- las clases de frecuencia de trigramas;
+- la señal de palabras.
+
+`estilo` y el valor estandarizado dentro del documento no cambian. Si una ventana cubre todo el
+documento, el rasgo queda como NaN.
+
+Se mismo procedimiento se repite completo: CV en desarrollo, modelo final y prueba en ambas
+variantes. Se compara con el actual en plagdet (pareado), en el acuerdo de las detecciones
+(Jaccard por caracteres) y en el tiempo de extracción. Las referencias publicadas (Stamatatos y
+Oberreuter) mantienen su definición original.
+
+### C7. Procedencia (N-04)
+
+Todos los controles usan el modelo final congelado, sin elegir nada en ellos.
+
+- **C7a. Fragmento de la misma tesis:** las mismas anfitrionas con inserciones de `prueba_nueva`,
+  con las mismas posiciones, categorías y longitudes objetivo. El pasaje sale de la propia tesis,
+  de párrafos fuera del tramo usado como documento. Se excluyen los documentos en que no cabe el
+  pasaje, y la comparación con `mismo_tema` es pareada sobre los que quedan. Antes de construirlo se
+  comprueba que la reconstrucción de `mismo_tema` reproduce las huellas de la receta.
+- **C7b. Mismo autor, otro PDF:** autores con dos tesis elegibles en los metadatos cosechados (630
+  por coincidencia exacta del nombre normalizado; puede haber homónimos). Se excluyen los autores
+  vistos en desarrollo. Se sortean hasta 150 autores (semilla 42) y se descargan sus dos tesis con
+  las reglas de `ES.md`. El registro va aparte (`descargas_control.csv`), sin tocar `descargas.csv`.
+  - **Anfitriona:** una de las dos tesis, al azar; la otra es la donante.
+  - **Tres variantes con las mismas posiciones y longitudes:** `mismo_autor`; `otro_autor`, con
+    donante de otro autor del mismo grupo, de la misma área y la más parecida por TF-IDF, como en
+    `mismo_tema`; y `ninguna`, sin inserciones.
+  - **Lectura:** casos tocados, cobertura y documentos marcados, con la diferencia pareada
+    `otro_autor − mismo_autor`. Se informa la similitud TF-IDF entre anfitriona y donante en cada
+    variante.
+- **Normalización:** la limpieza ya es idéntica para anfitrionas y donantes (`ES.md`, enmienda 1).
+  No se agrega otra.
+
+**Interpretación fijada:**
+
+- Si los pasajes de la misma tesis o del mismo autor se detectan casi como los de otro autor, el
+  detector responde en parte a algo distinto de la autoría, como el tema, la sección o la
+  procedencia. Ese resultado no identifica cuál.
+- Si se detectan mucho menos, el resultado es compatible con una señal de autoría, sin probarla.
+
+### C8. Artefacto reproducible (R3-01)
+
+Comprende:
+
+- un `git bundle` con huella sha256;
+- manifiestos por tesis (clave, repositorio, área, año, licencia, partición y sha256 del texto
+  limpio, sin nombres ni texto);
+- predicciones por documento de la prueba final;
+- una reproducción desde un clon limpio del bundle (`uv sync --frozen`, pruebas y verificación de
+  la prueba final), con un informe de diferencias numéricas.
+
+El entorno limpio cubre código y entorno. Los textos de las tesis no se redistribuyen.
