@@ -1,0 +1,30 @@
+{
+  "run_id": "20261209-163523-cotejo-evaluador-oficial",
+  "paradigma": "ambos",
+  "dataset": "pan-pc-11+es-tesis",
+  "comando": "pan-estilo",
+  "config": {
+    "oficial": "data/raw/pan_oficial/pan09_py3.py",
+    "tolerancia": 1e-06
+  },
+  "sha_codigo": "9c6201dbbd0a33ed",
+  "sha_lock": "b01b17e3a8706aae",
+  "git": {
+    "commit": "b3334bd37758c673b00637e6dd57ade3d7d90c82",
+    "sucio": true
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "filas": 40,
+  "dentro_tolerancia": 40,
+  "max_dif_abs": {
+    "plagdet": 2.7755575615628914e-16,
+    "recall": 1.304512053934559e-15,
+    "precision": 2.220446049250313e-16,
+    "granularidad": 0.0
+  }
+}

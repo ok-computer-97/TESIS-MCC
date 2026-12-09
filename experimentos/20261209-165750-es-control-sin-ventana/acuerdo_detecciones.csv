@@ -1,0 +1,3 @@
+variante,documentos_con_alguna_marca,jaccard_caracteres_media,jaccard_caracteres_mediana,mismos_documentos_marcados
+mismo_tema,161,0.6410026497962957,0.741557886430145,0.9366666666666666
+otro_tema,173,0.6525681846663315,0.7779005005522525,0.92

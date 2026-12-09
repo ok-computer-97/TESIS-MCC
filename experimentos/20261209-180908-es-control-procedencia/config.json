@@ -1,0 +1,37 @@
+{
+  "run_id": "20261209-180908-es-control-procedencia",
+  "paradigma": "supervisado",
+  "dataset": "es-tesis",
+  "comando": "pan-estilo evaluar",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "enmienda": "5",
+    "exploratorio": true,
+    "modelo": "20261129-121922-es-propuesta-mejoras"
+  },
+  "sha_codigo": "3e31a6322fd495dd",
+  "sha_lock": "b01b17e3a8706aae",
+  "git": {
+    "commit": "11ecaf224cfd721f4ad130a2be35163d22b35312",
+    "sucio": true
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  }
+}

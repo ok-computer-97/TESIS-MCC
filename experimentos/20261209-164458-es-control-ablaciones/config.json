@@ -1,0 +1,69 @@
+{
+  "run_id": "20261209-164458-es-control-ablaciones",
+  "paradigma": "supervisado",
+  "dataset": "es-tesis",
+  "comando": "pan-estilo ablaciones",
+  "config": {
+    "semilla": 42,
+    "docs_entrenamiento": 3000,
+    "docs_ajuste": 2000,
+    "docs_validacion": 0,
+    "replicas_bootstrap": 1000,
+    "procesos": 8,
+    "enmienda": "5",
+    "exploratorio": true,
+    "variantes": {
+      "completo": {
+        "fuera": [],
+        "esquema": "actual"
+      },
+      "sin_ngramas_pos": {
+        "fuera": [
+          "pos",
+          "pos3"
+        ],
+        "esquema": "actual"
+      },
+      "sin_etiquetador": {
+        "fuera": [
+          "funcsec",
+          "mascara",
+          "pos",
+          "pos3"
+        ],
+        "esquema": "actual"
+      },
+      "sin_superficie": {
+        "fuera": [
+          "car",
+          "clases",
+          "estilo",
+          "func",
+          "palabras",
+          "punt"
+        ],
+        "esquema": "actual"
+      }
+    }
+  },
+  "sha_codigo": "be6d298e3ef76ce5",
+  "sha_lock": "b01b17e3a8706aae",
+  "git": {
+    "commit": "1867c46db917cb9c9273eab002bc070e1da6f2af",
+    "sucio": true
+  },
+  "python": "3.12.13",
+  "plataforma": "macOS-27.2-arm64-arm-64bit",
+  "versiones": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0",
+    "es-core-news-lg": "3.8.0",
+    "rapidfuzz": "3.14.6",
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  }
+}

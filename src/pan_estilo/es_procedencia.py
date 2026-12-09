@@ -325,12 +325,26 @@ def _resumen(docs, dets, p: Parametros) -> tuple[dict, np.ndarray]:
     return salida, c
 
 
+def _remuestreo(n: int, p: Parametros) -> np.ndarray:
+    return np.random.default_rng(p.semilla).multinomial(n, np.full(n, 1 / n), size=p.replicas_bootstrap)
+
+
+def _bootstrap_marcados(dets_a, dets_b, p: Parametros) -> dict:
+    """Diferencia pareada (a − b) en la proporción de documentos marcados."""
+    ma = np.array([bool(x) for x in dets_a], dtype=float)
+    mb = np.array([bool(x) for x in dets_b], dtype=float)
+    r = _remuestreo(len(ma), p)
+    inf, sup = np.quantile((r * (ma - mb)).sum(1) / len(ma), [0.025, 0.975])
+    return {"documentos_marcados_dif": float(ma.mean() - mb.mean()),
+            "documentos_marcados_inf": float(inf), "documentos_marcados_sup": float(sup)}  # fmt: skip
+
+
 def _bootstrap_casos(docs_a, dets_a, docs_b, dets_b, p: Parametros) -> dict:
-    """Diferencia pareada (a − b) en casos tocados y cobertura, remuestreando documentos."""
+    """Diferencia pareada (a − b) en casos tocados, cobertura y documentos marcados,
+    remuestreando documentos (las mismas réplicas para las tres medidas)."""
     ca, ia = _por_caso(docs_a, dets_a)
     cb, ib = _por_caso(docs_b, dets_b)
-    n = len(docs_a)
-    r = np.random.default_rng(p.semilla).multinomial(n, np.full(n, 1 / n), size=p.replicas_bootstrap)
+    r = _remuestreo(len(docs_a), p)
     salida = {}
     for j, nombre in ((1, "casos_tocados"), (0, "cobertura_media_caso")):
         va = (r[:, ia] * ca[:, j]).sum(1) / r[:, ia].sum(1)
@@ -338,7 +352,7 @@ def _bootstrap_casos(docs_a, dets_a, docs_b, dets_b, p: Parametros) -> dict:
         inf, sup = np.nanquantile(va - vb, [0.025, 0.975])
         salida |= {f"{nombre}_dif": float(ca[:, j].mean() - cb[:, j].mean()),
                    f"{nombre}_inf": float(inf), f"{nombre}_sup": float(sup)}  # fmt: skip
-    return salida
+    return salida | _bootstrap_marcados(dets_a, dets_b, p)
 
 
 def evaluar_controles(p: Parametros) -> Path:
@@ -382,6 +396,8 @@ def evaluar_controles(p: Parametros) -> Path:
     contrastes.append({"control": "C7b", "contraste": "otro autor − mismo autor",
                        **_bootstrap_casos(docs_b["otro_autor"], dets_b["otro_autor"],
                                           docs_b["mismo_autor"], dets_b["mismo_autor"], p)})  # fmt: skip
+    contrastes.append({"control": "C7b", "contraste": "mismo autor − ninguna",
+                       **_bootstrap_marcados(dets_b["mismo_autor"], dets_b["ninguna"], p)})
     misma = sum(v["variantes"]["otro_autor"]["misma_area"] for v in receta_b["documentos"])
     notas.append(f"C7b: {len(receta_b['documentos'])} anfitrionas "
                  f"({len(receta_b['excluidos'])} excluidas); donante de otro autor de la misma "

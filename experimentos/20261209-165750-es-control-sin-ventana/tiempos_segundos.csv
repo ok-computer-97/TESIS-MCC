@@ -1,0 +1,4 @@
+conjunto,spacy_sum,spacy_mean,actual_sum,actual_mean,sin_ventana_sum,sin_ventana_mean
+desarrollo,403.247,0.46,118.201,0.135,147.221,0.168
+prueba mismo_tema,156.624,0.522,42.386,0.141,55.343,0.184
+prueba otro_tema,147.495,0.492,40.594,0.135,53.427,0.178

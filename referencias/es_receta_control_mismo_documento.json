@@ -1,0 +1,4607 @@
+{
+ "semilla": 42,
+ "documentos": [
+  {
+   "id": "suspicious-document00003",
+   "anfitriona": "pucp_tesis_14997",
+   "sha256": "cff2383c0b965847a57bfb34c2fa13b62f0ff661b3eeb45dd5a5cb0bebd459eb",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "medio",
+     "objetivo": 335,
+     "donante": "pucp_tesis_14997",
+     "parte_fuera": "despues",
+     "oraciones": [
+      399,
+      415
+     ],
+     "inicio": 9576,
+     "longitud": 2013,
+     "palabras": 335
+    },
+    {
+     "posicion": 14,
+     "categoria": "largo",
+     "objetivo": 2359,
+     "donante": "pucp_tesis_14997",
+     "parte_fuera": "despues",
+     "oraciones": [
+      463,
+      535
+     ],
+     "inicio": 16630,
+     "longitud": 14159,
+     "palabras": 2336
+    },
+    {
+     "posicion": 26,
+     "categoria": "medio",
+     "objetivo": 324,
+     "donante": "pucp_tesis_14997",
+     "parte_fuera": "antes",
+     "oraciones": [
+      38,
+      51
+     ],
+     "inicio": 39943,
+     "longitud": 1886,
+     "palabras": 285
+    },
+    {
+     "posicion": 27,
+     "categoria": "corto",
+     "objetivo": 117,
+     "donante": "pucp_tesis_14997",
+     "parte_fuera": "antes",
+     "oraciones": [
+      126,
+      130
+     ],
+     "inicio": 44082,
+     "longitud": 641,
+     "palabras": 99
+    },
+    {
+     "posicion": 35,
+     "categoria": "corto",
+     "objetivo": 66,
+     "donante": "pucp_tesis_14997",
+     "parte_fuera": "despues",
+     "oraciones": [
+      66,
+      68
+     ],
+     "inicio": 52294,
+     "longitud": 399,
+     "palabras": 58
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00006",
+   "anfitriona": "pucp_tesis_16892",
+   "sha256": "194b6a4b8c25d12c9ddfca03c990b6dcff8f1b0980995c6de4922fc94b732e83",
+   "casos": [
+    {
+     "posicion": 196,
+     "categoria": "medio",
+     "objetivo": 439,
+     "donante": "pucp_tesis_16892",
+     "parte_fuera": "despues",
+     "oraciones": [
+      113,
+      127
+     ],
+     "inicio": 72093,
+     "longitud": 2408,
+     "palabras": 403
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00008",
+   "anfitriona": "pucp_tesis_15543",
+   "sha256": "e8c43013ac135969439031b57c3875ec851ef838b26a6b4c43af8901ca23227e",
+   "casos": [
+    {
+     "posicion": 18,
+     "categoria": "corto",
+     "objetivo": 106,
+     "donante": "pucp_tesis_15543",
+     "parte_fuera": "antes",
+     "oraciones": [
+      2,
+      5
+     ],
+     "inicio": 10579,
+     "longitud": 517,
+     "palabras": 94
+    },
+    {
+     "posicion": 28,
+     "categoria": "corto",
+     "objetivo": 51,
+     "donante": "pucp_tesis_15543",
+     "parte_fuera": "antes",
+     "oraciones": [
+      0,
+      1
+     ],
+     "inicio": 15235,
+     "longitud": 288,
+     "palabras": 51
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00009",
+   "anfitriona": "pucp_tesis_17439",
+   "sha256": "e4ba51e7b042621a781efcf1b3a5194fa31e2ec58dc2e36afb70796e73ada24a",
+   "casos": [
+    {
+     "posicion": 66,
+     "categoria": "largo",
+     "objetivo": 2101,
+     "donante": "pucp_tesis_17439",
+     "parte_fuera": "antes",
+     "oraciones": [
+      6,
+      78
+     ],
+     "inicio": 40556,
+     "longitud": 12692,
+     "palabras": 2022
+    },
+    {
+     "posicion": 119,
+     "categoria": "medio",
+     "objetivo": 934,
+     "donante": "pucp_tesis_17439",
+     "parte_fuera": "antes",
+     "oraciones": [
+      89,
+      123
+     ],
+     "inicio": 74407,
+     "longitud": 5827,
+     "palabras": 898
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00014",
+   "anfitriona": "uni_21832",
+   "sha256": "34e6e8144880bc7a1f698888921647cc17dac002f2e95367c27a17f49bc9abd6",
+   "casos": [
+    {
+     "posicion": 90,
+     "categoria": "medio",
+     "objetivo": 1071,
+     "donante": "uni_21832",
+     "parte_fuera": "antes",
+     "oraciones": [
+      71,
+      113
+     ],
+     "inicio": 43654,
+     "longitud": 7069,
+     "palabras": 1071
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00015",
+   "anfitriona": "pucp_tesis_13992",
+   "sha256": "d450251a88ef9ff6d1179b803686d1cf0d8cfcdd3d2d3cfebdec6cdf6cd6ee72",
+   "casos": [
+    {
+     "posicion": 1,
+     "categoria": "corto",
+     "objetivo": 124,
+     "donante": "pucp_tesis_13992",
+     "parte_fuera": "despues",
+     "oraciones": [
+      2,
+      8
+     ],
+     "inicio": 236,
+     "longitud": 746,
+     "palabras": 117
+    },
+    {
+     "posicion": 14,
+     "categoria": "corto",
+     "objetivo": 84,
+     "donante": "pucp_tesis_13992",
+     "parte_fuera": "despues",
+     "oraciones": [
+      9,
+      13
+     ],
+     "inicio": 6197,
+     "longitud": 494,
+     "palabras": 79
+    },
+    {
+     "posicion": 58,
+     "categoria": "corto",
+     "objetivo": 88,
+     "donante": "pucp_tesis_13992",
+     "parte_fuera": "antes",
+     "oraciones": [
+      14,
+      18
+     ],
+     "inicio": 26527,
+     "longitud": 476,
+     "palabras": 76
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00016",
+   "anfitriona": "pucp_tesis_9228",
+   "sha256": "21d2320bbf9a7b0018f0e867f80aae6fc1376ec8031bbaa0cf6ad9061349d150",
+   "casos": [
+    {
+     "posicion": 3,
+     "categoria": "medio",
+     "objetivo": 769,
+     "donante": "pucp_tesis_9228",
+     "parte_fuera": "antes",
+     "oraciones": [
+      64,
+      85
+     ],
+     "inicio": 3613,
+     "longitud": 4724,
+     "palabras": 743
+    },
+    {
+     "posicion": 13,
+     "categoria": "corto",
+     "objetivo": 76,
+     "donante": "pucp_tesis_9228",
+     "parte_fuera": "antes",
+     "oraciones": [
+      51,
+      53
+     ],
+     "inicio": 14037,
+     "longitud": 469,
+     "palabras": 68
+    },
+    {
+     "posicion": 22,
+     "categoria": "corto",
+     "objetivo": 79,
+     "donante": "pucp_tesis_9228",
+     "parte_fuera": "antes",
+     "oraciones": [
+      59,
+      62
+     ],
+     "inicio": 16965,
+     "longitud": 478,
+     "palabras": 71
+    },
+    {
+     "posicion": 27,
+     "categoria": "medio",
+     "objetivo": 569,
+     "donante": "pucp_tesis_9228",
+     "parte_fuera": "antes",
+     "oraciones": [
+      21,
+      35
+     ],
+     "inicio": 22043,
+     "longitud": 3124,
+     "palabras": 504
+    },
+    {
+     "posicion": 31,
+     "categoria": "medio",
+     "objetivo": 408,
+     "donante": "pucp_tesis_9228",
+     "parte_fuera": "antes",
+     "oraciones": [
+      38,
+      49
+     ],
+     "inicio": 30163,
+     "longitud": 2558,
+     "palabras": 402
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00018",
+   "anfitriona": "pucp_tesis_5896",
+   "sha256": "237ecb428dd4e839ea33dd23c78f590f96893b129dfef90b875807c7ba0a2a07",
+   "casos": [
+    {
+     "posicion": 11,
+     "categoria": "largo",
+     "objetivo": 1753,
+     "donante": "pucp_tesis_5896",
+     "parte_fuera": "despues",
+     "oraciones": [
+      39,
+      98
+     ],
+     "inicio": 9717,
+     "longitud": 10503,
+     "palabras": 1713
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00019",
+   "anfitriona": "pucp_tesis_1055",
+   "sha256": "58d71c51866abc9d0f2e3ca6d523be785603c2b885d339d9229b5cda26b32a68",
+   "casos": [
+    {
+     "posicion": 23,
+     "categoria": "medio",
+     "objetivo": 303,
+     "donante": "pucp_tesis_1055",
+     "parte_fuera": "antes",
+     "oraciones": [
+      52,
+      63
+     ],
+     "inicio": 6587,
+     "longitud": 1712,
+     "palabras": 294
+    },
+    {
+     "posicion": 65,
+     "categoria": "medio",
+     "objetivo": 559,
+     "donante": "pucp_tesis_1055",
+     "parte_fuera": "despues",
+     "oraciones": [
+      100,
+      137
+     ],
+     "inicio": 25370,
+     "longitud": 3470,
+     "palabras": 547
+    },
+    {
+     "posicion": 104,
+     "categoria": "medio",
+     "objetivo": 990,
+     "donante": "pucp_tesis_1055",
+     "parte_fuera": "despues",
+     "oraciones": [
+      142,
+      172
+     ],
+     "inicio": 44643,
+     "longitud": 5812,
+     "palabras": 976
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00020",
+   "anfitriona": "pucp_tesis_8958",
+   "sha256": "f354494c1bd1fad390a0efa9392483641bb203da68de753cc8aa78522cb53308",
+   "casos": [
+    {
+     "posicion": 155,
+     "categoria": "medio",
+     "objetivo": 747,
+     "donante": "pucp_tesis_8958",
+     "parte_fuera": "antes",
+     "oraciones": [
+      2,
+      41
+     ],
+     "inicio": 91178,
+     "longitud": 4491,
+     "palabras": 745
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00021",
+   "anfitriona": "pucp_tesis_8777",
+   "sha256": "d099cf9056a8bb4ea39a1cd6b336c3587baeb6d5684c78c91f749f489fe45430",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "corto",
+     "objetivo": 79,
+     "donante": "pucp_tesis_8777",
+     "parte_fuera": "antes",
+     "oraciones": [
+      648,
+      650
+     ],
+     "inicio": 3706,
+     "longitud": 476,
+     "palabras": 78
+    },
+    {
+     "posicion": 10,
+     "categoria": "corto",
+     "objetivo": 149,
+     "donante": "pucp_tesis_8777",
+     "parte_fuera": "despues",
+     "oraciones": [
+      619,
+      625
+     ],
+     "inicio": 10998,
+     "longitud": 853,
+     "palabras": 140
+    },
+    {
+     "posicion": 11,
+     "categoria": "medio",
+     "objetivo": 783,
+     "donante": "pucp_tesis_8777",
+     "parte_fuera": "antes",
+     "oraciones": [
+      111,
+      140
+     ],
+     "inicio": 12281,
+     "longitud": 4446,
+     "palabras": 743
+    },
+    {
+     "posicion": 22,
+     "categoria": "medio",
+     "objetivo": 219,
+     "donante": "pucp_tesis_8777",
+     "parte_fuera": "antes",
+     "oraciones": [
+      61,
+      69
+     ],
+     "inicio": 27323,
+     "longitud": 1302,
+     "palabras": 209
+    },
+    {
+     "posicion": 31,
+     "categoria": "largo",
+     "objetivo": 2887,
+     "donante": "pucp_tesis_8777",
+     "parte_fuera": "antes",
+     "oraciones": [
+      709,
+      827
+     ],
+     "inicio": 36679,
+     "longitud": 16380,
+     "palabras": 2876
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00027",
+   "anfitriona": "pucp_tesis_9684",
+   "sha256": "9a0d40117fff3e5f82751082070f523d6085b161c55457cdcc0892b92c4eb1e3",
+   "casos": [
+    {
+     "posicion": 18,
+     "categoria": "medio",
+     "objetivo": 490,
+     "donante": "pucp_tesis_9684",
+     "parte_fuera": "despues",
+     "oraciones": [
+      1846,
+      1875
+     ],
+     "inicio": 16210,
+     "longitud": 2808,
+     "palabras": 486
+    },
+    {
+     "posicion": 44,
+     "categoria": "largo",
+     "objetivo": 1548,
+     "donante": "pucp_tesis_9684",
+     "parte_fuera": "antes",
+     "oraciones": [
+      120,
+      191
+     ],
+     "inicio": 45963,
+     "longitud": 9863,
+     "palabras": 1543
+    },
+    {
+     "posicion": 55,
+     "categoria": "corto",
+     "objetivo": 97,
+     "donante": "pucp_tesis_9684",
+     "parte_fuera": "antes",
+     "oraciones": [
+      55,
+      58
+     ],
+     "inicio": 64212,
+     "longitud": 581,
+     "palabras": 91
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00031",
+   "anfitriona": "pucp_tesis_5332",
+   "sha256": "0fc520cb270eb6aab35d5e29d37ddd1eccc29ec58ea2c45b2028dcf765b7298a",
+   "casos": [
+    {
+     "posicion": 98,
+     "categoria": "medio",
+     "objetivo": 523,
+     "donante": "pucp_tesis_5332",
+     "parte_fuera": "despues",
+     "oraciones": [
+      39,
+      50
+     ],
+     "inicio": 37540,
+     "longitud": 3197,
+     "palabras": 480
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00032",
+   "anfitriona": "uni_21205",
+   "sha256": "b8c5dd00fba9cd3f6b33a2792bcbf247f8d0b5f657b8dc98cdea651695f34af3",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "largo",
+     "objetivo": 1227,
+     "donante": "uni_21205",
+     "parte_fuera": "despues",
+     "oraciones": [
+      27,
+      73
+     ],
+     "inicio": 5409,
+     "longitud": 7859,
+     "palabras": 1235
+    },
+    {
+     "posicion": 10,
+     "categoria": "medio",
+     "objetivo": 265,
+     "donante": "uni_21205",
+     "parte_fuera": "antes",
+     "oraciones": [
+      25,
+      35
+     ],
+     "inicio": 16363,
+     "longitud": 1697,
+     "palabras": 257
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00036",
+   "anfitriona": "pucp_tesis_9966",
+   "sha256": "f6d904a2c859a6ecd75404fdb44323414cbacc836de0f0e95ee8b798052831e1",
+   "casos": [
+    {
+     "posicion": 25,
+     "categoria": "medio",
+     "objetivo": 263,
+     "donante": "pucp_tesis_9966",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1971,
+      1979
+     ],
+     "inicio": 21519,
+     "longitud": 1531,
+     "palabras": 251
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00037",
+   "anfitriona": "pucp_tesis_895",
+   "sha256": "cc14aea8060d5eec04c2f9fff60144a49484b58a34348f13576974866ff42365",
+   "casos": [
+    {
+     "posicion": 21,
+     "categoria": "corto",
+     "objetivo": 107,
+     "donante": "pucp_tesis_895",
+     "parte_fuera": "despues",
+     "oraciones": [
+      4,
+      8
+     ],
+     "inicio": 22304,
+     "longitud": 625,
+     "palabras": 103
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00040",
+   "anfitriona": "pucp_tesis_17225",
+   "sha256": "a0cc673f54f72c1ce171fcc8b507eeeda76172110de1f142facd2584d305545b",
+   "casos": [
+    {
+     "posicion": 2,
+     "categoria": "medio",
+     "objetivo": 1038,
+     "donante": "pucp_tesis_17225",
+     "parte_fuera": "antes",
+     "oraciones": [
+      61,
+      90
+     ],
+     "inicio": 1621,
+     "longitud": 6433,
+     "palabras": 1010
+    },
+    {
+     "posicion": 8,
+     "categoria": "corto",
+     "objetivo": 51,
+     "donante": "pucp_tesis_17225",
+     "parte_fuera": "despues",
+     "oraciones": [
+      51,
+      52
+     ],
+     "inicio": 15441,
+     "longitud": 347,
+     "palabras": 53
+    },
+    {
+     "posicion": 14,
+     "categoria": "medio",
+     "objetivo": 752,
+     "donante": "pucp_tesis_17225",
+     "parte_fuera": "despues",
+     "oraciones": [
+      4,
+      27
+     ],
+     "inicio": 21991,
+     "longitud": 4845,
+     "palabras": 741
+    },
+    {
+     "posicion": 19,
+     "categoria": "medio",
+     "objetivo": 726,
+     "donante": "pucp_tesis_17225",
+     "parte_fuera": "despues",
+     "oraciones": [
+      30,
+      49
+     ],
+     "inicio": 31807,
+     "longitud": 4582,
+     "palabras": 707
+    },
+    {
+     "posicion": 20,
+     "categoria": "medio",
+     "objetivo": 1086,
+     "donante": "pucp_tesis_17225",
+     "parte_fuera": "antes",
+     "oraciones": [
+      427,
+      459
+     ],
+     "inicio": 37536,
+     "longitud": 6763,
+     "palabras": 1076
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00041",
+   "anfitriona": "pucp_tesis_5330",
+   "sha256": "35ff8539b8155d74fa7f6f4dd145d921db71c2a2dae3f1a3844f56bb9fd809c6",
+   "casos": [
+    {
+     "posicion": 4,
+     "categoria": "largo",
+     "objetivo": 2961,
+     "donante": "pucp_tesis_5330",
+     "parte_fuera": "antes",
+     "oraciones": [
+      51,
+      159
+     ],
+     "inicio": 3671,
+     "longitud": 18395,
+     "palabras": 2955
+    },
+    {
+     "posicion": 70,
+     "categoria": "medio",
+     "objetivo": 154,
+     "donante": "pucp_tesis_5330",
+     "parte_fuera": "antes",
+     "oraciones": [
+      284,
+      290
+     ],
+     "inicio": 77444,
+     "longitud": 998,
+     "palabras": 167
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00045",
+   "anfitriona": "uni_20243",
+   "sha256": "c88b8d781a8d5640e46e2b7f6959adcf62afcbfa1592992823313bf3c8f2f34e",
+   "casos": [
+    {
+     "posicion": 13,
+     "categoria": "largo",
+     "objetivo": 1733,
+     "donante": "uni_20243",
+     "parte_fuera": "despues",
+     "oraciones": [
+      224,
+      258
+     ],
+     "inicio": 4835,
+     "longitud": 9642,
+     "palabras": 1692
+    },
+    {
+     "posicion": 23,
+     "categoria": "corto",
+     "objetivo": 94,
+     "donante": "uni_20243",
+     "parte_fuera": "antes",
+     "oraciones": [
+      25,
+      28
+     ],
+     "inicio": 20122,
+     "longitud": 552,
+     "palabras": 89
+    },
+    {
+     "posicion": 42,
+     "categoria": "medio",
+     "objetivo": 162,
+     "donante": "uni_20243",
+     "parte_fuera": "antes",
+     "oraciones": [
+      28,
+      34
+     ],
+     "inicio": 27227,
+     "longitud": 1024,
+     "palabras": 170
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00047",
+   "anfitriona": "pucp_tesis_114",
+   "sha256": "7bd3ba53c2d5a4e625c1bdbd8f004a69f48f129712dc5f8bf528613e1f6afe63",
+   "casos": [
+    {
+     "posicion": 29,
+     "categoria": "corto",
+     "objetivo": 140,
+     "donante": "pucp_tesis_114",
+     "parte_fuera": "antes",
+     "oraciones": [
+      292,
+      299
+     ],
+     "inicio": 13394,
+     "longitud": 860,
+     "palabras": 136
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00050",
+   "anfitriona": "pucp_tesis_15368",
+   "sha256": "37bc1c98d962565a1bf6df373a4a17bc4e6fc1e1251e82ad23ec6168874f6106",
+   "casos": [
+    {
+     "posicion": 30,
+     "categoria": "largo",
+     "objetivo": 1890,
+     "donante": "pucp_tesis_15368",
+     "parte_fuera": "despues",
+     "oraciones": [
+      813,
+      902
+     ],
+     "inicio": 18063,
+     "longitud": 11473,
+     "palabras": 1866
+    },
+    {
+     "posicion": 76,
+     "categoria": "medio",
+     "objetivo": 326,
+     "donante": "pucp_tesis_15368",
+     "parte_fuera": "despues",
+     "oraciones": [
+      205,
+      215
+     ],
+     "inicio": 62258,
+     "longitud": 2058,
+     "palabras": 314
+    },
+    {
+     "posicion": 77,
+     "categoria": "medio",
+     "objetivo": 1086,
+     "donante": "pucp_tesis_15368",
+     "parte_fuera": "despues",
+     "oraciones": [
+      356,
+      403
+     ],
+     "inicio": 65546,
+     "longitud": 6622,
+     "palabras": 1064
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00052",
+   "anfitriona": "pucp_tesis_5717",
+   "sha256": "2e2336ca81d17d6adfd0fa5cec137ed85e89b975408d9f85cdbf66ba76562647",
+   "casos": [
+    {
+     "posicion": 18,
+     "categoria": "largo",
+     "objetivo": 2062,
+     "donante": "pucp_tesis_5717",
+     "parte_fuera": "antes",
+     "oraciones": [
+      43,
+      119
+     ],
+     "inicio": 8060,
+     "longitud": 12518,
+     "palabras": 2046
+    },
+    {
+     "posicion": 19,
+     "categoria": "largo",
+     "objetivo": 1485,
+     "donante": "pucp_tesis_5717",
+     "parte_fuera": "antes",
+     "oraciones": [
+      180,
+      242
+     ],
+     "inicio": 20770,
+     "longitud": 9099,
+     "palabras": 1481
+    },
+    {
+     "posicion": 78,
+     "categoria": "corto",
+     "objetivo": 139,
+     "donante": "pucp_tesis_5717",
+     "parte_fuera": "antes",
+     "oraciones": [
+      168,
+      176
+     ],
+     "inicio": 63092,
+     "longitud": 791,
+     "palabras": 131
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00055",
+   "anfitriona": "pucp_tesis_9105",
+   "sha256": "76d4cc317c5b917fcfc7e2c25192f89a6daf58e177be4aef37e18043a1b12953",
+   "casos": [
+    {
+     "posicion": 13,
+     "categoria": "corto",
+     "objetivo": 110,
+     "donante": "pucp_tesis_9105",
+     "parte_fuera": "antes",
+     "oraciones": [
+      426,
+      430
+     ],
+     "inicio": 8946,
+     "longitud": 652,
+     "palabras": 107
+    },
+    {
+     "posicion": 14,
+     "categoria": "medio",
+     "objetivo": 1132,
+     "donante": "pucp_tesis_9105",
+     "parte_fuera": "despues",
+     "oraciones": [
+      61,
+      94
+     ],
+     "inicio": 9922,
+     "longitud": 6749,
+     "palabras": 1116
+    },
+    {
+     "posicion": 27,
+     "categoria": "corto",
+     "objetivo": 51,
+     "donante": "pucp_tesis_9105",
+     "parte_fuera": "antes",
+     "oraciones": [
+      323,
+      325
+     ],
+     "inicio": 27594,
+     "longitud": 343,
+     "palabras": 58
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00068",
+   "anfitriona": "pucp_tesis_120",
+   "sha256": "e9f0b1c7e4aa08da84edc64ef890616fafa4054fbbdd8bf74a8c9a2f2b9b995d",
+   "casos": [
+    {
+     "posicion": 218,
+     "categoria": "corto",
+     "objetivo": 92,
+     "donante": "pucp_tesis_120",
+     "parte_fuera": "despues",
+     "oraciones": [
+      203,
+      207
+     ],
+     "inicio": 76788,
+     "longitud": 469,
+     "palabras": 82
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00069",
+   "anfitriona": "pucp_tesis_12369",
+   "sha256": "f057fa68463612d7ab8a31e38d844f0d08779f568e37e02ad42be19bb702596a",
+   "casos": [
+    {
+     "posicion": 18,
+     "categoria": "largo",
+     "objetivo": 2528,
+     "donante": "pucp_tesis_12369",
+     "parte_fuera": "despues",
+     "oraciones": [
+      230,
+      328
+     ],
+     "inicio": 8555,
+     "longitud": 14690,
+     "palabras": 2511
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00077",
+   "anfitriona": "pucp_tesis_12986",
+   "sha256": "b5c0c47df6cb1a2a64066c12b780ece746d578452109550309abcbe550a98b57",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "corto",
+     "objetivo": 141,
+     "donante": "pucp_tesis_12986",
+     "parte_fuera": "antes",
+     "oraciones": [
+      288,
+      293
+     ],
+     "inicio": 0,
+     "longitud": 871,
+     "palabras": 133
+    },
+    {
+     "posicion": 5,
+     "categoria": "largo",
+     "objetivo": 2837,
+     "donante": "pucp_tesis_12986",
+     "parte_fuera": "antes",
+     "oraciones": [
+      342,
+      494
+     ],
+     "inicio": 3498,
+     "longitud": 17619,
+     "palabras": 2837
+    },
+    {
+     "posicion": 23,
+     "categoria": "largo",
+     "objetivo": 1367,
+     "donante": "pucp_tesis_12986",
+     "parte_fuera": "antes",
+     "oraciones": [
+      297,
+      342
+     ],
+     "inicio": 34781,
+     "longitud": 7375,
+     "palabras": 1179
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00079",
+   "anfitriona": "pucp_tesis_1158",
+   "sha256": "0e99e2712de8f799be54691272b90421eef5a36c31c1f293f437a9332feecd32",
+   "casos": [
+    {
+     "posicion": 4,
+     "categoria": "corto",
+     "objetivo": 66,
+     "donante": "pucp_tesis_1158",
+     "parte_fuera": "despues",
+     "oraciones": [
+      58,
+      61
+     ],
+     "inicio": 7567,
+     "longitud": 345,
+     "palabras": 53
+    },
+    {
+     "posicion": 7,
+     "categoria": "corto",
+     "objetivo": 63,
+     "donante": "pucp_tesis_1158",
+     "parte_fuera": "despues",
+     "oraciones": [
+      105,
+      109
+     ],
+     "inicio": 15255,
+     "longitud": 420,
+     "palabras": 62
+    },
+    {
+     "posicion": 22,
+     "categoria": "largo",
+     "objetivo": 2703,
+     "donante": "pucp_tesis_1158",
+     "parte_fuera": "antes",
+     "oraciones": [
+      549,
+      662
+     ],
+     "inicio": 30666,
+     "longitud": 15793,
+     "palabras": 2628
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00083",
+   "anfitriona": "pucp_tesis_17660",
+   "sha256": "cf2dfeefb378b1be3b5e34a40ef4f0f8d4444cd188f3644ee425ed378d3c4703",
+   "casos": [
+    {
+     "posicion": 11,
+     "categoria": "corto",
+     "objetivo": 145,
+     "donante": "pucp_tesis_17660",
+     "parte_fuera": "despues",
+     "oraciones": [
+      80,
+      86
+     ],
+     "inicio": 4003,
+     "longitud": 818,
+     "palabras": 140
+    },
+    {
+     "posicion": 12,
+     "categoria": "medio",
+     "objetivo": 1064,
+     "donante": "pucp_tesis_17660",
+     "parte_fuera": "antes",
+     "oraciones": [
+      35,
+      70
+     ],
+     "inicio": 5066,
+     "longitud": 6438,
+     "palabras": 1058
+    },
+    {
+     "posicion": 98,
+     "categoria": "medio",
+     "objetivo": 624,
+     "donante": "pucp_tesis_17660",
+     "parte_fuera": "antes",
+     "oraciones": [
+      129,
+      147
+     ],
+     "inicio": 43649,
+     "longitud": 3856,
+     "palabras": 623
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00085",
+   "anfitriona": "pucp_tesis_7183",
+   "sha256": "c503d78aa9e7ee7923016b673992cdaabda312d54318cc46eb0089e718b7c52d",
+   "casos": [
+    {
+     "posicion": 60,
+     "categoria": "largo",
+     "objetivo": 2963,
+     "donante": "pucp_tesis_7183",
+     "parte_fuera": "antes",
+     "oraciones": [
+      62,
+      151
+     ],
+     "inicio": 44695,
+     "longitud": 18756,
+     "palabras": 2954
+    },
+    {
+     "posicion": 62,
+     "categoria": "largo",
+     "objetivo": 2312,
+     "donante": "pucp_tesis_7183",
+     "parte_fuera": "antes",
+     "oraciones": [
+      165,
+      228
+     ],
+     "inicio": 64830,
+     "longitud": 15192,
+     "palabras": 2293
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00089",
+   "anfitriona": "pucp_tesis_7062",
+   "sha256": "cedceed980a8db3edc296bd14ca29e57cb8fc7ea37e55de6ba0b9b99c0919892",
+   "casos": [
+    {
+     "posicion": 39,
+     "categoria": "largo",
+     "objetivo": 2390,
+     "donante": "pucp_tesis_7062",
+     "parte_fuera": "despues",
+     "oraciones": [
+      8,
+      60
+     ],
+     "inicio": 21382,
+     "longitud": 13527,
+     "palabras": 2293
+    },
+    {
+     "posicion": 101,
+     "categoria": "corto",
+     "objetivo": 125,
+     "donante": "pucp_tesis_7062",
+     "parte_fuera": "despues",
+     "oraciones": [
+      3,
+      5
+     ],
+     "inicio": 66304,
+     "longitud": 585,
+     "palabras": 108
+    },
+    {
+     "posicion": 108,
+     "categoria": "medio",
+     "objetivo": 690,
+     "donante": "pucp_tesis_7062",
+     "parte_fuera": "antes",
+     "oraciones": [
+      38,
+      60
+     ],
+     "inicio": 69303,
+     "longitud": 4578,
+     "palabras": 684
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00092",
+   "anfitriona": "pucp_tesis_16887",
+   "sha256": "aff0cbb9dc8e1799554ae866dc44dad60ca44926f717ddf7d57fe482f380d69a",
+   "casos": [
+    {
+     "posicion": 31,
+     "categoria": "medio",
+     "objetivo": 714,
+     "donante": "pucp_tesis_16887",
+     "parte_fuera": "antes",
+     "oraciones": [
+      27,
+      40
+     ],
+     "inicio": 19056,
+     "longitud": 4641,
+     "palabras": 705
+    },
+    {
+     "posicion": 41,
+     "categoria": "corto",
+     "objetivo": 50,
+     "donante": "pucp_tesis_16887",
+     "parte_fuera": "despues",
+     "oraciones": [
+      36,
+      38
+     ],
+     "inicio": 30036,
+     "longitud": 417,
+     "palabras": 58
+    },
+    {
+     "posicion": 47,
+     "categoria": "corto",
+     "objetivo": 71,
+     "donante": "pucp_tesis_16887",
+     "parte_fuera": "despues",
+     "oraciones": [
+      64,
+      65
+     ],
+     "inicio": 34046,
+     "longitud": 380,
+     "palabras": 57
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00096",
+   "anfitriona": "uni_22382",
+   "sha256": "d9cf29fad3a23b5df49af7835a94f6fdcf960f87329f5be11645cf8439b179eb",
+   "casos": [
+    {
+     "posicion": 19,
+     "categoria": "largo",
+     "objetivo": 2842,
+     "donante": "uni_22382",
+     "parte_fuera": "despues",
+     "oraciones": [
+      152,
+      244
+     ],
+     "inicio": 14530,
+     "longitud": 17046,
+     "palabras": 2702
+    },
+    {
+     "posicion": 28,
+     "categoria": "corto",
+     "objetivo": 98,
+     "donante": "uni_22382",
+     "parte_fuera": "despues",
+     "oraciones": [
+      48,
+      51
+     ],
+     "inicio": 41106,
+     "longitud": 532,
+     "palabras": 80
+    },
+    {
+     "posicion": 29,
+     "categoria": "corto",
+     "objetivo": 137,
+     "donante": "uni_22382",
+     "parte_fuera": "antes",
+     "oraciones": [
+      20,
+      25
+     ],
+     "inicio": 41926,
+     "longitud": 835,
+     "palabras": 128
+    },
+    {
+     "posicion": 65,
+     "categoria": "corto",
+     "objetivo": 119,
+     "donante": "uni_22382",
+     "parte_fuera": "despues",
+     "oraciones": [
+      23,
+      28
+     ],
+     "inicio": 61752,
+     "longitud": 699,
+     "palabras": 116
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00102",
+   "anfitriona": "pucp_tesis_16337",
+   "sha256": "7b6abe7b9fd2fca1723dd74f2e6fd5c4c49821f2caa873299853c740abcbd392",
+   "casos": [
+    {
+     "posicion": 4,
+     "categoria": "medio",
+     "objetivo": 245,
+     "donante": "pucp_tesis_16337",
+     "parte_fuera": "despues",
+     "oraciones": [
+      18,
+      27
+     ],
+     "inicio": 2287,
+     "longitud": 1523,
+     "palabras": 230
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00104",
+   "anfitriona": "pucp_tesis_16967",
+   "sha256": "4293abbef4c03c82dfdb30c91195b5b98c8598aa9727717715dd5105fc24051f",
+   "casos": [
+    {
+     "posicion": 15,
+     "categoria": "corto",
+     "objetivo": 76,
+     "donante": "pucp_tesis_16967",
+     "parte_fuera": "despues",
+     "oraciones": [
+      239,
+      241
+     ],
+     "inicio": 5183,
+     "longitud": 455,
+     "palabras": 74
+    },
+    {
+     "posicion": 39,
+     "categoria": "medio",
+     "objetivo": 666,
+     "donante": "pucp_tesis_16967",
+     "parte_fuera": "despues",
+     "oraciones": [
+      144,
+      171
+     ],
+     "inicio": 16646,
+     "longitud": 4117,
+     "palabras": 664
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00106",
+   "anfitriona": "pucp_tesis_15235",
+   "sha256": "16b0dcfbb5bf2b54271af14688ae93da35edd7282531f65862272ed067070ab6",
+   "casos": [
+    {
+     "posicion": 19,
+     "categoria": "corto",
+     "objetivo": 80,
+     "donante": "pucp_tesis_15235",
+     "parte_fuera": "antes",
+     "oraciones": [
+      4,
+      5
+     ],
+     "inicio": 19033,
+     "longitud": 439,
+     "palabras": 76
+    },
+    {
+     "posicion": 22,
+     "categoria": "medio",
+     "objetivo": 408,
+     "donante": "pucp_tesis_15235",
+     "parte_fuera": "despues",
+     "oraciones": [
+      122,
+      173
+     ],
+     "inicio": 23069,
+     "longitud": 2523,
+     "palabras": 366
+    },
+    {
+     "posicion": 30,
+     "categoria": "corto",
+     "objetivo": 96,
+     "donante": "pucp_tesis_15235",
+     "parte_fuera": "despues",
+     "oraciones": [
+      80,
+      83
+     ],
+     "inicio": 33643,
+     "longitud": 526,
+     "palabras": 83
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00107",
+   "anfitriona": "pucp_tesis_713",
+   "sha256": "021049bc39b05255607578aef45c58686a137d049daead37a0b03f459c612cde",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "medio",
+     "objetivo": 439,
+     "donante": "pucp_tesis_713",
+     "parte_fuera": "despues",
+     "oraciones": [
+      45,
+      72
+     ],
+     "inicio": 5549,
+     "longitud": 2562,
+     "palabras": 439
+    },
+    {
+     "posicion": 11,
+     "categoria": "medio",
+     "objetivo": 460,
+     "donante": "pucp_tesis_713",
+     "parte_fuera": "despues",
+     "oraciones": [
+      9,
+      27
+     ],
+     "inicio": 12391,
+     "longitud": 2606,
+     "palabras": 460
+    },
+    {
+     "posicion": 16,
+     "categoria": "medio",
+     "objetivo": 942,
+     "donante": "pucp_tesis_713",
+     "parte_fuera": "despues",
+     "oraciones": [
+      211,
+      250
+     ],
+     "inicio": 20192,
+     "longitud": 5528,
+     "palabras": 936
+    },
+    {
+     "posicion": 56,
+     "categoria": "corto",
+     "objetivo": 69,
+     "donante": "pucp_tesis_713",
+     "parte_fuera": "despues",
+     "oraciones": [
+      40,
+      45
+     ],
+     "inicio": 63322,
+     "longitud": 444,
+     "palabras": 67
+    },
+    {
+     "posicion": 59,
+     "categoria": "largo",
+     "objetivo": 2100,
+     "donante": "pucp_tesis_713",
+     "parte_fuera": "despues",
+     "oraciones": [
+      82,
+      168
+     ],
+     "inicio": 65593,
+     "longitud": 12198,
+     "palabras": 2089
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00110",
+   "anfitriona": "pucp_tesis_6097",
+   "sha256": "4c6b4188d68c82b20f4c8ed78e8f6660dc8efa871ece46c834106786fe78822d",
+   "casos": [
+    {
+     "posicion": 47,
+     "categoria": "largo",
+     "objetivo": 2428,
+     "donante": "pucp_tesis_6097",
+     "parte_fuera": "despues",
+     "oraciones": [
+      22,
+      100
+     ],
+     "inicio": 15700,
+     "longitud": 13585,
+     "palabras": 2426
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00112",
+   "anfitriona": "uni_22372",
+   "sha256": "314461f8384364461be58318ed8bcf5437347ca5501958b34a48a27474b1963a",
+   "casos": [
+    {
+     "posicion": 12,
+     "categoria": "medio",
+     "objetivo": 838,
+     "donante": "uni_22372",
+     "parte_fuera": "despues",
+     "oraciones": [
+      139,
+      160
+     ],
+     "inicio": 4145,
+     "longitud": 4937,
+     "palabras": 827
+    },
+    {
+     "posicion": 35,
+     "categoria": "medio",
+     "objetivo": 825,
+     "donante": "uni_22372",
+     "parte_fuera": "antes",
+     "oraciones": [
+      10,
+      34
+     ],
+     "inicio": 17206,
+     "longitud": 4942,
+     "palabras": 798
+    },
+    {
+     "posicion": 39,
+     "categoria": "medio",
+     "objetivo": 359,
+     "donante": "uni_22372",
+     "parte_fuera": "despues",
+     "oraciones": [
+      167,
+      177
+     ],
+     "inicio": 24211,
+     "longitud": 2249,
+     "palabras": 353
+    },
+    {
+     "posicion": 55,
+     "categoria": "corto",
+     "objetivo": 126,
+     "donante": "uni_22372",
+     "parte_fuera": "despues",
+     "oraciones": [
+      127,
+      131
+     ],
+     "inicio": 33632,
+     "longitud": 732,
+     "palabras": 120
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00114",
+   "anfitriona": "pucp_tesis_6934",
+   "sha256": "8c8973b3e27ceb8a3450832131f8c5c18154f88a07e035b75fc07bbd20e0543d",
+   "casos": [
+    {
+     "posicion": 20,
+     "categoria": "medio",
+     "objetivo": 413,
+     "donante": "pucp_tesis_6934",
+     "parte_fuera": "despues",
+     "oraciones": [
+      64,
+      76
+     ],
+     "inicio": 11779,
+     "longitud": 2541,
+     "palabras": 390
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00115",
+   "anfitriona": "pucp_tesis_15813",
+   "sha256": "358c55f500e3d6354183fad395d40515fc3a060cb9e2654fac5659035ff22542",
+   "casos": [
+    {
+     "posicion": 67,
+     "categoria": "medio",
+     "objetivo": 187,
+     "donante": "pucp_tesis_15813",
+     "parte_fuera": "despues",
+     "oraciones": [
+      25,
+      31
+     ],
+     "inicio": 42583,
+     "longitud": 1109,
+     "palabras": 169
+    },
+    {
+     "posicion": 73,
+     "categoria": "largo",
+     "objetivo": 1408,
+     "donante": "pucp_tesis_15813",
+     "parte_fuera": "antes",
+     "oraciones": [
+      118,
+      153
+     ],
+     "inicio": 47451,
+     "longitud": 8108,
+     "palabras": 1203
+    },
+    {
+     "posicion": 101,
+     "categoria": "medio",
+     "objetivo": 395,
+     "donante": "pucp_tesis_15813",
+     "parte_fuera": "despues",
+     "oraciones": [
+      12,
+      23
+     ],
+     "inicio": 65470,
+     "longitud": 2378,
+     "palabras": 354
+    },
+    {
+     "posicion": 102,
+     "categoria": "medio",
+     "objetivo": 264,
+     "donante": "pucp_tesis_15813",
+     "parte_fuera": "antes",
+     "oraciones": [
+      0,
+      6
+     ],
+     "inicio": 68266,
+     "longitud": 1492,
+     "palabras": 222
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00117",
+   "anfitriona": "uni_22564",
+   "sha256": "8f224d53e8506096cacce3018bac064ef7950c351c6a192f30cef6c3ffa12824",
+   "casos": [
+    {
+     "posicion": 3,
+     "categoria": "corto",
+     "objetivo": 59,
+     "donante": "uni_22564",
+     "parte_fuera": "antes",
+     "oraciones": [
+      145,
+      147
+     ],
+     "inicio": 1511,
+     "longitud": 355,
+     "palabras": 51
+    },
+    {
+     "posicion": 12,
+     "categoria": "corto",
+     "objetivo": 50,
+     "donante": "uni_22564",
+     "parte_fuera": "antes",
+     "oraciones": [
+      41,
+      42
+     ],
+     "inicio": 5513,
+     "longitud": 384,
+     "palabras": 52
+    },
+    {
+     "posicion": 17,
+     "categoria": "corto",
+     "objetivo": 144,
+     "donante": "uni_22564",
+     "parte_fuera": "despues",
+     "oraciones": [
+      11,
+      13
+     ],
+     "inicio": 7368,
+     "longitud": 885,
+     "palabras": 126
+    },
+    {
+     "posicion": 89,
+     "categoria": "largo",
+     "objetivo": 1498,
+     "donante": "uni_22564",
+     "parte_fuera": "antes",
+     "oraciones": [
+      56,
+      104
+     ],
+     "inicio": 44332,
+     "longitud": 9500,
+     "palabras": 1478
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00120",
+   "anfitriona": "pucp_tesis_6843",
+   "sha256": "90f2392c7e1e01849bcd58d5d636b91594ca538ede05f3c8985014b42499a7c4",
+   "casos": [
+    {
+     "posicion": 45,
+     "categoria": "corto",
+     "objetivo": 140,
+     "donante": "pucp_tesis_6843",
+     "parte_fuera": "despues",
+     "oraciones": [
+      6,
+      9
+     ],
+     "inicio": 26227,
+     "longitud": 735,
+     "palabras": 116
+    },
+    {
+     "posicion": 60,
+     "categoria": "corto",
+     "objetivo": 67,
+     "donante": "pucp_tesis_6843",
+     "parte_fuera": "despues",
+     "oraciones": [
+      12,
+      14
+     ],
+     "inicio": 38153,
+     "longitud": 330,
+     "palabras": 58
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00126",
+   "anfitriona": "pucp_tesis_6539",
+   "sha256": "0ef12f5f308d1565e832acf65d54f5169b758f54c9272e224241e19d750b5205",
+   "casos": [
+    {
+     "posicion": 25,
+     "categoria": "medio",
+     "objetivo": 641,
+     "donante": "pucp_tesis_6539",
+     "parte_fuera": "despues",
+     "oraciones": [
+      10,
+      108
+     ],
+     "inicio": 17470,
+     "longitud": 4492,
+     "palabras": 640
+    },
+    {
+     "posicion": 29,
+     "categoria": "medio",
+     "objetivo": 976,
+     "donante": "pucp_tesis_6539",
+     "parte_fuera": "antes",
+     "oraciones": [
+      13,
+      44
+     ],
+     "inicio": 24878,
+     "longitud": 5253,
+     "palabras": 832
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00127",
+   "anfitriona": "pucp_tesis_15442",
+   "sha256": "d2bc9a580eb2b23da2085ccedd6fdbb1d14d642847927e23530204841c1cf1de",
+   "casos": [
+    {
+     "posicion": 13,
+     "categoria": "corto",
+     "objetivo": 91,
+     "donante": "pucp_tesis_15442",
+     "parte_fuera": "antes",
+     "oraciones": [
+      79,
+      82
+     ],
+     "inicio": 8376,
+     "longitud": 492,
+     "palabras": 76
+    },
+    {
+     "posicion": 32,
+     "categoria": "largo",
+     "objetivo": 1446,
+     "donante": "pucp_tesis_15442",
+     "parte_fuera": "despues",
+     "oraciones": [
+      17,
+      48
+     ],
+     "inicio": 19979,
+     "longitud": 9270,
+     "palabras": 1430
+    },
+    {
+     "posicion": 41,
+     "categoria": "medio",
+     "objetivo": 833,
+     "donante": "pucp_tesis_15442",
+     "parte_fuera": "antes",
+     "oraciones": [
+      58,
+      79
+     ],
+     "inicio": 36370,
+     "longitud": 5111,
+     "palabras": 816
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00131",
+   "anfitriona": "pucp_tesis_17612",
+   "sha256": "60b3685ab5a127de2e8faaa483cfacf7a491992bd987e732b580ea9e8b81a0ac",
+   "casos": [
+    {
+     "posicion": 12,
+     "categoria": "corto",
+     "objetivo": 94,
+     "donante": "pucp_tesis_17612",
+     "parte_fuera": "despues",
+     "oraciones": [
+      9,
+      26
+     ],
+     "inicio": 3253,
+     "longitud": 532,
+     "palabras": 82
+    },
+    {
+     "posicion": 21,
+     "categoria": "medio",
+     "objetivo": 1009,
+     "donante": "pucp_tesis_17612",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1,
+      38
+     ],
+     "inicio": 5681,
+     "longitud": 4663,
+     "palabras": 852
+    },
+    {
+     "posicion": 48,
+     "categoria": "corto",
+     "objetivo": 133,
+     "donante": "pucp_tesis_17612",
+     "parte_fuera": "despues",
+     "oraciones": [
+      3,
+      9
+     ],
+     "inicio": 18359,
+     "longitud": 639,
+     "palabras": 110
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00141",
+   "anfitriona": "pucp_tesis_6456",
+   "sha256": "52bdba0ced688e842b1cb9fed08251e03527b6a1e194a9ef271388742d6e289e",
+   "casos": [
+    {
+     "posicion": 4,
+     "categoria": "largo",
+     "objetivo": 1680,
+     "donante": "pucp_tesis_6456",
+     "parte_fuera": "antes",
+     "oraciones": [
+      180,
+      255
+     ],
+     "inicio": 1742,
+     "longitud": 10570,
+     "palabras": 1645
+    },
+    {
+     "posicion": 31,
+     "categoria": "corto",
+     "objetivo": 64,
+     "donante": "pucp_tesis_6456",
+     "parte_fuera": "antes",
+     "oraciones": [
+      52,
+      55
+     ],
+     "inicio": 27839,
+     "longitud": 360,
+     "palabras": 61
+    },
+    {
+     "posicion": 34,
+     "categoria": "medio",
+     "objetivo": 784,
+     "donante": "pucp_tesis_6456",
+     "parte_fuera": "antes",
+     "oraciones": [
+      120,
+      157
+     ],
+     "inicio": 30909,
+     "longitud": 4688,
+     "palabras": 782
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00143",
+   "anfitriona": "pucp_tesis_20550",
+   "sha256": "28b1102b48a562abc8ead5b3e6d40ec1f0711ed16cad9d1bcd5a2d16df87b40b",
+   "casos": [
+    {
+     "posicion": 18,
+     "categoria": "corto",
+     "objetivo": 86,
+     "donante": "pucp_tesis_20550",
+     "parte_fuera": "antes",
+     "oraciones": [
+      210,
+      214
+     ],
+     "inicio": 17258,
+     "longitud": 495,
+     "palabras": 82
+    },
+    {
+     "posicion": 33,
+     "categoria": "medio",
+     "objetivo": 493,
+     "donante": "pucp_tesis_20550",
+     "parte_fuera": "despues",
+     "oraciones": [
+      139,
+      158
+     ],
+     "inicio": 28447,
+     "longitud": 3008,
+     "palabras": 490
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00145",
+   "anfitriona": "pucp_tesis_20816",
+   "sha256": "625833e5c6f4b8195beb4348b8629dcb83a920e4f3148848bd4620ec99121151",
+   "casos": [
+    {
+     "posicion": 159,
+     "categoria": "medio",
+     "objetivo": 675,
+     "donante": "pucp_tesis_20816",
+     "parte_fuera": "antes",
+     "oraciones": [
+      8,
+      29
+     ],
+     "inicio": 57917,
+     "longitud": 4114,
+     "palabras": 635
+    },
+    {
+     "posicion": 176,
+     "categoria": "medio",
+     "objetivo": 546,
+     "donante": "pucp_tesis_20816",
+     "parte_fuera": "despues",
+     "oraciones": [
+      5,
+      30
+     ],
+     "inicio": 68653,
+     "longitud": 3192,
+     "palabras": 505
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00149",
+   "anfitriona": "pucp_tesis_1230",
+   "sha256": "f15398b50d8742eae017333d8c165846bc1f93eeab90921e204bbc58a4cf2c0a",
+   "casos": [
+    {
+     "posicion": 2,
+     "categoria": "medio",
+     "objetivo": 558,
+     "donante": "pucp_tesis_1230",
+     "parte_fuera": "despues",
+     "oraciones": [
+      142,
+      155
+     ],
+     "inicio": 798,
+     "longitud": 3014,
+     "palabras": 506
+    },
+    {
+     "posicion": 31,
+     "categoria": "corto",
+     "objetivo": 63,
+     "donante": "pucp_tesis_1230",
+     "parte_fuera": "antes",
+     "oraciones": [
+      26,
+      28
+     ],
+     "inicio": 16204,
+     "longitud": 361,
+     "palabras": 63
+    },
+    {
+     "posicion": 68,
+     "categoria": "corto",
+     "objetivo": 116,
+     "donante": "pucp_tesis_1230",
+     "parte_fuera": "antes",
+     "oraciones": [
+      57,
+      62
+     ],
+     "inicio": 36269,
+     "longitud": 696,
+     "palabras": 104
+    },
+    {
+     "posicion": 94,
+     "categoria": "medio",
+     "objetivo": 883,
+     "donante": "pucp_tesis_1230",
+     "parte_fuera": "despues",
+     "oraciones": [
+      9,
+      34
+     ],
+     "inicio": 48345,
+     "longitud": 5443,
+     "palabras": 876
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00150",
+   "anfitriona": "pucp_tesis_16829",
+   "sha256": "9508de1cf62d5850ba86e3c02df0f085aba8947a6ee38dd3bda2146adf0aaa65",
+   "casos": [
+    {
+     "posicion": 38,
+     "categoria": "medio",
+     "objetivo": 501,
+     "donante": "pucp_tesis_16829",
+     "parte_fuera": "despues",
+     "oraciones": [
+      38,
+      54
+     ],
+     "inicio": 11377,
+     "longitud": 2962,
+     "palabras": 485
+    },
+    {
+     "posicion": 46,
+     "categoria": "corto",
+     "objetivo": 107,
+     "donante": "pucp_tesis_16829",
+     "parte_fuera": "antes",
+     "oraciones": [
+      13,
+      17
+     ],
+     "inicio": 16832,
+     "longitud": 587,
+     "palabras": 97
+    },
+    {
+     "posicion": 48,
+     "categoria": "medio",
+     "objetivo": 740,
+     "donante": "pucp_tesis_16829",
+     "parte_fuera": "despues",
+     "oraciones": [
+      17,
+      38
+     ],
+     "inicio": 17808,
+     "longitud": 3527,
+     "palabras": 601
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00151",
+   "anfitriona": "uni_22359",
+   "sha256": "e1669e3d1676e6bb4504b109a9932ef65b6d5bb47b17f885e56d84bb213625e1",
+   "casos": [
+    {
+     "posicion": 17,
+     "categoria": "largo",
+     "objetivo": 2080,
+     "donante": "uni_22359",
+     "parte_fuera": "antes",
+     "oraciones": [
+      15,
+      85
+     ],
+     "inicio": 8596,
+     "longitud": 12910,
+     "palabras": 2069
+    },
+    {
+     "posicion": 72,
+     "categoria": "largo",
+     "objetivo": 1979,
+     "donante": "uni_22359",
+     "parte_fuera": "antes",
+     "oraciones": [
+      113,
+      179
+     ],
+     "inicio": 40271,
+     "longitud": 12637,
+     "palabras": 1972
+    },
+    {
+     "posicion": 86,
+     "categoria": "corto",
+     "objetivo": 135,
+     "donante": "uni_22359",
+     "parte_fuera": "antes",
+     "oraciones": [
+      208,
+      212
+     ],
+     "inicio": 58268,
+     "longitud": 843,
+     "palabras": 135
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00153",
+   "anfitriona": "pucp_tesis_6032",
+   "sha256": "639f36efb522ab71dbf6b3a6dfe862847b2359e2d2facfe7ed9779bcfd24a491",
+   "casos": [
+    {
+     "posicion": 11,
+     "categoria": "largo",
+     "objetivo": 1354,
+     "donante": "pucp_tesis_6032",
+     "parte_fuera": "despues",
+     "oraciones": [
+      361,
+      402
+     ],
+     "inicio": 9829,
+     "longitud": 8219,
+     "palabras": 1354
+    },
+    {
+     "posicion": 20,
+     "categoria": "corto",
+     "objetivo": 89,
+     "donante": "pucp_tesis_6032",
+     "parte_fuera": "despues",
+     "oraciones": [
+      229,
+      231
+     ],
+     "inicio": 27330,
+     "longitud": 495,
+     "palabras": 76
+    },
+    {
+     "posicion": 32,
+     "categoria": "corto",
+     "objetivo": 79,
+     "donante": "pucp_tesis_6032",
+     "parte_fuera": "antes",
+     "oraciones": [
+      270,
+      272
+     ],
+     "inicio": 41045,
+     "longitud": 436,
+     "palabras": 74
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00154",
+   "anfitriona": "pucp_tesis_19597",
+   "sha256": "50d95b13fa03a34bf844f6e8f140fc865e1f993b20669f9d18a633657238e181",
+   "casos": [
+    {
+     "posicion": 20,
+     "categoria": "medio",
+     "objetivo": 469,
+     "donante": "pucp_tesis_19597",
+     "parte_fuera": "antes",
+     "oraciones": [
+      157,
+      169
+     ],
+     "inicio": 10481,
+     "longitud": 2382,
+     "palabras": 387
+    },
+    {
+     "posicion": 31,
+     "categoria": "medio",
+     "objetivo": 222,
+     "donante": "pucp_tesis_19597",
+     "parte_fuera": "despues",
+     "oraciones": [
+      4,
+      8
+     ],
+     "inicio": 18130,
+     "longitud": 1065,
+     "palabras": 185
+    },
+    {
+     "posicion": 33,
+     "categoria": "medio",
+     "objetivo": 623,
+     "donante": "pucp_tesis_19597",
+     "parte_fuera": "antes",
+     "oraciones": [
+      12,
+      22
+     ],
+     "inicio": 19640,
+     "longitud": 3534,
+     "palabras": 591
+    },
+    {
+     "posicion": 55,
+     "categoria": "medio",
+     "objetivo": 764,
+     "donante": "pucp_tesis_19597",
+     "parte_fuera": "antes",
+     "oraciones": [
+      30,
+      45
+     ],
+     "inicio": 34415,
+     "longitud": 4184,
+     "palabras": 681
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00155",
+   "anfitriona": "pucp_tesis_5948",
+   "sha256": "3ca8374498446308449d2f23598dc8a6acbba8fe23b38175ecf124c829a69ed5",
+   "casos": [
+    {
+     "posicion": 2,
+     "categoria": "medio",
+     "objetivo": 658,
+     "donante": "pucp_tesis_5948",
+     "parte_fuera": "despues",
+     "oraciones": [
+      5,
+      28
+     ],
+     "inicio": 2175,
+     "longitud": 4053,
+     "palabras": 649
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00156",
+   "anfitriona": "pucp_tesis_1580",
+   "sha256": "56fcac4131070c183063924c8efea072d249284e39c7f3d1d818e904f6d4b837",
+   "casos": [
+    {
+     "posicion": 14,
+     "categoria": "medio",
+     "objetivo": 628,
+     "donante": "pucp_tesis_1580",
+     "parte_fuera": "antes",
+     "oraciones": [
+      8,
+      28
+     ],
+     "inicio": 7775,
+     "longitud": 3714,
+     "palabras": 607
+    },
+    {
+     "posicion": 19,
+     "categoria": "corto",
+     "objetivo": 101,
+     "donante": "pucp_tesis_1580",
+     "parte_fuera": "despues",
+     "oraciones": [
+      30,
+      32
+     ],
+     "inicio": 14779,
+     "longitud": 512,
+     "palabras": 85
+    },
+    {
+     "posicion": 31,
+     "categoria": "medio",
+     "objetivo": 516,
+     "donante": "pucp_tesis_1580",
+     "parte_fuera": "despues",
+     "oraciones": [
+      222,
+      238
+     ],
+     "inicio": 21097,
+     "longitud": 3123,
+     "palabras": 494
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00157",
+   "anfitriona": "pucp_tesis_9125",
+   "sha256": "fca91a9d805f06656f6c46dbd51c3cd5434b630d8f6c84baa0683b975480e5ee",
+   "casos": [
+    {
+     "posicion": 33,
+     "categoria": "medio",
+     "objetivo": 961,
+     "donante": "pucp_tesis_9125",
+     "parte_fuera": "despues",
+     "oraciones": [
+      95,
+      129
+     ],
+     "inicio": 19963,
+     "longitud": 5914,
+     "palabras": 931
+    },
+    {
+     "posicion": 44,
+     "categoria": "medio",
+     "objetivo": 788,
+     "donante": "pucp_tesis_9125",
+     "parte_fuera": "antes",
+     "oraciones": [
+      5,
+      29
+     ],
+     "inicio": 33510,
+     "longitud": 4955,
+     "palabras": 782
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00164",
+   "anfitriona": "pucp_tesis_5592",
+   "sha256": "f0709c81813c1375f36b1ab67459713c8916a21690d82b974755a1771cf4aa75",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "medio",
+     "objetivo": 557,
+     "donante": "pucp_tesis_5592",
+     "parte_fuera": "despues",
+     "oraciones": [
+      438,
+      457
+     ],
+     "inicio": 2488,
+     "longitud": 3448,
+     "palabras": 550
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00166",
+   "anfitriona": "uni_22428",
+   "sha256": "b126a20be277807aa6a6ef3cb9576825eea0159e092bb52a5c794f8f80a2f47e",
+   "casos": [
+    {
+     "posicion": 1,
+     "categoria": "corto",
+     "objetivo": 82,
+     "donante": "uni_22428",
+     "parte_fuera": "antes",
+     "oraciones": [
+      51,
+      53
+     ],
+     "inicio": 572,
+     "longitud": 457,
+     "palabras": 69
+    },
+    {
+     "posicion": 7,
+     "categoria": "medio",
+     "objetivo": 1106,
+     "donante": "uni_22428",
+     "parte_fuera": "despues",
+     "oraciones": [
+      57,
+      97
+     ],
+     "inicio": 4111,
+     "longitud": 6697,
+     "palabras": 1094
+    },
+    {
+     "posicion": 22,
+     "categoria": "corto",
+     "objetivo": 128,
+     "donante": "uni_22428",
+     "parte_fuera": "despues",
+     "oraciones": [
+      43,
+      49
+     ],
+     "inicio": 16902,
+     "longitud": 770,
+     "palabras": 123
+    },
+    {
+     "posicion": 48,
+     "categoria": "medio",
+     "objetivo": 663,
+     "donante": "uni_22428",
+     "parte_fuera": "despues",
+     "oraciones": [
+      5,
+      29
+     ],
+     "inicio": 30154,
+     "longitud": 4312,
+     "palabras": 657
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00167",
+   "anfitriona": "pucp_tesis_12176",
+   "sha256": "38dbe9f9f574d2d27ef4fb6b64af0dbf23ec2047acbe36cc4d498d36ac97557d",
+   "casos": [
+    {
+     "posicion": 83,
+     "categoria": "corto",
+     "objetivo": 56,
+     "donante": "pucp_tesis_12176",
+     "parte_fuera": "despues",
+     "oraciones": [
+      74,
+      76
+     ],
+     "inicio": 40539,
+     "longitud": 332,
+     "palabras": 53
+    },
+    {
+     "posicion": 149,
+     "categoria": "largo",
+     "objetivo": 1194,
+     "donante": "pucp_tesis_12176",
+     "parte_fuera": "antes",
+     "oraciones": [
+      27,
+      99
+     ],
+     "inicio": 77732,
+     "longitud": 7825,
+     "palabras": 1200
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00168",
+   "anfitriona": "pucp_tesis_6237",
+   "sha256": "bc1d8aab87b259f2832179b0782ef5d7b50f18a4e53d8568187c6307d5ef7fd2",
+   "casos": [
+    {
+     "posicion": 1,
+     "categoria": "largo",
+     "objetivo": 1816,
+     "donante": "pucp_tesis_6237",
+     "parte_fuera": "antes",
+     "oraciones": [
+      55,
+      115
+     ],
+     "inicio": 1310,
+     "longitud": 11263,
+     "palabras": 1796
+    },
+    {
+     "posicion": 7,
+     "categoria": "corto",
+     "objetivo": 93,
+     "donante": "pucp_tesis_6237",
+     "parte_fuera": "antes",
+     "oraciones": [
+      9,
+      13
+     ],
+     "inicio": 23382,
+     "longitud": 518,
+     "palabras": 93
+    },
+    {
+     "posicion": 14,
+     "categoria": "medio",
+     "objetivo": 283,
+     "donante": "pucp_tesis_6237",
+     "parte_fuera": "antes",
+     "oraciones": [
+      117,
+      127
+     ],
+     "inicio": 27944,
+     "longitud": 1663,
+     "palabras": 273
+    },
+    {
+     "posicion": 20,
+     "categoria": "largo",
+     "objetivo": 1947,
+     "donante": "pucp_tesis_6237",
+     "parte_fuera": "despues",
+     "oraciones": [
+      171,
+      221
+     ],
+     "inicio": 33991,
+     "longitud": 11589,
+     "palabras": 1884
+    },
+    {
+     "posicion": 39,
+     "categoria": "medio",
+     "objetivo": 514,
+     "donante": "pucp_tesis_6237",
+     "parte_fuera": "antes",
+     "oraciones": [
+      37,
+      55
+     ],
+     "inicio": 73960,
+     "longitud": 2585,
+     "palabras": 428
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00169",
+   "anfitriona": "uni_21896",
+   "sha256": "0ce6b6c30e3d5368313c5f3b263450ca8c52b1158d40c48dcb3598f22df9ae61",
+   "casos": [
+    {
+     "posicion": 29,
+     "categoria": "largo",
+     "objetivo": 2137,
+     "donante": "uni_21896",
+     "parte_fuera": "antes",
+     "oraciones": [
+      28,
+      107
+     ],
+     "inicio": 9716,
+     "longitud": 13476,
+     "palabras": 2118
+    },
+    {
+     "posicion": 142,
+     "categoria": "corto",
+     "objetivo": 112,
+     "donante": "uni_21896",
+     "parte_fuera": "antes",
+     "oraciones": [
+      111,
+      115
+     ],
+     "inicio": 58972,
+     "longitud": 583,
+     "palabras": 91
+    },
+    {
+     "posicion": 164,
+     "categoria": "largo",
+     "objetivo": 1997,
+     "donante": "uni_21896",
+     "parte_fuera": "despues",
+     "oraciones": [
+      44,
+      95
+     ],
+     "inicio": 65941,
+     "longitud": 11900,
+     "palabras": 1959
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00170",
+   "anfitriona": "pucp_tesis_6127",
+   "sha256": "86e674a6516976b6f6c62fd140b5a8409f0c318d3fdde4f6377129435b6f8726",
+   "casos": [
+    {
+     "posicion": 25,
+     "categoria": "corto",
+     "objetivo": 126,
+     "donante": "pucp_tesis_6127",
+     "parte_fuera": "antes",
+     "oraciones": [
+      84,
+      88
+     ],
+     "inicio": 16647,
+     "longitud": 716,
+     "palabras": 122
+    },
+    {
+     "posicion": 52,
+     "categoria": "medio",
+     "objetivo": 906,
+     "donante": "pucp_tesis_6127",
+     "parte_fuera": "antes",
+     "oraciones": [
+      346,
+      387
+     ],
+     "inicio": 34036,
+     "longitud": 5307,
+     "palabras": 892
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00171",
+   "anfitriona": "pucp_tesis_9698",
+   "sha256": "6628ccef65205fc10718d59d27f4202d5a4e9b92f490b14c6c02a81286cfc0dc",
+   "casos": [
+    {
+     "posicion": 6,
+     "categoria": "medio",
+     "objetivo": 524,
+     "donante": "pucp_tesis_9698",
+     "parte_fuera": "antes",
+     "oraciones": [
+      75,
+      93
+     ],
+     "inicio": 1369,
+     "longitud": 3245,
+     "palabras": 511
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00175",
+   "anfitriona": "pucp_tesis_1290",
+   "sha256": "be6c18694478af75b5a4ceabe45b04eaa29933848c0dcad1fb594295b6c6f047",
+   "casos": [
+    {
+     "posicion": 3,
+     "categoria": "largo",
+     "objetivo": 1160,
+     "donante": "pucp_tesis_1290",
+     "parte_fuera": "despues",
+     "oraciones": [
+      310,
+      347
+     ],
+     "inicio": 1030,
+     "longitud": 7049,
+     "palabras": 1163
+    },
+    {
+     "posicion": 32,
+     "categoria": "corto",
+     "objetivo": 149,
+     "donante": "pucp_tesis_1290",
+     "parte_fuera": "despues",
+     "oraciones": [
+      542,
+      548
+     ],
+     "inicio": 29286,
+     "longitud": 773,
+     "palabras": 130
+    },
+    {
+     "posicion": 47,
+     "categoria": "largo",
+     "objetivo": 1840,
+     "donante": "pucp_tesis_1290",
+     "parte_fuera": "antes",
+     "oraciones": [
+      40,
+      94
+     ],
+     "inicio": 35191,
+     "longitud": 11540,
+     "palabras": 1814
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00176",
+   "anfitriona": "pucp_tesis_7551",
+   "sha256": "308223d70f0176cea491ef759c513f2018b593385ff4ae744e335698f9057a83",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "medio",
+     "objetivo": 508,
+     "donante": "pucp_tesis_7551",
+     "parte_fuera": "despues",
+     "oraciones": [
+      4,
+      15
+     ],
+     "inicio": 1940,
+     "longitud": 2938,
+     "palabras": 489
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00177",
+   "anfitriona": "pucp_tesis_13520",
+   "sha256": "9490be1b291e47187c5bc1bd6736691012df37a21f0d4674e210657ca4f8f30a",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "medio",
+     "objetivo": 396,
+     "donante": "pucp_tesis_13520",
+     "parte_fuera": "despues",
+     "oraciones": [
+      98,
+      119
+     ],
+     "inicio": 0,
+     "longitud": 2240,
+     "palabras": 396
+    },
+    {
+     "posicion": 11,
+     "categoria": "medio",
+     "objetivo": 391,
+     "donante": "pucp_tesis_13520",
+     "parte_fuera": "despues",
+     "oraciones": [
+      123,
+      139
+     ],
+     "inicio": 6044,
+     "longitud": 2169,
+     "palabras": 387
+    },
+    {
+     "posicion": 43,
+     "categoria": "corto",
+     "objetivo": 95,
+     "donante": "pucp_tesis_13520",
+     "parte_fuera": "despues",
+     "oraciones": [
+      155,
+      158
+     ],
+     "inicio": 23688,
+     "longitud": 476,
+     "palabras": 79
+    },
+    {
+     "posicion": 46,
+     "categoria": "largo",
+     "objetivo": 1414,
+     "donante": "pucp_tesis_13520",
+     "parte_fuera": "despues",
+     "oraciones": [
+      14,
+      64
+     ],
+     "inicio": 25823,
+     "longitud": 7987,
+     "palabras": 1410
+    },
+    {
+     "posicion": 54,
+     "categoria": "corto",
+     "objetivo": 136,
+     "donante": "pucp_tesis_13520",
+     "parte_fuera": "despues",
+     "oraciones": [
+      143,
+      147
+     ],
+     "inicio": 36559,
+     "longitud": 744,
+     "palabras": 122
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00178",
+   "anfitriona": "pucp_tesis_7740",
+   "sha256": "a0e9f9c1899324939117970862deb92c78a3e36fa7c527fe36b3b97822009f73",
+   "casos": [
+    {
+     "posicion": 1,
+     "categoria": "corto",
+     "objetivo": 65,
+     "donante": "pucp_tesis_7740",
+     "parte_fuera": "antes",
+     "oraciones": [
+      21,
+      23
+     ],
+     "inicio": 1094,
+     "longitud": 406,
+     "palabras": 65
+    },
+    {
+     "posicion": 8,
+     "categoria": "largo",
+     "objetivo": 1509,
+     "donante": "pucp_tesis_7740",
+     "parte_fuera": "despues",
+     "oraciones": [
+      43,
+      81
+     ],
+     "inicio": 4627,
+     "longitud": 8443,
+     "palabras": 1317
+    },
+    {
+     "posicion": 27,
+     "categoria": "corto",
+     "objetivo": 99,
+     "donante": "pucp_tesis_7740",
+     "parte_fuera": "antes",
+     "oraciones": [
+      27,
+      30
+     ],
+     "inicio": 27581,
+     "longitud": 538,
+     "palabras": 86
+    },
+    {
+     "posicion": 49,
+     "categoria": "corto",
+     "objetivo": 150,
+     "donante": "pucp_tesis_7740",
+     "parte_fuera": "despues",
+     "oraciones": [
+      30,
+      34
+     ],
+     "inicio": 42062,
+     "longitud": 848,
+     "palabras": 149
+    },
+    {
+     "posicion": 72,
+     "categoria": "corto",
+     "objetivo": 109,
+     "donante": "pucp_tesis_7740",
+     "parte_fuera": "antes",
+     "oraciones": [
+      5,
+      6
+     ],
+     "inicio": 54910,
+     "longitud": 650,
+     "palabras": 104
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00183",
+   "anfitriona": "pucp_tesis_4576",
+   "sha256": "af82d54ba6bdddf3d32a526c5c40d0f41858e0c68a09f5f7ce1ecd22c420c45a",
+   "casos": [
+    {
+     "posicion": 33,
+     "categoria": "corto",
+     "objetivo": 51,
+     "donante": "pucp_tesis_4576",
+     "parte_fuera": "despues",
+     "oraciones": [
+      58,
+      60
+     ],
+     "inicio": 18471,
+     "longitud": 370,
+     "palabras": 60
+    },
+    {
+     "posicion": 77,
+     "categoria": "corto",
+     "objetivo": 94,
+     "donante": "pucp_tesis_4576",
+     "parte_fuera": "antes",
+     "oraciones": [
+      19,
+      21
+     ],
+     "inicio": 53513,
+     "longitud": 440,
+     "palabras": 79
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00184",
+   "anfitriona": "pucp_tesis_8464",
+   "sha256": "8a9785435b5e06b8d146732406114277dd4076509c14f6e0c96126d7fef21ebe",
+   "casos": [
+    {
+     "posicion": 26,
+     "categoria": "medio",
+     "objetivo": 357,
+     "donante": "pucp_tesis_8464",
+     "parte_fuera": "despues",
+     "oraciones": [
+      513,
+      520
+     ],
+     "inicio": 18178,
+     "longitud": 2111,
+     "palabras": 324
+    },
+    {
+     "posicion": 47,
+     "categoria": "corto",
+     "objetivo": 115,
+     "donante": "pucp_tesis_8464",
+     "parte_fuera": "despues",
+     "oraciones": [
+      333,
+      335
+     ],
+     "inicio": 31157,
+     "longitud": 554,
+     "palabras": 94
+    },
+    {
+     "posicion": 51,
+     "categoria": "corto",
+     "objetivo": 136,
+     "donante": "pucp_tesis_8464",
+     "parte_fuera": "antes",
+     "oraciones": [
+      85,
+      89
+     ],
+     "inicio": 34710,
+     "longitud": 831,
+     "palabras": 126
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00185",
+   "anfitriona": "pucp_tesis_5842",
+   "sha256": "6eebcc7388f52311eacc79a9548ba37e6114021a9bb757451c8654305fef70b6",
+   "casos": [
+    {
+     "posicion": 7,
+     "categoria": "medio",
+     "objetivo": 612,
+     "donante": "pucp_tesis_5842",
+     "parte_fuera": "despues",
+     "oraciones": [
+      729,
+      756
+     ],
+     "inicio": 4678,
+     "longitud": 3557,
+     "palabras": 592
+    },
+    {
+     "posicion": 12,
+     "categoria": "corto",
+     "objetivo": 107,
+     "donante": "pucp_tesis_5842",
+     "parte_fuera": "despues",
+     "oraciones": [
+      554,
+      559
+     ],
+     "inicio": 14275,
+     "longitud": 521,
+     "palabras": 93
+    },
+    {
+     "posicion": 17,
+     "categoria": "corto",
+     "objetivo": 69,
+     "donante": "pucp_tesis_5842",
+     "parte_fuera": "despues",
+     "oraciones": [
+      586,
+      590
+     ],
+     "inicio": 17911,
+     "longitud": 310,
+     "palabras": 61
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00186",
+   "anfitriona": "pucp_tesis_18691",
+   "sha256": "a3c2890947dc838cce969ff25e06cf51c9c0804d845f16002ffc50622f8c0841",
+   "casos": [
+    {
+     "posicion": 2,
+     "categoria": "medio",
+     "objetivo": 531,
+     "donante": "pucp_tesis_18691",
+     "parte_fuera": "despues",
+     "oraciones": [
+      0,
+      18
+     ],
+     "inicio": 1698,
+     "longitud": 2755,
+     "palabras": 439
+    },
+    {
+     "posicion": 25,
+     "categoria": "medio",
+     "objetivo": 1132,
+     "donante": "pucp_tesis_18691",
+     "parte_fuera": "antes",
+     "oraciones": [
+      48,
+      86
+     ],
+     "inicio": 20005,
+     "longitud": 6931,
+     "palabras": 1114
+    },
+    {
+     "posicion": 39,
+     "categoria": "corto",
+     "objetivo": 60,
+     "donante": "pucp_tesis_18691",
+     "parte_fuera": "antes",
+     "oraciones": [
+      9,
+      10
+     ],
+     "inicio": 34640,
+     "longitud": 344,
+     "palabras": 57
+    },
+    {
+     "posicion": 40,
+     "categoria": "corto",
+     "objetivo": 130,
+     "donante": "pucp_tesis_18691",
+     "parte_fuera": "antes",
+     "oraciones": [
+      153,
+      157
+     ],
+     "inicio": 36125,
+     "longitud": 752,
+     "palabras": 115
+    },
+    {
+     "posicion": 47,
+     "categoria": "corto",
+     "objetivo": 137,
+     "donante": "pucp_tesis_18691",
+     "parte_fuera": "antes",
+     "oraciones": [
+      31,
+      36
+     ],
+     "inicio": 39974,
+     "longitud": 740,
+     "palabras": 111
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00198",
+   "anfitriona": "pucp_tesis_181",
+   "sha256": "9e97902948921ed59b5752607160112c37c80a4f5830c2e3a369132a6bbc2a8a",
+   "casos": [
+    {
+     "posicion": 65,
+     "categoria": "corto",
+     "objetivo": 135,
+     "donante": "pucp_tesis_181",
+     "parte_fuera": "despues",
+     "oraciones": [
+      237,
+      242
+     ],
+     "inicio": 27545,
+     "longitud": 761,
+     "palabras": 124
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00200",
+   "anfitriona": "pucp_tesis_16754",
+   "sha256": "5ca558c388151e474bac83b9965081395b0dae27de83c879a90047266e3201a4",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "medio",
+     "objetivo": 648,
+     "donante": "pucp_tesis_16754",
+     "parte_fuera": "despues",
+     "oraciones": [
+      1242,
+      1261
+     ],
+     "inicio": 7470,
+     "longitud": 3881,
+     "palabras": 618
+    },
+    {
+     "posicion": 28,
+     "categoria": "medio",
+     "objetivo": 427,
+     "donante": "pucp_tesis_16754",
+     "parte_fuera": "antes",
+     "oraciones": [
+      159,
+      175
+     ],
+     "inicio": 41775,
+     "longitud": 2502,
+     "palabras": 402
+    },
+    {
+     "posicion": 30,
+     "categoria": "medio",
+     "objetivo": 1145,
+     "donante": "pucp_tesis_16754",
+     "parte_fuera": "antes",
+     "oraciones": [
+      180,
+      228
+     ],
+     "inicio": 45278,
+     "longitud": 7341,
+     "palabras": 1142
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00202",
+   "anfitriona": "uni_16490",
+   "sha256": "72ea4acfdafaceffa0ed86d03e13b399d9f7e005b0c1089ff60519fc8dc3d0cb",
+   "casos": [
+    {
+     "posicion": 11,
+     "categoria": "corto",
+     "objetivo": 128,
+     "donante": "uni_16490",
+     "parte_fuera": "antes",
+     "oraciones": [
+      17,
+      19
+     ],
+     "inicio": 3561,
+     "longitud": 792,
+     "palabras": 123
+    },
+    {
+     "posicion": 32,
+     "categoria": "largo",
+     "objetivo": 1416,
+     "donante": "uni_16490",
+     "parte_fuera": "despues",
+     "oraciones": [
+      3,
+      71
+     ],
+     "inicio": 13369,
+     "longitud": 8856,
+     "palabras": 1415
+    },
+    {
+     "posicion": 96,
+     "categoria": "medio",
+     "objetivo": 820,
+     "donante": "uni_16490",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1,
+      17
+     ],
+     "inicio": 47617,
+     "longitud": 4570,
+     "palabras": 712
+    },
+    {
+     "posicion": 150,
+     "categoria": "corto",
+     "objetivo": 120,
+     "donante": "uni_16490",
+     "parte_fuera": "despues",
+     "oraciones": [
+      74,
+      87
+     ],
+     "inicio": 72649,
+     "longitud": 845,
+     "palabras": 120
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00204",
+   "anfitriona": "pucp_tesis_13326",
+   "sha256": "857d0b83c539698fd4e61048af8c2e4d93b52efd4dc094558ddc5e5b9cd8d27a",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "corto",
+     "objetivo": 111,
+     "donante": "pucp_tesis_13326",
+     "parte_fuera": "antes",
+     "oraciones": [
+      7,
+      10
+     ],
+     "inicio": 0,
+     "longitud": 537,
+     "palabras": 92
+    },
+    {
+     "posicion": 3,
+     "categoria": "corto",
+     "objetivo": 88,
+     "donante": "pucp_tesis_13326",
+     "parte_fuera": "despues",
+     "oraciones": [
+      31,
+      33
+     ],
+     "inicio": 5014,
+     "longitud": 462,
+     "palabras": 79
+    },
+    {
+     "posicion": 9,
+     "categoria": "corto",
+     "objetivo": 102,
+     "donante": "pucp_tesis_13326",
+     "parte_fuera": "despues",
+     "oraciones": [
+      29,
+      31
+     ],
+     "inicio": 17484,
+     "longitud": 566,
+     "palabras": 92
+    },
+    {
+     "posicion": 10,
+     "categoria": "largo",
+     "objetivo": 2379,
+     "donante": "pucp_tesis_13326",
+     "parte_fuera": "antes",
+     "oraciones": [
+      515,
+      568
+     ],
+     "inicio": 20811,
+     "longitud": 13972,
+     "palabras": 2358
+    },
+    {
+     "posicion": 12,
+     "categoria": "corto",
+     "objetivo": 144,
+     "donante": "pucp_tesis_13326",
+     "parte_fuera": "despues",
+     "oraciones": [
+      14,
+      18
+     ],
+     "inicio": 40596,
+     "longitud": 812,
+     "palabras": 134
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00208",
+   "anfitriona": "pucp_tesis_17018",
+   "sha256": "96e841a07ebcdfdb3eec5d36e80deaa69f92c7490b2d07eaf933a67cad8063e6",
+   "casos": [
+    {
+     "posicion": 53,
+     "categoria": "largo",
+     "objetivo": 2562,
+     "donante": "pucp_tesis_17018",
+     "parte_fuera": "despues",
+     "oraciones": [
+      60,
+      125
+     ],
+     "inicio": 43384,
+     "longitud": 15877,
+     "palabras": 2529
+    },
+    {
+     "posicion": 69,
+     "categoria": "medio",
+     "objetivo": 173,
+     "donante": "pucp_tesis_17018",
+     "parte_fuera": "despues",
+     "oraciones": [
+      9,
+      15
+     ],
+     "inicio": 71122,
+     "longitud": 1098,
+     "palabras": 179
+    },
+    {
+     "posicion": 111,
+     "categoria": "medio",
+     "objetivo": 1018,
+     "donante": "pucp_tesis_17018",
+     "parte_fuera": "antes",
+     "oraciones": [
+      3,
+      37
+     ],
+     "inicio": 103350,
+     "longitud": 6358,
+     "palabras": 982
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00210",
+   "anfitriona": "pucp_tesis_9948",
+   "sha256": "f4122206cf61245542817d8910147194762ebddb15ae49b4f0b188b49bf96f15",
+   "casos": [
+    {
+     "posicion": 16,
+     "categoria": "medio",
+     "objetivo": 970,
+     "donante": "pucp_tesis_9948",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1,
+      40
+     ],
+     "inicio": 14586,
+     "longitud": 6157,
+     "palabras": 962
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00212",
+   "anfitriona": "pucp_tesis_20062",
+   "sha256": "9c599de95dfd80ccc83669d5cb67ca3f7d689bad2414a1726e2d238748d2a552",
+   "casos": [
+    {
+     "posicion": 19,
+     "categoria": "corto",
+     "objetivo": 144,
+     "donante": "pucp_tesis_20062",
+     "parte_fuera": "antes",
+     "oraciones": [
+      0,
+      3
+     ],
+     "inicio": 15463,
+     "longitud": 814,
+     "palabras": 122
+    },
+    {
+     "posicion": 26,
+     "categoria": "corto",
+     "objetivo": 118,
+     "donante": "pucp_tesis_20062",
+     "parte_fuera": "despues",
+     "oraciones": [
+      3,
+      5
+     ],
+     "inicio": 22883,
+     "longitud": 579,
+     "palabras": 96
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00213",
+   "anfitriona": "pucp_tesis_4823",
+   "sha256": "069660d9920de63746b4e8a12f7ed0b7cad2925ff10a58824275a900cecd6f53",
+   "casos": [
+    {
+     "posicion": 30,
+     "categoria": "corto",
+     "objetivo": 108,
+     "donante": "pucp_tesis_4823",
+     "parte_fuera": "despues",
+     "oraciones": [
+      27,
+      31
+     ],
+     "inicio": 15974,
+     "longitud": 600,
+     "palabras": 107
+    },
+    {
+     "posicion": 49,
+     "categoria": "medio",
+     "objetivo": 1025,
+     "donante": "pucp_tesis_4823",
+     "parte_fuera": "despues",
+     "oraciones": [
+      37,
+      74
+     ],
+     "inicio": 26662,
+     "longitud": 6754,
+     "palabras": 1023
+    },
+    {
+     "posicion": 92,
+     "categoria": "largo",
+     "objetivo": 2532,
+     "donante": "pucp_tesis_4823",
+     "parte_fuera": "despues",
+     "oraciones": [
+      249,
+      311
+     ],
+     "inicio": 59367,
+     "longitud": 16793,
+     "palabras": 2515
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00215",
+   "anfitriona": "pucp_tesis_4711",
+   "sha256": "2c9def02c67432051e66aa21eba43041a2fad573a3af0865659f2e4d83e1f701",
+   "casos": [
+    {
+     "posicion": 35,
+     "categoria": "largo",
+     "objetivo": 2349,
+     "donante": "pucp_tesis_4711",
+     "parte_fuera": "antes",
+     "oraciones": [
+      399,
+      474
+     ],
+     "inicio": 26620,
+     "longitud": 15092,
+     "palabras": 2347
+    },
+    {
+     "posicion": 45,
+     "categoria": "medio",
+     "objetivo": 921,
+     "donante": "pucp_tesis_4711",
+     "parte_fuera": "antes",
+     "oraciones": [
+      879,
+      911
+     ],
+     "inicio": 50387,
+     "longitud": 5625,
+     "palabras": 921
+    },
+    {
+     "posicion": 69,
+     "categoria": "medio",
+     "objetivo": 781,
+     "donante": "pucp_tesis_4711",
+     "parte_fuera": "antes",
+     "oraciones": [
+      689,
+      710
+     ],
+     "inicio": 73242,
+     "longitud": 4965,
+     "palabras": 771
+    },
+    {
+     "posicion": 82,
+     "categoria": "largo",
+     "objetivo": 1708,
+     "donante": "pucp_tesis_4711",
+     "parte_fuera": "antes",
+     "oraciones": [
+      45,
+      88
+     ],
+     "inicio": 88376,
+     "longitud": 10608,
+     "palabras": 1666
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00219",
+   "anfitriona": "pucp_tesis_20849",
+   "sha256": "2691e4d9eec86f4241fbb1cec34c3f4edd20dc7698a271c46e8531026a900351",
+   "casos": [
+    {
+     "posicion": 32,
+     "categoria": "medio",
+     "objetivo": 942,
+     "donante": "pucp_tesis_20849",
+     "parte_fuera": "antes",
+     "oraciones": [
+      246,
+      276
+     ],
+     "inicio": 39671,
+     "longitud": 5624,
+     "palabras": 904
+    },
+    {
+     "posicion": 34,
+     "categoria": "corto",
+     "objetivo": 108,
+     "donante": "pucp_tesis_20849",
+     "parte_fuera": "despues",
+     "oraciones": [
+      33,
+      40
+     ],
+     "inicio": 47313,
+     "longitud": 622,
+     "palabras": 106
+    },
+    {
+     "posicion": 70,
+     "categoria": "corto",
+     "objetivo": 98,
+     "donante": "pucp_tesis_20849",
+     "parte_fuera": "antes",
+     "oraciones": [
+      379,
+      384
+     ],
+     "inicio": 83243,
+     "longitud": 502,
+     "palabras": 91
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00223",
+   "anfitriona": "pucp_tesis_14289",
+   "sha256": "34a5d14251bc6bc544c42228bca1430a4ce24895b6bd9c828d47fb1309dbefab",
+   "casos": [
+    {
+     "posicion": 46,
+     "categoria": "largo",
+     "objetivo": 1958,
+     "donante": "pucp_tesis_14289",
+     "parte_fuera": "antes",
+     "oraciones": [
+      92,
+      183
+     ],
+     "inicio": 17802,
+     "longitud": 11831,
+     "palabras": 1930
+    },
+    {
+     "posicion": 57,
+     "categoria": "corto",
+     "objetivo": 133,
+     "donante": "pucp_tesis_14289",
+     "parte_fuera": "despues",
+     "oraciones": [
+      12,
+      18
+     ],
+     "inicio": 34859,
+     "longitud": 742,
+     "palabras": 116
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00229",
+   "anfitriona": "pucp_tesis_5536",
+   "sha256": "00d0b1f0ce99fd528cc9ebcddbeb08df033774107cdff486d14a8feff9b72f22",
+   "casos": [
+    {
+     "posicion": 26,
+     "categoria": "medio",
+     "objetivo": 421,
+     "donante": "pucp_tesis_5536",
+     "parte_fuera": "despues",
+     "oraciones": [
+      118,
+      124
+     ],
+     "inicio": 11403,
+     "longitud": 2363,
+     "palabras": 365
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00231",
+   "anfitriona": "pucp_tesis_13814",
+   "sha256": "7b219cdb6b69a909d4f07ac2831ce2151d4bfacdc3320a6ef388b9d160f8c3d0",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "medio",
+     "objetivo": 962,
+     "donante": "pucp_tesis_13814",
+     "parte_fuera": "despues",
+     "oraciones": [
+      454,
+      483
+     ],
+     "inicio": 11103,
+     "longitud": 5739,
+     "palabras": 901
+    },
+    {
+     "posicion": 9,
+     "categoria": "largo",
+     "objetivo": 2256,
+     "donante": "pucp_tesis_13814",
+     "parte_fuera": "despues",
+     "oraciones": [
+      337,
+      408
+     ],
+     "inicio": 19584,
+     "longitud": 14862,
+     "palabras": 2212
+    },
+    {
+     "posicion": 17,
+     "categoria": "medio",
+     "objetivo": 895,
+     "donante": "pucp_tesis_13814",
+     "parte_fuera": "despues",
+     "oraciones": [
+      626,
+      646
+     ],
+     "inicio": 45250,
+     "longitud": 5440,
+     "palabras": 890
+    },
+    {
+     "posicion": 46,
+     "categoria": "corto",
+     "objetivo": 85,
+     "donante": "pucp_tesis_13814",
+     "parte_fuera": "antes",
+     "oraciones": [
+      750,
+      754
+     ],
+     "inicio": 91750,
+     "longitud": 483,
+     "palabras": 70
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00239",
+   "anfitriona": "pucp_tesis_20549",
+   "sha256": "294f88235e00b86273c10f7d67efdcac779a0ab9f88fb0b783b5297f27fb2c6f",
+   "casos": [
+    {
+     "posicion": 49,
+     "categoria": "medio",
+     "objetivo": 611,
+     "donante": "pucp_tesis_20549",
+     "parte_fuera": "antes",
+     "oraciones": [
+      15,
+      31
+     ],
+     "inicio": 27843,
+     "longitud": 3453,
+     "palabras": 591
+    },
+    {
+     "posicion": 56,
+     "categoria": "corto",
+     "objetivo": 87,
+     "donante": "pucp_tesis_20549",
+     "parte_fuera": "despues",
+     "oraciones": [
+      29,
+      31
+     ],
+     "inicio": 35455,
+     "longitud": 467,
+     "palabras": 72
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00240",
+   "anfitriona": "pucp_tesis_20769",
+   "sha256": "09b176ba1b78aafc104d969e01b2bbf52f221dc8b6c85c2e503a05139e4c2883",
+   "casos": [
+    {
+     "posicion": 1,
+     "categoria": "medio",
+     "objetivo": 951,
+     "donante": "pucp_tesis_20769",
+     "parte_fuera": "despues",
+     "oraciones": [
+      261,
+      296
+     ],
+     "inicio": 1703,
+     "longitud": 5769,
+     "palabras": 935
+    },
+    {
+     "posicion": 44,
+     "categoria": "corto",
+     "objetivo": 139,
+     "donante": "pucp_tesis_20769",
+     "parte_fuera": "antes",
+     "oraciones": [
+      300,
+      304
+     ],
+     "inicio": 48769,
+     "longitud": 751,
+     "palabras": 115
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00244",
+   "anfitriona": "pucp_tesis_5635",
+   "sha256": "114330776562774e17c0133915ae56cb7d71234217e90c39341d00f124fd7426",
+   "casos": [
+    {
+     "posicion": 45,
+     "categoria": "largo",
+     "objetivo": 1429,
+     "donante": "pucp_tesis_5635",
+     "parte_fuera": "despues",
+     "oraciones": [
+      165,
+      214
+     ],
+     "inicio": 52287,
+     "longitud": 8406,
+     "palabras": 1420
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00245",
+   "anfitriona": "pucp_tesis_12765",
+   "sha256": "e97b88721d2f9ad9be279693aff02d00a68a4977c4e468ac4e3e11ab1b89033f",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "largo",
+     "objetivo": 2889,
+     "donante": "pucp_tesis_12765",
+     "parte_fuera": "despues",
+     "oraciones": [
+      5,
+      449
+     ],
+     "inicio": 0,
+     "longitud": 19848,
+     "palabras": 2884
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00251",
+   "anfitriona": "pucp_tesis_1057",
+   "sha256": "ab787469fa1e689fcb95c4aaf712fc8198bc76d36e75ef749f329603179584dd",
+   "casos": [
+    {
+     "posicion": 26,
+     "categoria": "corto",
+     "objetivo": 142,
+     "donante": "pucp_tesis_1057",
+     "parte_fuera": "antes",
+     "oraciones": [
+      0,
+      5
+     ],
+     "inicio": 10373,
+     "longitud": 712,
+     "palabras": 120
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00254",
+   "anfitriona": "pucp_tesis_429",
+   "sha256": "d1615b6f76e4c4c76a909a5c4ace318f0a4414d59f9c5994f1e48269decdbe84",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "medio",
+     "objetivo": 314,
+     "donante": "pucp_tesis_429",
+     "parte_fuera": "despues",
+     "oraciones": [
+      112,
+      120
+     ],
+     "inicio": 0,
+     "longitud": 1936,
+     "palabras": 303
+    },
+    {
+     "posicion": 5,
+     "categoria": "largo",
+     "objetivo": 1618,
+     "donante": "pucp_tesis_429",
+     "parte_fuera": "antes",
+     "oraciones": [
+      17,
+      54
+     ],
+     "inicio": 5741,
+     "longitud": 10768,
+     "palabras": 1602
+    },
+    {
+     "posicion": 7,
+     "categoria": "corto",
+     "objetivo": 138,
+     "donante": "pucp_tesis_429",
+     "parte_fuera": "despues",
+     "oraciones": [
+      92,
+      95
+     ],
+     "inicio": 17789,
+     "longitud": 794,
+     "palabras": 122
+    },
+    {
+     "posicion": 16,
+     "categoria": "medio",
+     "objetivo": 180,
+     "donante": "pucp_tesis_429",
+     "parte_fuera": "despues",
+     "oraciones": [
+      236,
+      241
+     ],
+     "inicio": 26454,
+     "longitud": 1087,
+     "palabras": 176
+    },
+    {
+     "posicion": 44,
+     "categoria": "corto",
+     "objetivo": 88,
+     "donante": "pucp_tesis_429",
+     "parte_fuera": "despues",
+     "oraciones": [
+      97,
+      100
+     ],
+     "inicio": 41755,
+     "longitud": 561,
+     "palabras": 87
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00256",
+   "anfitriona": "pucp_tesis_7514",
+   "sha256": "d61b17a6fcea1386bca1d60d522e45b724a0bcd8533551fc79b15f701730c914",
+   "casos": [
+    {
+     "posicion": 65,
+     "categoria": "corto",
+     "objetivo": 84,
+     "donante": "pucp_tesis_7514",
+     "parte_fuera": "antes",
+     "oraciones": [
+      0,
+      2
+     ],
+     "inicio": 23739,
+     "longitud": 466,
+     "palabras": 70
+    },
+    {
+     "posicion": 164,
+     "categoria": "corto",
+     "objetivo": 147,
+     "donante": "pucp_tesis_7514",
+     "parte_fuera": "antes",
+     "oraciones": [
+      2,
+      4
+     ],
+     "inicio": 61526,
+     "longitud": 874,
+     "palabras": 123
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00257",
+   "anfitriona": "pucp_tesis_18203",
+   "sha256": "6cdbc40110b518fb5f89d1d664ac8b20d728c7872c6337d529073b052c79b6bb",
+   "casos": [
+    {
+     "posicion": 38,
+     "categoria": "medio",
+     "objetivo": 336,
+     "donante": "pucp_tesis_18203",
+     "parte_fuera": "antes",
+     "oraciones": [
+      23,
+      35
+     ],
+     "inicio": 20833,
+     "longitud": 1868,
+     "palabras": 299
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00259",
+   "anfitriona": "uni_17607",
+   "sha256": "cf2bb590f446008e0236fffca9dd51a4cf8c29b5307d2cc3277ca97246917e5e",
+   "casos": [
+    {
+     "posicion": 101,
+     "categoria": "corto",
+     "objetivo": 138,
+     "donante": "uni_17607",
+     "parte_fuera": "antes",
+     "oraciones": [
+      28,
+      34
+     ],
+     "inicio": 36802,
+     "longitud": 843,
+     "palabras": 127
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00260",
+   "anfitriona": "uni_19991",
+   "sha256": "32adc87876fe45af81b1bb406765a0f4de8fb04bef973f7eb5803ac62995dfd2",
+   "casos": [
+    {
+     "posicion": 21,
+     "categoria": "corto",
+     "objetivo": 95,
+     "donante": "uni_19991",
+     "parte_fuera": "despues",
+     "oraciones": [
+      19,
+      21
+     ],
+     "inicio": 8255,
+     "longitud": 458,
+     "palabras": 76
+    },
+    {
+     "posicion": 68,
+     "categoria": "medio",
+     "objetivo": 357,
+     "donante": "uni_19991",
+     "parte_fuera": "antes",
+     "oraciones": [
+      30,
+      38
+     ],
+     "inicio": 26554,
+     "longitud": 2242,
+     "palabras": 355
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00264",
+   "anfitriona": "pucp_tesis_12162",
+   "sha256": "9a592e3aae34254e9e0a24d3815891d4541367d8a538e84b3eb4375dba45d355",
+   "casos": [
+    {
+     "posicion": 42,
+     "categoria": "medio",
+     "objetivo": 938,
+     "donante": "pucp_tesis_12162",
+     "parte_fuera": "despues",
+     "oraciones": [
+      8,
+      37
+     ],
+     "inicio": 33386,
+     "longitud": 5892,
+     "palabras": 929
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00265",
+   "anfitriona": "pucp_tesis_5936",
+   "sha256": "ad6d52302a12cdde0fe513f0744afa872a45ea84017061b494ea5b7604274e8a",
+   "casos": [
+    {
+     "posicion": 0,
+     "categoria": "medio",
+     "objetivo": 326,
+     "donante": "pucp_tesis_5936",
+     "parte_fuera": "despues",
+     "oraciones": [
+      100,
+      107
+     ],
+     "inicio": 0,
+     "longitud": 1705,
+     "palabras": 263
+    },
+    {
+     "posicion": 63,
+     "categoria": "medio",
+     "objetivo": 445,
+     "donante": "pucp_tesis_5936",
+     "parte_fuera": "antes",
+     "oraciones": [
+      658,
+      672
+     ],
+     "inicio": 51860,
+     "longitud": 2888,
+     "palabras": 444
+    },
+    {
+     "posicion": 76,
+     "categoria": "medio",
+     "objetivo": 836,
+     "donante": "pucp_tesis_5936",
+     "parte_fuera": "antes",
+     "oraciones": [
+      160,
+      183
+     ],
+     "inicio": 62005,
+     "longitud": 5166,
+     "palabras": 812
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00268",
+   "anfitriona": "uni_22426",
+   "sha256": "14e7b881de50e2c4888eb18844e219a69e2e7b7d23fa76f95e40ea8148526ec8",
+   "casos": [
+    {
+     "posicion": 38,
+     "categoria": "largo",
+     "objetivo": 1876,
+     "donante": "uni_22426",
+     "parte_fuera": "despues",
+     "oraciones": [
+      0,
+      78
+     ],
+     "inicio": 24613,
+     "longitud": 9877,
+     "palabras": 1641
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00269",
+   "anfitriona": "uni_21468",
+   "sha256": "736074234b0b964fb23b7184219847948b7b1544c78504ce4c99f62884b163c1",
+   "casos": [
+    {
+     "posicion": 25,
+     "categoria": "medio",
+     "objetivo": 699,
+     "donante": "uni_21468",
+     "parte_fuera": "despues",
+     "oraciones": [
+      1,
+      22
+     ],
+     "inicio": 13854,
+     "longitud": 4196,
+     "palabras": 698
+    },
+    {
+     "posicion": 68,
+     "categoria": "medio",
+     "objetivo": 676,
+     "donante": "uni_21468",
+     "parte_fuera": "antes",
+     "oraciones": [
+      197,
+      214
+     ],
+     "inicio": 37572,
+     "longitud": 3834,
+     "palabras": 650
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00271",
+   "anfitriona": "pucp_tesis_16440",
+   "sha256": "2bbaacbdecdd667265f2f94db3ffd573d8052b362638f778a8d4c3959501832c",
+   "casos": [
+    {
+     "posicion": 3,
+     "categoria": "medio",
+     "objetivo": 1083,
+     "donante": "pucp_tesis_16440",
+     "parte_fuera": "despues",
+     "oraciones": [
+      7,
+      48
+     ],
+     "inicio": 2137,
+     "longitud": 6409,
+     "palabras": 1071
+    },
+    {
+     "posicion": 16,
+     "categoria": "corto",
+     "objetivo": 79,
+     "donante": "pucp_tesis_16440",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1193,
+      1196
+     ],
+     "inicio": 17733,
+     "longitud": 443,
+     "palabras": 67
+    },
+    {
+     "posicion": 19,
+     "categoria": "medio",
+     "objetivo": 809,
+     "donante": "pucp_tesis_16440",
+     "parte_fuera": "antes",
+     "oraciones": [
+      814,
+      837
+     ],
+     "inicio": 20972,
+     "longitud": 4976,
+     "palabras": 773
+    },
+    {
+     "posicion": 52,
+     "categoria": "medio",
+     "objetivo": 500,
+     "donante": "pucp_tesis_16440",
+     "parte_fuera": "antes",
+     "oraciones": [
+      91,
+      109
+     ],
+     "inicio": 55116,
+     "longitud": 3123,
+     "palabras": 500
+    },
+    {
+     "posicion": 54,
+     "categoria": "medio",
+     "objetivo": 704,
+     "donante": "pucp_tesis_16440",
+     "parte_fuera": "despues",
+     "oraciones": [
+      63,
+      80
+     ],
+     "inicio": 60132,
+     "longitud": 3632,
+     "palabras": 578
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00276",
+   "anfitriona": "pucp_tesis_16057",
+   "sha256": "2f814c829af25e50559bde49dccd253a540b3617fcbb67e91eb1b91c8035d5e1",
+   "casos": [
+    {
+     "posicion": 48,
+     "categoria": "corto",
+     "objetivo": 67,
+     "donante": "pucp_tesis_16057",
+     "parte_fuera": "antes",
+     "oraciones": [
+      5,
+      6
+     ],
+     "inicio": 38442,
+     "longitud": 395,
+     "palabras": 65
+    },
+    {
+     "posicion": 85,
+     "categoria": "largo",
+     "objetivo": 1263,
+     "donante": "pucp_tesis_16057",
+     "parte_fuera": "despues",
+     "oraciones": [
+      94,
+      129
+     ],
+     "inicio": 61068,
+     "longitud": 8985,
+     "palabras": 1325
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00280",
+   "anfitriona": "pucp_tesis_13596",
+   "sha256": "5415db3cede6a6d327374472aadbd8b5f0ca23c453449d957c3fdd38f3228c82",
+   "casos": [
+    {
+     "posicion": 5,
+     "categoria": "corto",
+     "objetivo": 81,
+     "donante": "pucp_tesis_13596",
+     "parte_fuera": "despues",
+     "oraciones": [
+      1196,
+      1199
+     ],
+     "inicio": 7538,
+     "longitud": 466,
+     "palabras": 78
+    },
+    {
+     "posicion": 23,
+     "categoria": "medio",
+     "objetivo": 980,
+     "donante": "pucp_tesis_13596",
+     "parte_fuera": "antes",
+     "oraciones": [
+      282,
+      313
+     ],
+     "inicio": 33499,
+     "longitud": 6225,
+     "palabras": 979
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00282",
+   "anfitriona": "pucp_tesis_18438",
+   "sha256": "e2b76f0e218858cdc69eb293fbf76d04baeea99b90ea88f98e25fb3a06dcb96a",
+   "casos": [
+    {
+     "posicion": 26,
+     "categoria": "largo",
+     "objetivo": 1421,
+     "donante": "pucp_tesis_18438",
+     "parte_fuera": "despues",
+     "oraciones": [
+      36,
+      82
+     ],
+     "inicio": 12824,
+     "longitud": 8724,
+     "palabras": 1372
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00283",
+   "anfitriona": "pucp_tesis_23307",
+   "sha256": "b4e3237fa6b0ae379750a95afb5b682f9b8678da1df80e2717c2d196b5139c8f",
+   "casos": [
+    {
+     "posicion": 13,
+     "categoria": "corto",
+     "objetivo": 97,
+     "donante": "pucp_tesis_23307",
+     "parte_fuera": "antes",
+     "oraciones": [
+      19,
+      23
+     ],
+     "inicio": 11579,
+     "longitud": 567,
+     "palabras": 88
+    },
+    {
+     "posicion": 17,
+     "categoria": "largo",
+     "objetivo": 2544,
+     "donante": "pucp_tesis_23307",
+     "parte_fuera": "despues",
+     "oraciones": [
+      54,
+      131
+     ],
+     "inicio": 13639,
+     "longitud": 16171,
+     "palabras": 2543
+    },
+    {
+     "posicion": 21,
+     "categoria": "corto",
+     "objetivo": 109,
+     "donante": "pucp_tesis_23307",
+     "parte_fuera": "antes",
+     "oraciones": [
+      48,
+      50
+     ],
+     "inicio": 31006,
+     "longitud": 716,
+     "palabras": 108
+    },
+    {
+     "posicion": 31,
+     "categoria": "corto",
+     "objetivo": 138,
+     "donante": "pucp_tesis_23307",
+     "parte_fuera": "antes",
+     "oraciones": [
+      2,
+      9
+     ],
+     "inicio": 35278,
+     "longitud": 883,
+     "palabras": 138
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00285",
+   "anfitriona": "pucp_tesis_18007",
+   "sha256": "e701fb6c7ba9774e3777dc32cf2a6f57b1e64b7a2dd321308e1904b4e59afe51",
+   "casos": [
+    {
+     "posicion": 20,
+     "categoria": "medio",
+     "objetivo": 256,
+     "donante": "pucp_tesis_18007",
+     "parte_fuera": "despues",
+     "oraciones": [
+      63,
+      72
+     ],
+     "inicio": 7521,
+     "longitud": 1554,
+     "palabras": 254
+    },
+    {
+     "posicion": 34,
+     "categoria": "corto",
+     "objetivo": 136,
+     "donante": "pucp_tesis_18007",
+     "parte_fuera": "antes",
+     "oraciones": [
+      58,
+      63
+     ],
+     "inicio": 13745,
+     "longitud": 819,
+     "palabras": 136
+    },
+    {
+     "posicion": 48,
+     "categoria": "corto",
+     "objetivo": 87,
+     "donante": "pucp_tesis_18007",
+     "parte_fuera": "antes",
+     "oraciones": [
+      77,
+      80
+     ],
+     "inicio": 18810,
+     "longitud": 503,
+     "palabras": 79
+    },
+    {
+     "posicion": 49,
+     "categoria": "corto",
+     "objetivo": 109,
+     "donante": "pucp_tesis_18007",
+     "parte_fuera": "antes",
+     "oraciones": [
+      1,
+      4
+     ],
+     "inicio": 19593,
+     "longitud": 643,
+     "palabras": 97
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00292",
+   "anfitriona": "pucp_tesis_18964",
+   "sha256": "d11b325046c910b7fe6bfb80ef397043177ee49036593231748aab78f67b9ad9",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "medio",
+     "objetivo": 282,
+     "donante": "pucp_tesis_18964",
+     "parte_fuera": "despues",
+     "oraciones": [
+      60,
+      69
+     ],
+     "inicio": 4885,
+     "longitud": 1784,
+     "palabras": 277
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00295",
+   "anfitriona": "pucp_tesis_9919",
+   "sha256": "896e2c7260b8868934c26938f258988bad1c4ef06731388902b22bbda67b28a6",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "largo",
+     "objetivo": 1739,
+     "donante": "pucp_tesis_9919",
+     "parte_fuera": "antes",
+     "oraciones": [
+      302,
+      347
+     ],
+     "inicio": 3182,
+     "longitud": 10303,
+     "palabras": 1675
+    }
+   ]
+  },
+  {
+   "id": "suspicious-document00300",
+   "anfitriona": "pucp_tesis_9610",
+   "sha256": "ca00d00533a200392238cd6f9ac0822daf6abf9e65f1a329cdd821905b1c3df1",
+   "casos": [
+    {
+     "posicion": 8,
+     "categoria": "largo",
+     "objetivo": 2426,
+     "donante": "pucp_tesis_9610",
+     "parte_fuera": "despues",
+     "oraciones": [
+      21,
+      83
+     ],
+     "inicio": 4917,
+     "longitud": 15185,
+     "palabras": 2405
+    }
+   ]
+  }
+ ],
+ "excluidos": [
+  "suspicious-document00011",
+  "suspicious-document00017",
+  "suspicious-document00023",
+  "suspicious-document00024",
+  "suspicious-document00030",
+  "suspicious-document00035",
+  "suspicious-document00044",
+  "suspicious-document00048",
+  "suspicious-document00060",
+  "suspicious-document00065",
+  "suspicious-document00073",
+  "suspicious-document00075",
+  "suspicious-document00084",
+  "suspicious-document00087",
+  "suspicious-document00090",
+  "suspicious-document00100",
+  "suspicious-document00109",
+  "suspicious-document00116",
+  "suspicious-document00119",
+  "suspicious-document00133",
+  "suspicious-document00148",
+  "suspicious-document00152",
+  "suspicious-document00163",
+  "suspicious-document00187",
+  "suspicious-document00193",
+  "suspicious-document00194",
+  "suspicious-document00201",
+  "suspicious-document00207",
+  "suspicious-document00209",
+  "suspicious-document00211",
+  "suspicious-document00216",
+  "suspicious-document00218",
+  "suspicious-document00221",
+  "suspicious-document00227",
+  "suspicious-document00232",
+  "suspicious-document00242",
+  "suspicious-document00253",
+  "suspicious-document00266",
+  "suspicious-document00273",
+  "suspicious-document00275",
+  "suspicious-document00286",
+  "suspicious-document00290",
+  "suspicious-document00297"
+ ]
+}
