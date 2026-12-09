@@ -286,7 +286,7 @@ menos la ventana:
 `estilo` y el valor estandarizado dentro del documento no cambian. Si una ventana cubre todo el
 documento, el rasgo queda como NaN.
 
-Se mismo procedimiento se repite completo: CV en desarrollo, modelo final y prueba en ambas
+El mismo procedimiento se repite completo: CV en desarrollo, modelo final y prueba en ambas
 variantes. Se compara con el actual en plagdet (pareado), en el acuerdo de las detecciones
 (Jaccard por caracteres) y en el tiempo de extracción. Las referencias publicadas (Stamatatos y
 Oberreuter) mantienen su definición original.
