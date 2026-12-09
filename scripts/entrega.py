@@ -26,8 +26,8 @@ DATOS = RAIZ / "data" / "es"
 SALIDA = RAIZ / "data" / "entrega"
 FINAL = RAIZ / "experimentos" / "20261129-151648-es-propuesta-final"
 MODELOS = [
-    "experimentos/20261129-121922-es-propuesta-mejoras/modelo_propuesta.joblib",
-    "experimentos/20261129-121922-es-propuesta-mejoras/modelo_propuesta_sin_gramatical.joblib",
+    "experimentos/20261129-113106-es-propuesta-desarrollo/modelo_propuesta.joblib",
+    "experimentos/20261129-113106-es-propuesta-desarrollo/modelo_propuesta_sin_gramatical.joblib",
     "experimentos/20261129-095030-es-final/modelo_estilo_palabras_reentrenado_mismo_tema.joblib",
     "experimentos/20261129-095030-es-final/modelo_estilo_palabras_reentrenado_otro_tema.joblib",
     "experimentos/20261128-223713-pan10-final/modelo_estilo_palabras.joblib",
