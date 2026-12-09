@@ -31,7 +31,7 @@ OFICIAL = RAIZ / "data" / "raw" / "pan_oficial" / "pan09_py3.py"
 PAN11 = RAIZ / "data/raw/pan-pc-11/corpus/pan-plagiarism-corpus-2011/intrinsic-detection-corpus"
 PAN11_CORRIDA = RAIZ / "experimentos" / "20261128-105216-pan11"
 ES_CORRIDA = RAIZ / "experimentos" / "20261129-151648-es-propuesta-final"
-ES_CORPUS = RAIZ / "data" / "es" / "corpus_v2" / "prueba_nueva"
+ES_CORPUS = RAIZ / "data" / "es" / "corpus_v2" / "prueba_nueva" / "prueba_nueva"
 TOLERANCIA = 1e-6
 MEDIDAS = ("plagdet", "recall", "precision", "granularidad")
 
@@ -106,7 +106,7 @@ def agrupar(tabla: pd.DataFrame, filtro=None) -> dict[str, dict[str, list]]:
     return salida
 
 
-def casos_limite(tmp: Path) -> tuple[Path, list, dict]:
+def casos_limite(tmp: Path, solo: str = "") -> tuple[Path, list, dict]:
     """Documentos escritos a mano para los bordes de la medida."""
     casos = {
         "limite-a": [(100, 200)],  # detección exacta
@@ -126,7 +126,9 @@ def casos_limite(tmp: Path) -> tuple[Path, list, dict]:
         "limite-f": [],
         "limite-g": [],
     }
-    carpeta = tmp / "limite_casos"
+    if solo:
+        casos, dets = {solo: casos[solo]}, {solo: dets[solo]}
+    carpeta = tmp / f"limite_casos{solo}"
     carpeta.mkdir(parents=True)
     for doc, tramos in casos.items():
         lineas = ['<?xml version="1.0" encoding="UTF-8"?>', f'<document reference="{doc}.txt">']
@@ -145,6 +147,9 @@ def main() -> None:
         tmp = Path(t)
         carpeta, docs, dets = casos_limite(tmp)
         cotejar("casos_limite", carpeta, docs, {"a_mano": dets}, tmp, filas)
+        for letra in "abcdefg":
+            carpeta, docs, dets = casos_limite(tmp, f"limite-{letra}")
+            cotejar(f"limite-{letra}", carpeta, docs, {"a_mano": dets}, tmp, filas)
 
         carpeta = PAN11 / "suspicious-document"
         docs = sorted((leer_documento(r) for r in carpeta.glob("*/*.xml")), key=lambda d: d.id)
