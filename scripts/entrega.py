@@ -53,7 +53,9 @@ def manifiesto_tesis() -> pd.DataFrame:
         with (DATOS / nombre).open(encoding="utf-8") as f:
             return list(csv.DictReader(f))
 
-    desarrollo = {x["clave"] for x in leer("descargas_v1.csv")}
+    # Tesis usadas en el desarrollo: las de su receta (algunas claves de descargas_v1.csv fallaron
+    # en la primera descarga y se obtuvieron en la segunda, para la prueba final).
+    desarrollo = set(receta("desarrollo")["licencias"])
     prueba = receta("prueba_nueva")
     anfitrionas = {d["anfitriona"] for d in prueba["documentos"]}
     usadas_prueba = set(prueba["licencias"])
@@ -81,7 +83,8 @@ def manifiesto_tesis() -> pd.DataFrame:
                 "pareja_control": control.get(k, ""),
                 "sha256_texto_limpio": sha256(texto) if texto.exists() else "",
             })  # fmt: skip
-            if k in control and particion != "control mismo autor":
+            if (k in control and particion != "control mismo autor"
+                    and "control mismo autor" not in filas[k]["particion"]):
                 filas[k]["particion"] += "; control mismo autor"
                 filas[k]["pareja_control"] = control[k]
     return pd.DataFrame(filas.values()).sort_values("clave")
