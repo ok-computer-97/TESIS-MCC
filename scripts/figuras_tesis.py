@@ -17,8 +17,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 FINAL = RAIZ / "experimentos" / "20261129-151648-es-propuesta-final"
 CURVA = RAIZ / "experimentos" / "20261129-115844-es-curva-aprendizaje"
 NOMBRES = {
-    "propuesta": "Método propuesto",
-    "propuesta_sin_gramatical": "Método propuesto sin rasgos POS",
+    "propuesta": "Método evaluado",
+    "propuesta_sin_gramatical": "Método evaluado sin rasgos POS",
     "estilo_palabras (reentrenado)": "Primera versión (PAN-PC-10), reentrenada",
     "oberreuter_replica": "Oberreuter et al. (2011)",
     "propuesta (adaptación)": "Distancias por ventana",
