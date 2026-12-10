@@ -20,6 +20,7 @@ El proyecto también contiene la reproducción del método original en corpus p�
 - [📚 Documentos de reglas y resultados](#-documentos-de-reglas-y-resultados)
 - [🧩 Corpus públicos de PAN](#-corpus-públicos-de-pan)
 - [⚖️ Datos y licencias](#️-datos-y-licencias)
+- [🤖 Uso de asistentes de IA](#-uso-de-asistentes-de-ia)
 
 ## 📋 Requisitos
 
@@ -273,3 +274,11 @@ orientativa.
   comprobarlo.
 - **Corpus de PAN:** se descargan de Zenodo con su licencia (CC-BY-4.0).
 - `data/` y `outputs/` se generan localmente y no se versionan.
+
+## 🤖 Uso de asistentes de IA
+
+En el desarrollo de este repositorio se usó Claude (Anthropic) como asistente de programación:
+escritura y mejora del código, optimización del procesamiento y de los tiempos de ejecución,
+pruebas automáticas y detección y corrección de errores. Los commits en los que intervino lo
+indican con la línea `Co-Authored-By`. El autor revisó el código y es responsable de las
+decisiones del estudio y de sus resultados.
