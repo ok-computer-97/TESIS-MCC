@@ -44,10 +44,10 @@ uv run pan-estilo es-analizar documento.pdf --desde 20261129-113106-es-propuesta
 ```
 
 > [!NOTE]
-> Los modelos (`.joblib`) no están en git. Los del método evaluado van en
-> `experimentos/20261129-113106-es-propuesta-desarrollo/` y se toman de la carpeta `modelos/`
-> de la entrega. Son archivos *pickle*:
-> cargar solo los propios.
+> Los modelos (`.joblib`) no están en git: se descargan del
+> [release «Entrega»](https://github.com/ok-computer-97/TESIS-MCC/releases/tag/entrega). Los del
+> método evaluado van en `experimentos/20261129-113106-es-propuesta-desarrollo/`. Son archivos
+> *pickle*: cargar solo los propios.
 
 ## 🇪🇸 Flujo principal: tesis en español
 
@@ -113,6 +113,10 @@ sh scripts/reproducir_limpio.sh implementacion_python.bundle DATOS_ES MODELOS DE
 Tarda ≈ 20 minutos. El resultado esperado termina en `Reproducido: 24 resultados idénticos`.
 
 ## 📦 Manifiestos y artefactos de entrega
+
+Lo que no está en git (el repositorio como `git bundle` con su huella SHA-256, los modelos, las
+predicciones de la prueba final y el registro de la reproducción limpia) está en el
+[release «Entrega»](https://github.com/ok-computer-97/TESIS-MCC/releases/tag/entrega).
 
 La carpeta [`manifiestos/`](manifiestos/) describe los datos sin incluir texto ni nombres:
 
@@ -279,6 +283,5 @@ orientativa.
 
 En el desarrollo de este repositorio se usó Claude (Anthropic) como asistente de programación:
 escritura y mejora del código, optimización del procesamiento y de los tiempos de ejecución,
-pruebas automáticas y detección y corrección de errores. Los commits en los que intervino lo
-indican con la línea `Co-Authored-By`. El autor revisó el código y es responsable de las
-decisiones del estudio y de sus resultados.
+pruebas automáticas y detección y corrección de errores. El autor revisó el código y es
+responsable de las decisiones del estudio y de sus resultados.
