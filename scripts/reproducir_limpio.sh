@@ -1,5 +1,5 @@
 #!/bin/sh
-# C8 de la enmienda 5 (PROPUESTA_ES.md): reproducción desde un clon limpio del bundle.
+# C8 de la enmienda 5 (03_metodo_evaluado_y_enmiendas.md): reproducción desde un clon limpio del bundle.
 #
 # Uso: scripts/reproducir_limpio.sh BUNDLE DATOS_ES MODELOS DESTINO
 #   BUNDLE    implementacion_python_t01.bundle

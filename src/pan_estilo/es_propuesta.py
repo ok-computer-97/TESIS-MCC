@@ -1,4 +1,4 @@
-"""Propuesta reformulada para tesis en español (reglas en PROPUESTA_ES.md).
+"""Propuesta reformulada para tesis en español (reglas en 03_metodo_evaluado_y_enmiendas.md).
 
 Comandos: construir los documentos, desarrollar con validación cruzada por grupos, evaluar una vez
 en tesis nuevas y analizar un PDF.
@@ -415,7 +415,10 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
     corrida.registrar(filas)
     corrida.guardar_json("elecciones.json", elecciones)
     t = pd.DataFrame(pasos)
-    texto = ["# Propuesta en español: desarrollo", "Reglas en `PROPUESTA_ES.md`."]
+    texto = [
+        "# Propuesta en español: desarrollo",
+        "Reglas en `03_metodo_evaluado_y_enmiendas.md`.",
+    ]
     for tabla in ("pasos", "ablacion"):
         parte = t[t.tabla == tabla].drop(columns="tabla").dropna(axis=1, how="all").fillna("")
         texto += [f"## {tabla}", _tabla_md(parte)]
@@ -541,7 +544,8 @@ def mejorar(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
     corrida.guardar_json("elecciones.json", elecciones)
     texto = [
         "# Propuesta en español: mejoras sobre el desarrollo",
-        "Reglas en la enmienda 1 de `PROPUESTA_ES.md`. Cifras de desarrollo, no de prueba.",
+        "Reglas en la enmienda 1 de `03_metodo_evaluado_y_enmiendas.md`. Cifras de desarrollo, no "
+        "de prueba.",
         _tabla_md(pd.DataFrame(pasos).fillna("")),
         f"Diseño final: `{json.dumps(config)}`",
     ]
@@ -701,7 +705,8 @@ def evaluar_final(
     veredicto = "SÍ" if all(f["sobre_0"] for f in principal) else "NO"
     texto = [
         "# Propuesta en español: evaluación en tesis nuevas",
-        "Reglas en `PROPUESTA_ES.md`. Inserciones artificiales, no plagio real. Métrica de "
+        "Reglas en `03_metodo_evaluado_y_enmiendas.md`. Inserciones artificiales, no plagio real. "
+        "Métrica de "
         "implementación propia.",
         f"**Criterio principal** (mismo_tema, tres contrastes): **{veredicto}**.",
     ]

@@ -1,6 +1,8 @@
-"""Control de procedencia C7b (enmienda 5 de PROPUESTA_ES.md): tesis de autores con dos tesis.
+"""Control de procedencia C7b (enmienda 5 de 03_metodo_evaluado_y_enmiendas.md): tesis de autores
+con dos tesis.
 
-Descarga las dos tesis de hasta 150 autores con las reglas de ES.md. El registro va aparte
+Descarga las dos tesis de hasta 150 autores con las reglas de 02_corpus_tesis_espanol.md. El
+registro va aparte
 (`descargas_control.csv`) para no alterar `descargas.csv`, del que dependen las particiones ya
 usadas. Los nombres de autor solo se usan aquí para emparejar; no se guardan.
 """
@@ -501,7 +503,8 @@ def evaluar_controles(p: Parametros) -> Path:
     sim_t = sim.groupby("variante").similitud.agg(["mean", "median", "count"]).reset_index()
     texto = [
         "# Controles de procedencia (C7)",
-        "Enmienda 5 de `PROPUESTA_ES.md`. **Exploratorio**: modelo final congelado, sin "
+        "Enmienda 5 de `03_metodo_evaluado_y_enmiendas.md`. **Exploratorio**: modelo final "
+        "congelado, sin "
         "elegir nada en estos datos.",
         *notas,
     ]

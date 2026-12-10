@@ -1,4 +1,4 @@
-"""Genera COMPARACION.md a partir de experimentos/registro.csv.
+"""Genera 09_comparacion_resultados.md a partir de experimentos/registro.csv.
 
 Solo se comparan entre sí resultados del mismo corpus y la misma partición.
 """
@@ -37,8 +37,9 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
         "Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único "
         "corpus y partición: **no compares cifras entre tablas**.",
         "PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo "
-        "= 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`. "
-        "Conjunto en español: `ES.md`.",
+        "= 0.112). Cifras publicadas por otros: `05_pan_pc11_evaluacion.md`, "
+        "`04_pan_pc10_desarrollo.md` y `referencias/`. "
+        "Conjunto en español: `02_corpus_tesis_espanol.md`.",
     ]
     for (dataset, particion), t in r.groupby(["dataset", "particion"], sort=True):
         texto.append(f"## {dataset} · {particion}")
@@ -74,6 +75,8 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
     return "\n\n".join(texto) + "\n"
 
 
-def comparar(destino: Path = RAIZ / "COMPARACION.md", raiz: Path = DIR_EXPERIMENTOS) -> Path:
+def comparar(
+    destino: Path = RAIZ / "docs/09_comparacion_resultados.md", raiz: Path = DIR_EXPERIMENTOS
+) -> Path:
     destino.write_text(tabla_comparativa(leer_registro(raiz)), encoding="utf-8")
     return destino

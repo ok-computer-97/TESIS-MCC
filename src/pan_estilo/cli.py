@@ -22,52 +22,62 @@ def _argumentos() -> argparse.Namespace:
     ev.add_argument("--semilla", type=int, default=p.semilla)
     ev.add_argument("--salida", type=Path, default=DIR_SALIDAS)
 
-    pro = sub.add_parser("propuesta", help="Evalúa la propuesta de PROPUESTA.md")
+    pro = sub.add_parser("propuesta", help="Evalúa la propuesta de 06_pan26_propuesta_ventanas.md")
     pro.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
     pro.add_argument("--docs-ajuste", type=int, default=p.docs_ajuste)
     pro.add_argument("--docs-validacion", type=int, default=p.docs_validacion, help="0 = todos")
     pro.add_argument("--bootstrap", type=int, default=p.replicas_bootstrap)
     pro.add_argument("--salida", type=Path, default=DIR_SALIDAS / "propuesta")
 
-    v2 = sub.add_parser("propuesta-v2", help="Evalúa la propuesta de PROPUESTA_v2.md")
+    v2 = sub.add_parser(
+        "propuesta-v2", help="Evalúa la propuesta de 07_pan26_propuesta_orden_palabras.md"
+    )
     v2.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
     v2.add_argument("--prueba", type=int, default=0, help="N documentos; no toca la reserva")
     v2.add_argument("--salida", type=Path, default=DIR_SALIDAS / "propuesta_v2")
 
-    su = sub.add_parser("supervisado", help="Experimento de SUPERVISADO.md")
+    su = sub.add_parser("supervisado", help="Experimento de 08_pan26_supervisado.md")
     su.add_argument("--niveles", nargs="+", choices=NIVELES, default=list(NIVELES))
     su.add_argument(
         "--prueba", type=int, default=0, help="N documentos; no toca la partición final"
     )
     su.add_argument("--verificar", default="", help="run_id a reproducir")
 
-    pan = sub.add_parser("pan11", help="Experimento de PAN11.md")
+    pan = sub.add_parser("pan11", help="Experimento de 05_pan_pc11_evaluacion.md")
     pan.add_argument("--prueba", type=int, default=0, help="N documentos; solo comprueba ejecución")
     pan.add_argument("--verificar", default="", help="run_id a reproducir")
 
-    p10 = sub.add_parser("pan10", help="Desarrollo en PAN-PC-10 (PAN10.md)")
+    p10 = sub.add_parser("pan10", help="Desarrollo en PAN-PC-10 (04_pan_pc10_desarrollo.md)")
     p10.add_argument("--prueba", type=int, default=0, help="N documentos; solo comprueba ejecución")
 
-    fin = sub.add_parser("pan10-final", help="Evaluación única en PAN-PC-11 (PAN10.md)")
+    fin = sub.add_parser(
+        "pan10-final", help="Evaluación única en PAN-PC-11 (04_pan_pc10_desarrollo.md)"
+    )
     fin.add_argument("--desde", required=True, help="run_id del desarrollo en PAN-PC-10")
     fin.add_argument("--prueba", type=int, default=0)
     fin.add_argument("--verificar", default="", help="run_id a reproducir")
 
     sub.add_parser("pan11-complemento", help="Corrección por oración y diagnóstico")
 
-    sub.add_parser("es-construir", help="Construye el conjunto en español (ES.md)")
+    sub.add_parser(
+        "es-construir", help="Construye el conjunto en español (02_corpus_tesis_espanol.md)"
+    )
 
-    es = sub.add_parser("es-evaluar", help="Evaluación única en español (ES.md)")
+    es = sub.add_parser(
+        "es-evaluar", help="Evaluación única en español (02_corpus_tesis_espanol.md)"
+    )
     es.add_argument("--prueba", type=int, default=0, help="N documentos de adaptación")
     es.add_argument("--verificar", default="", help="run_id a reproducir")
 
-    c2 = sub.add_parser("es-construir-v2", help="Documentos de PROPUESTA_ES.md")
+    c2 = sub.add_parser("es-construir-v2", help="Documentos de 03_metodo_evaluado_y_enmiendas.md")
     c2.add_argument("conjunto", choices=("desarrollo", "desarrollo_s43", "prueba_nueva"))
 
     d2 = sub.add_parser("es-desarrollar", help="Desarrollo de la propuesta en español")
     d2.add_argument("--prueba", type=int, default=0)
 
-    sub.add_parser("es-mejorar", help="Mejoras de la enmienda 1 de PROPUESTA_ES.md")
+    sub.add_parser(
+        "es-mejorar", help="Mejoras de la enmienda 1 de 03_metodo_evaluado_y_enmiendas.md"
+    )
 
     be = sub.add_parser("es-beto-vectores", help="Representaciones de BETO por bloque")
     be.add_argument("--conjunto", default="desarrollo")
@@ -84,7 +94,7 @@ def _argumentos() -> argparse.Namespace:
     an.add_argument("pdf", type=Path)
     an.add_argument("--desde", required=True, help="run_id de es-desarrollar")
 
-    sub.add_parser("comparar", help="Genera COMPARACION.md desde el registro")
+    sub.add_parser("comparar", help="Genera 09_comparacion_resultados.md desde el registro")
 
     re = sub.add_parser("registro", help="Muestra o completa experimentos/registro.csv")
     re.add_argument("--importar", action="store_true", help="Añade las corridas previas")

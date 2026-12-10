@@ -1,4 +1,4 @@
-"""Señales de la propuesta v2 (ver PROPUESTA_v2.md)."""
+"""Señales de la propuesta v2 (ver 07_pan26_propuesta_orden_palabras.md)."""
 
 import itertools
 

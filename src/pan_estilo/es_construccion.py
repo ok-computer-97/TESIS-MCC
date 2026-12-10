@@ -1,4 +1,5 @@
-"""Documentos en español con fragmentos de otras tesis insertados (reglas en ES.md)."""
+"""Documentos en español con fragmentos de otras tesis insertados (reglas en
+02_corpus_tesis_espanol.md)."""
 
 import csv
 import hashlib
@@ -56,7 +57,7 @@ def _huella_parrafo(p: str) -> str:
 
 
 def depurar(crudas: dict[str, list[str]]) -> tuple[dict[str, list[str]], Counter]:
-    """Enmienda 1 de ES.md sobre los párrafos ya extraídos de cada tesis."""
+    """Enmienda 1 de 02_corpus_tesis_espanol.md sobre los párrafos ya extraídos de cada tesis."""
     cuenta, sin_ingles, tesis_en_ingles = Counter(), {}, set()
     for clave, parrafos in crudas.items():
         validos = [q for q in map(filtrar_parrafo, parrafos) if q]

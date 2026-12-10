@@ -1,4 +1,4 @@
-"""Texto del cuerpo de una tesis en PDF, limpio y por párrafos (ES.md)."""
+"""Texto del cuerpo de una tesis en PDF, limpio y por párrafos (02_corpus_tesis_espanol.md)."""
 
 import re
 import unicodedata
@@ -178,7 +178,8 @@ def _letra_ajena(c: str) -> str:
 
 
 def filtrar_parrafo(p: str) -> str | None:
-    """Segundo filtro (ES.md, enmienda 1): viñetas, glifos privados y fórmulas mal codificadas."""
+    """Segundo filtro (02_corpus_tesis_espanol.md, enmienda 1): viñetas, glifos privados y fórmulas
+    mal codificadas."""
     # Co: glifos privados (viñetas de Symbol y Wingdings); Cc y Cf: controles
     p = "".join(" " if unicodedata.category(c) in ("Co", "Cc", "Cf") else c for c in p)
     p = " ".join(p.translate(_SIN_VINETAS).split())

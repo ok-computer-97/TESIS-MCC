@@ -1,6 +1,7 @@
 """Contraste complementario de la prueba final: propuesta frente a oberreuter_replica.
 
-Se calcula después de la prueba final y no forma parte del criterio registrado en PROPUESTA_ES.md.
+Se calcula después de la prueba final y no forma parte del criterio registrado en
+03_metodo_evaluado_y_enmiendas.md.
 Usa los conteos por documento ya guardados y el mismo bootstrap pareado de la ejecución (1 000
 réplicas, semilla 42). Como comprobación, reproduce primero los contrastes de contrastes.csv.
 

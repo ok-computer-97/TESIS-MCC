@@ -170,7 +170,7 @@ def ejecutar_supervisado(
     for nombre, t in tablas.items():
         t.to_csv(corrida.dir / f"{nombre}.csv", index=False)
     r = pd.DataFrame(filas)
-    texto = ["# Experimento supervisado PAN26", "Reglas en `SUPERVISADO.md`."]
+    texto = ["# Experimento supervisado PAN26", "Reglas en `08_pan26_supervisado.md`."]
     for particion in ETIQUETAS.values():
         t = r[r.particion == particion].pivot(index="metodo", columns="nivel", values="valor")
         texto += [f"## F1 macro: {particion}", _tabla_md(t.reset_index())]

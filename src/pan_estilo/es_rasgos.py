@@ -1,4 +1,4 @@
-"""Los rasgos de PAN-10 y PAN-11 calculados en español (ES.md).
+"""Los rasgos de PAN-10 y PAN-11 calculados en español (02_corpus_tesis_espanol.md).
 
 `activar` cambia, solo en el proceso que la llama, el modelo de spaCy y las listas que dependen
 del idioma. Los módulos en inglés no se modifican, así que sus corridas siguen reproduciéndose.

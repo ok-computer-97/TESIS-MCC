@@ -225,7 +225,7 @@ def ejecutar_v2(niveles: list[str], p: Parametros, destino: Path, prueba: int) -
     )
     texto = [
         "# Propuesta v2: resultados en reserva",
-        "Variante y umbral elegidos en ajuste. Ver `PROPUESTA_v2.md`.",
+        "Variante y umbral elegidos en ajuste. Ver `07_pan26_propuesta_orden_palabras.md`.",
         "## Resumen (v2_menos_sistema: diferencia de F1 macro e IC 95 %)",
         _tabla_md(resumen.assign(variante=resumen.variante.str.replace("|", " · "))),
         "## Ablación (qué aporta cada cambio)",

@@ -63,6 +63,7 @@ def archivos_de_codigo() -> list[Path]:
         "tests/*.py",
         "referencias/*",
         "*.md",
+        "docs/*.md",
         "pyproject.toml",
         "uv.lock",
         ".python-version",

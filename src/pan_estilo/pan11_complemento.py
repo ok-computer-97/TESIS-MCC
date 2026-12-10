@@ -1,4 +1,5 @@
-"""Complemento posterior a la corrida principal de PAN-PC-11 (ver PAN11.md, «Corrección»).
+"""Complemento posterior a la corrida principal de PAN-PC-11 (ver 05_pan_pc11_evaluacion.md,
+«Corrección»).
 
 1. Repite los dos métodos por oración uniendo las oraciones marcadas consecutivas.
 2. Diagnóstico (no selecciona nada): mejor plagdet de cada conjunto de señales sobre todo el

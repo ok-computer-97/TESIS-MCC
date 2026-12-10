@@ -1,4 +1,5 @@
-"""C6 de la enmienda 5 (PROPUESTA_ES.md): perfil del documento sin la ventana (leave-window-out).
+"""C6 de la enmienda 5 (03_metodo_evaluado_y_enmiendas.md): perfil del documento sin la ventana
+(leave-window-out).
 
 Repite `pan11_rasgos._ventanas` y `pan10_rasgos.rasgos_nuevos` para una ventana de 400 palabras,
 con una opción: `sin_ventana=True` compara cada ventana con el documento menos la propia ventana.

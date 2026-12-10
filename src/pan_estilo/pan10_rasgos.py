@@ -1,4 +1,5 @@
-"""Rasgos de PAN10.md por documento: los de PAN-11 más clases de trigramas, estilometría y
+"""Rasgos de 04_pan_pc10_desarrollo.md por documento: los de PAN-11 más clases de trigramas,
+estilometría y
 señal de palabras. Cada documento se procesa de forma independiente."""
 
 import re

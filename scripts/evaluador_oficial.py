@@ -1,4 +1,5 @@
-"""C1 de la enmienda 5 (PROPUESTA_ES.md): cotejo de plagdet con el evaluador oficial de PAN.
+"""C1 de la enmienda 5 (03_metodo_evaluado_y_enmiendas.md): cotejo de plagdet con el evaluador
+oficial de PAN.
 
 El script oficial (pan-webis-de/pan-code,
 sepln09/pan09-plagiarism-detection-performance-measures.py, commit c7d74d0, licencia MIT) se

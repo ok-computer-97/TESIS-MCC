@@ -1,4 +1,5 @@
-"""Selección de tesis (ES.md) y descarga secuencial de su PDF por la API pública de DSpace."""
+"""Selección de tesis (02_corpus_tesis_espanol.md) y descarga secuencial de su PDF por la API
+pública de DSpace."""
 
 import csv
 import gzip

@@ -1,4 +1,4 @@
-"""Desarrollo en PAN-PC-10 y evaluación única en PAN-PC-11 (reglas en PAN10.md)."""
+"""Desarrollo en PAN-PC-10 y evaluación única en PAN-PC-11 (reglas en 04_pan_pc10_desarrollo.md)."""
 
 import json
 import time
@@ -263,7 +263,7 @@ def _final_supervisado(dev: Desarrollo, nuevos: list[dict], c: dict, p: Parametr
 
 
 def _propuesta_pan10(desarrollo: list[dict], nuevos: list[dict], pesos, procesos: int):
-    """`propuesta` de PAN11.md con variante y umbral elegidos solo en PAN-PC-10."""
+    """`propuesta` de 05_pan_pc11_evaluacion.md con variante y umbral elegidos solo en PAN-PC-10."""
     casos = [d["casos"] for d in desarrollo]
     todos = np.arange(len(desarrollo))
     variantes = rejilla_no_supervisada()["propuesta"]
@@ -375,7 +375,8 @@ def evaluar_final(
     ]
     texto = [
         "# PAN-PC-11 ajustando solo en PAN-PC-10",
-        f"{len(nuevos)} documentos. Reglas en `PAN10.md`. Métrica de implementación propia.",
+        f"{len(nuevos)} documentos. Reglas en `04_pan_pc10_desarrollo.md`. Métrica de "
+        "implementación propia.",
         _tabla_md(r[columnas]),
         "## Cifras publicadas",
         _tabla_md(publicados),

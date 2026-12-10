@@ -1,4 +1,5 @@
-"""Rasgos por configuración, probabilidades por ventana, posprocesado y elección (PAN10.md)."""
+"""Rasgos por configuración, probabilidades por ventana, posprocesado y elección
+(04_pan_pc10_desarrollo.md)."""
 
 import itertools
 

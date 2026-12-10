@@ -1,4 +1,5 @@
-"""Experimento PAN-PC-11 (reglas y enmienda en PAN11.md): validación cruzada por autor."""
+"""Experimento PAN-PC-11 (reglas y enmienda en 05_pan_pc11_evaluacion.md): validación cruzada por
+autor."""
 
 import time
 from multiprocessing import get_context
@@ -294,7 +295,8 @@ def _reporte(destino: Path, r: pd.DataFrame, contrastes: pd.DataFrame, docs: lis
     texto = [
         "# PAN-PC-11: detección intrínseca",
         f"{len(docs)} documentos, {sum(len(d['casos']) for d in docs)} casos. Reglas y enmienda "
-        "en `PAN11.md`. La métrica es una implementación propia de las definiciones publicadas "
+        "en `05_pan_pc11_evaluacion.md`. La métrica es una implementación propia de las "
+        "definiciones publicadas "
         "(no es el script oficial).",
         "## Resultados de este proyecto (valor = plagdet)",
         "`notas` = variante elegida con más frecuencia entre los pliegues.",

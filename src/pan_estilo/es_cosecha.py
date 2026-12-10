@@ -1,4 +1,5 @@
-"""Recolecta metadatos (OAI-PMH, oai_dc) de los repositorios de ES.md. No descarga documentos.
+"""Recolecta metadatos (OAI-PMH, oai_dc) de los repositorios de 02_corpus_tesis_espanol.md. No
+descarga documentos.
 
     uv run python -m pan_estilo.es_cosecha
 Los metadatos incluyen nombres de autores: quedan en data/, fuera de git.

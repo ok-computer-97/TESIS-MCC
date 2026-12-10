@@ -1,4 +1,5 @@
-"""C8 de la enmienda 5 (PROPUESTA_ES.md): manifiestos, predicciones por documento y huellas.
+"""C8 de la enmienda 5 (03_metodo_evaluado_y_enmiendas.md): manifiestos, predicciones por documento
+y huellas.
 
 Todo se escribe en data/entrega/ (fuera de git); una copia de los dos manifiestos se versiona
 en manifiestos/. Sin nombres de personas ni texto de las tesis; los manifiestos

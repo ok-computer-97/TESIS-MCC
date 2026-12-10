@@ -2,7 +2,7 @@
 
 Generado con `uv run pan-estilo comparar`; no editar a mano. Cada tabla usa un único corpus y partición: **no compares cifras entre tablas**.
 
-PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `PAN11.md`, `PAN10.md` y `referencias/`. Conjunto en español: `ES.md`.
+PAN26 se mide con F1 macro (azar = 0.50). PAN-PC-11 se mide con plagdet (marcar todo = 0.112). Cifras publicadas por otros: `05_pan_pc11_evaluacion.md`, `04_pan_pc10_desarrollo.md` y `referencias/`. Conjunto en español: `02_corpus_tesis_espanol.md`.
 
 ## es-tesis · español desarrollo (CV 5 grupos, mismo_tema)
 

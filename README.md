@@ -50,9 +50,9 @@ uv run pan-estilo es-analizar documento.pdf --desde 20261129-113106-es-propuesta
 
 ## 🇪🇸 Flujo principal: tesis en español
 
-Las reglas se escribieron antes de cada cálculo y están en [PROPUESTA_ES.md](PROPUESTA_ES.md)
-(método evaluado y sus enmiendas) y en [ES.md](ES.md) (selección, limpieza y construcción del
-conjunto). Los cambios posteriores se agregan como enmiendas fechadas; no se reescribe lo anterior.
+Las reglas se escribieron antes de cada cálculo y están en [`docs/03_metodo_evaluado_y_enmiendas.md`](docs/03_metodo_evaluado_y_enmiendas.md)
+(método evaluado y sus enmiendas) y en [`docs/02_corpus_tesis_espanol.md`](docs/02_corpus_tesis_espanol.md)
+(selección, limpieza y construcción del conjunto). Los cambios posteriores se agregan como enmiendas fechadas; no se reescribe lo anterior.
 
 | Paso | Comando | Resultado |
 |---|---|---|
@@ -69,7 +69,8 @@ La prueba final se ejecuta **una sola vez**: el comando se niega a repetirla sal
 
 ### Análisis complementarios (exploratorios)
 
-Definidos en la enmienda 5 de [PROPUESTA_ES.md](PROPUESTA_ES.md) antes de calcularse. No cambian
+Definidos en la enmienda 5 de
+[`docs/03_metodo_evaluado_y_enmiendas.md`](docs/03_metodo_evaluado_y_enmiendas.md) antes de calcularse. No cambian
 el método ni la prueba final.
 
 ```bash
@@ -149,7 +150,7 @@ Todos los resultados se acumulan en `experimentos/registro.csv`:
 
 ```bash
 uv run pan-estilo registro                  # ver el registro
-uv run pan-estilo comparar                  # regenera COMPARACION.md
+uv run pan-estilo comparar                  # regenera docs/09_comparacion_resultados.md
 ```
 
 ## 📂 Estructura del proyecto
@@ -172,6 +173,7 @@ src/pan_estilo/
 ├── rasgos_sin_ventana.py   perfil del documento sin la ventana (enmienda 5)
 ├── pan10_*.py, pan11_*.py  PAN-PC-10 y PAN-PC-11
 └── (resto)                 PAN 2026: datos, métodos, decisión, evaluación y reportes
+docs/                       reglas de cada etapa y resultados
 scripts/                    análisis puntuales, entrega y reproducción limpia
 tests/                      pruebas
 manifiestos/                manifiestos de tesis y documentos
@@ -182,21 +184,30 @@ data/, outputs/             generados (no se versionan)
 
 ## 📚 Documentos de reglas y resultados
 
-| Documento | Contenido |
-|---|---|
-| [PREGUNTA.md](PREGUNTA.md) | Pregunta de investigación e hipótesis |
-| [PROPUESTA_ES.md](PROPUESTA_ES.md) | Método evaluado en español, enmiendas y resultados |
-| [ES.md](ES.md) | Conjunto en español: fuentes, selección, limpieza y construcción |
-| [PAN10.md](PAN10.md), [PAN11.md](PAN11.md) | Desarrollo en PAN-PC-10 y evaluación en PAN-PC-11 |
-| [PROPUESTA.md](PROPUESTA.md), [PROPUESTA_v2.md](PROPUESTA_v2.md), [SUPERVISADO.md](SUPERVISADO.md) | Etapas anteriores en PAN 2026 |
-| [COMPARACION.md](COMPARACION.md) | Todos los resultados registrados |
+La carpeta [`docs/`](docs/) reúne las reglas de cada etapa, escritas antes de ejecutarla, y sus
+resultados. Los cambios posteriores se agregan al final como enmiendas fechadas.
+
+| Documento | Contenido | Nombre anterior |
+|---|---|---|
+| [01_pregunta_e_hipotesis.md](docs/01_pregunta_e_hipotesis.md) | Pregunta de investigación e hipótesis | `PREGUNTA.md` |
+| [02_corpus_tesis_espanol.md](docs/02_corpus_tesis_espanol.md) | Conjunto en español: fuentes, selección, limpieza, construcción y primera evaluación | `ES.md` |
+| [03_metodo_evaluado_y_enmiendas.md](docs/03_metodo_evaluado_y_enmiendas.md) | Método evaluado, sus enmiendas, la prueba final y los controles | `PROPUESTA_ES.md` |
+| [04_pan_pc10_desarrollo.md](docs/04_pan_pc10_desarrollo.md) | Desarrollo en PAN-PC-10 y evaluación única en PAN-PC-11 | `PAN10.md` |
+| [05_pan_pc11_evaluacion.md](docs/05_pan_pc11_evaluacion.md) | Experimento en PAN-PC-11: réplicas y métodos de referencia | `PAN11.md` |
+| [06_pan26_propuesta_ventanas.md](docs/06_pan26_propuesta_ventanas.md) | PAN 2026: ventanas multi-vista y agrupamiento | `PROPUESTA.md` |
+| [07_pan26_propuesta_orden_palabras.md](docs/07_pan26_propuesta_orden_palabras.md) | PAN 2026: señales de orden de palabras | `PROPUESTA_v2.md` |
+| [08_pan26_supervisado.md](docs/08_pan26_supervisado.md) | PAN 2026: métodos supervisados | `SUPERVISADO.md` |
+| [09_comparacion_resultados.md](docs/09_comparacion_resultados.md) | Todos los resultados registrados (se genera con `pan-estilo comparar`) | `COMPARACION.md` |
+
+El nombre anterior es el que aparece en el historial de git, en las copias de código de cada
+corrida (`experimentos/*/codigo.tar.gz`) y dentro de los propios documentos.
 
 ## 🧩 Corpus públicos de PAN
 
 <details>
 <summary><b>PAN-PC-11 (detección intrínseca de plagio)</b></summary>
 
-Reglas y resultados en [PAN11.md](PAN11.md). Descargar los dos volúmenes de
+Reglas y resultados en [`docs/05_pan_pc11_evaluacion.md`](docs/05_pan_pc11_evaluacion.md). Descargar los dos volúmenes de
 [Zenodo 3250095](https://zenodo.org/records/3250095) (≈ 1.7 GB, CC-BY-4.0) en
 `data/raw/pan-pc-11/rar/` y extraer la parte intrínseca (está completa en el primer volumen):
 
@@ -214,7 +225,7 @@ md5: part1 `b2930f859497dd48ba5bb606d3f4a4f3`, part2 `b23d86c17a47d2bfbdc4c314ea
 <details>
 <summary><b>PAN-PC-10 (desarrollo)</b></summary>
 
-Reglas en [PAN10.md](PAN10.md). Descargar los dos volúmenes de
+Reglas en [`docs/04_pan_pc10_desarrollo.md`](docs/04_pan_pc10_desarrollo.md). Descargar los dos volúmenes de
 [Zenodo 3250123](https://zenodo.org/records/3250123) (≈ 1.8 GB) en `data/raw/pan-pc-10/rar/`
 (md5: part1 `66e4f2801f097da2c1537453d6edf4ee`, part2 `629861d970aeda647ff7b7c4c1cc70f4`). Hay que
 extraer **de los dos**, porque algunos textos quedan en un volumen distinto al de su XML:
@@ -244,8 +255,8 @@ explícito; ningún resultado copia el texto de las oraciones.
 ```bash
 uv run pan-estilo descargar     # ≈ 215 MB, verifica el md5
 uv run pan-estilo evaluar       # experimento completo -> outputs/
-uv run pan-estilo propuesta     # PROPUESTA.md
-uv run pan-estilo supervisado   # SUPERVISADO.md
+uv run pan-estilo propuesta     # docs/06_pan26_propuesta_ventanas.md
+uv run pan-estilo supervisado   # docs/08_pan26_supervisado.md
 uv run pan-estilo predecir -i <entrada> -o <salida> --modelo outputs/modelos/hard.joblib
 ```
 

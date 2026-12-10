@@ -1,6 +1,7 @@
 """Propuesta: fronteras de estilo por ventanas, multi-vista y calibradas por documento.
 
-Ver PROPUESTA.md. Todo es no supervisado por documento; las etiquetas solo se usan (en la
+Ver 06_pan26_propuesta_ventanas.md. Todo es no supervisado por documento; las etiquetas solo se
+usan (en la
 partición de ajuste) para elegir el umbral y la variante.
 """
 

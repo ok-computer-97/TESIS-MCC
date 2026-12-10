@@ -1,4 +1,5 @@
-"""Controles de la enmienda 5 de PROPUESTA_ES.md (C2, C3, C4, C5 y C6), todos exploratorios.
+"""Controles de la enmienda 5 de 03_metodo_evaluado_y_enmiendas.md (C2, C3, C4, C5 y C6), todos
+exploratorios.
 
 Reutiliza los rasgos ya calculados y el procedimiento de `es_propuesta.evaluar_cv`, con tres
 puntos abiertos: qué columnas entran, cómo se pesan las ventanas y qué posprocesados se prueban.
@@ -263,7 +264,7 @@ def _corrida(nombre: str, p: Parametros, extra: dict | None = None) -> Corrida:
 def _guardar(corrida: Corrida, tablas: dict, titulo: str, notas: list[str]) -> Path:
     texto = [
         f"# {titulo}",
-        "Enmienda 5 de `PROPUESTA_ES.md`. **Análisis exploratorio**, "
+        "Enmienda 5 de `03_metodo_evaluado_y_enmiendas.md`. **Análisis exploratorio**, "
         "posterior a la prueba final; no cambia el veredicto registrado.",
         *notas,
     ]

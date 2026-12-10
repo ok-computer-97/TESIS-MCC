@@ -1,4 +1,5 @@
-"""Selección en ajuste y evaluación en validación de la propuesta (ver PROPUESTA.md)."""
+"""Selección en ajuste y evaluación en validación de la propuesta (ver
+06_pan26_propuesta_ventanas.md)."""
 
 import json
 from datetime import datetime
@@ -183,7 +184,8 @@ def ejecutar_propuesta(niveles: list[str], p: Parametros, destino: Path) -> None
     columnas_autores = [c for c in resumen.columns if c.endswith("_autores")]
     texto = [
         "# Resultados de la propuesta (validación)",
-        "Variante, regla y umbral elegidos **solo en ajuste**. Ver `PROPUESTA.md`.",
+        "Variante, regla y umbral elegidos **solo en ajuste**. Ver "
+        "`06_pan26_propuesta_ventanas.md`.",
         "## Resumen",
         _tabla_md(
             resumen[["nivel", "sistema", "variante", "regla", "f1_macro", "ic95"]].replace(

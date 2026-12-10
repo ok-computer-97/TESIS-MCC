@@ -1,4 +1,5 @@
-"""Evaluación única en el conjunto en español (reglas en ES.md y sus enmiendas)."""
+"""Evaluación única en el conjunto en español (reglas en 02_corpus_tesis_espanol.md y sus
+enmiendas)."""
 
 import hashlib
 import json
@@ -386,7 +387,8 @@ def evaluar_es(
     veredicto = "SÍ" if all(f["sobre_0"] for f in principal) else "NO"
     texto = [
         "# Evaluación en español (tesis peruanas con fragmentos insertados)",
-        "Reglas en `ES.md`. Mide inconsistencias de estilo artificiales, no plagio real. "
+        "Reglas en `02_corpus_tesis_espanol.md`. Mide inconsistencias de estilo artificiales, no "
+        "plagio real. "
         "Métrica de implementación propia.",
         f"**Criterio principal** ({PRINCIPAL}, mismo_tema): generaliza = **{veredicto}**.",
     ]

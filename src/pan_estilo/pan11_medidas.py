@@ -3,7 +3,7 @@
 Implementación propia de las definiciones publicadas (Potthast et al., 2011, sección 1.2;
 Potthast et al., 2010, «An Evaluation Framework for Plagiarism Detection»), restringida al
 caso intrínseco (sin documento fuente). No es el script oficial, pero coincide con él
-(cotejo en `scripts/evaluador_oficial.py`, enmienda 5 de PROPUESTA_ES.md).
+(cotejo en `scripts/evaluador_oficial.py`, enmienda 5 de 03_metodo_evaluado_y_enmiendas.md).
 
 Un caso o una detección es un tramo (inicio, fin) en caracteres, con `fin` excluido.
 `casos` y `detecciones` son listas paralelas: un elemento por documento.

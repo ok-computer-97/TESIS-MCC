@@ -1,4 +1,4 @@
-"""BETO sin ajustar como rasgo añadido (enmienda 4 de PROPUESTA_ES.md).
+"""BETO sin ajustar como rasgo añadido (enmienda 4 de 03_metodo_evaluado_y_enmiendas.md).
 
 El cálculo de las representaciones (`incrustar_conjunto`) y la evaluación (`mejorar_beto`) se
 ejecutan en procesos distintos: torch solo se importa en el primero.
@@ -228,7 +228,8 @@ def mejorar_beto(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
     pd.DataFrame(pasos).to_csv(corrida.dir / "pasos.csv", index=False)
     texto = [
         "# BETO sin ajustar (desarrollo)",
-        "Reglas en la enmienda 4 de `PROPUESTA_ES.md`. Cifras de desarrollo, no de prueba.",
+        "Reglas en la enmienda 4 de `03_metodo_evaluado_y_enmiendas.md`. Cifras de desarrollo, no "
+        "de prueba.",
         _tabla_md(pd.DataFrame(pasos).fillna("")),
     ]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")

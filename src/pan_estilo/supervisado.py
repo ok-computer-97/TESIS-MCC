@@ -1,4 +1,4 @@
-"""Rasgos y modelos supervisados sobre PAN26 (ver SUPERVISADO.md)."""
+"""Rasgos y modelos supervisados sobre PAN26 (ver 08_pan26_supervisado.md)."""
 
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier

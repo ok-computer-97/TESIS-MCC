@@ -1,4 +1,4 @@
-"""Contraste de H2 y H3 de PREGUNTA.md.
+"""Contraste de H2 y H3 de 01_pregunta_e_hipotesis.md.
 
 Usa las variantes y umbrales que ya se fijaron en ajuste (todas_las_variantes.csv) y solo
 recalcula sus predicciones en validación para obtener la diferencia pareada por documento.
