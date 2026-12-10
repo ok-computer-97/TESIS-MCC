@@ -100,7 +100,7 @@ Otros scripts que alimentan cuadros y figuras de la tesis:
 tesis, y no usa ninguna caché:
 
 ```bash
-sh scripts/reproducir_limpio.sh implementacion_python_t01.bundle DATOS_ES MODELOS DESTINO_VACIO
+sh scripts/reproducir_limpio.sh implementacion_python.bundle DATOS_ES MODELOS DESTINO_VACIO
 ```
 
 1. Clona el bundle e instala el entorno exacto de `uv.lock`.
@@ -187,20 +187,17 @@ data/, outputs/             generados (no se versionan)
 La carpeta [`docs/`](docs/) reúne las reglas de cada etapa, escritas antes de ejecutarla, y sus
 resultados. Los cambios posteriores se agregan al final como enmiendas fechadas.
 
-| Documento | Contenido | Nombre anterior |
-|---|---|---|
-| [01_pregunta_e_hipotesis.md](docs/01_pregunta_e_hipotesis.md) | Pregunta de investigación e hipótesis | `PREGUNTA.md` |
-| [02_corpus_tesis_espanol.md](docs/02_corpus_tesis_espanol.md) | Conjunto en español: fuentes, selección, limpieza, construcción y primera evaluación | `ES.md` |
-| [03_metodo_evaluado_y_enmiendas.md](docs/03_metodo_evaluado_y_enmiendas.md) | Método evaluado, sus enmiendas, la prueba final y los controles | `PROPUESTA_ES.md` |
-| [04_pan_pc10_desarrollo.md](docs/04_pan_pc10_desarrollo.md) | Desarrollo en PAN-PC-10 y evaluación única en PAN-PC-11 | `PAN10.md` |
-| [05_pan_pc11_evaluacion.md](docs/05_pan_pc11_evaluacion.md) | Experimento en PAN-PC-11: réplicas y métodos de referencia | `PAN11.md` |
-| [06_pan26_propuesta_ventanas.md](docs/06_pan26_propuesta_ventanas.md) | PAN 2026: ventanas multi-vista y agrupamiento | `PROPUESTA.md` |
-| [07_pan26_propuesta_orden_palabras.md](docs/07_pan26_propuesta_orden_palabras.md) | PAN 2026: señales de orden de palabras | `PROPUESTA_v2.md` |
-| [08_pan26_supervisado.md](docs/08_pan26_supervisado.md) | PAN 2026: métodos supervisados | `SUPERVISADO.md` |
-| [09_comparacion_resultados.md](docs/09_comparacion_resultados.md) | Todos los resultados registrados (se genera con `pan-estilo comparar`) | `COMPARACION.md` |
-
-El nombre anterior es el que aparece en el historial de git, en las copias de código de cada
-corrida (`experimentos/*/codigo.tar.gz`) y dentro de los propios documentos.
+| Documento | Contenido |
+|---|---|
+| [01_pregunta_e_hipotesis.md](docs/01_pregunta_e_hipotesis.md) | Pregunta de investigación e hipótesis |
+| [02_corpus_tesis_espanol.md](docs/02_corpus_tesis_espanol.md) | Conjunto en español: fuentes, selección, limpieza, construcción y primera evaluación |
+| [03_metodo_evaluado_y_enmiendas.md](docs/03_metodo_evaluado_y_enmiendas.md) | Método evaluado, sus enmiendas, la prueba final y los controles |
+| [04_pan_pc10_desarrollo.md](docs/04_pan_pc10_desarrollo.md) | Desarrollo en PAN-PC-10 y evaluación única en PAN-PC-11 |
+| [05_pan_pc11_evaluacion.md](docs/05_pan_pc11_evaluacion.md) | Experimento en PAN-PC-11: réplicas y métodos de referencia |
+| [06_pan26_propuesta_ventanas.md](docs/06_pan26_propuesta_ventanas.md) | PAN 2026: ventanas multi-vista y agrupamiento |
+| [07_pan26_propuesta_orden_palabras.md](docs/07_pan26_propuesta_orden_palabras.md) | PAN 2026: señales de orden de palabras |
+| [08_pan26_supervisado.md](docs/08_pan26_supervisado.md) | PAN 2026: métodos supervisados |
+| [09_comparacion_resultados.md](docs/09_comparacion_resultados.md) | Todos los resultados registrados (se genera con `pan-estilo comparar`) |
 
 ## 🧩 Corpus públicos de PAN
 

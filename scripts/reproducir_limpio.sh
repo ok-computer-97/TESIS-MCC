@@ -2,7 +2,7 @@
 # C8 de la enmienda 5 (03_metodo_evaluado_y_enmiendas.md): reproducción desde un clon limpio del bundle.
 #
 # Uso: scripts/reproducir_limpio.sh BUNDLE DATOS_ES MODELOS DESTINO
-#   BUNDLE    implementacion_python_t01.bundle
+#   BUNDLE    implementacion_python.bundle
 #   DATOS_ES  carpeta con texto/, descargas.csv y descargas_v1.csv (texto limpio de las tesis;
 #             no se redistribuye, se entrega con acceso controlado)
 #   MODELOS   carpeta con los modelos de las referencias entregados (estilo_palabras congelado y
