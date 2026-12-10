@@ -86,8 +86,16 @@ def probabilidades_cv(docs, pesos, pliegue, base, grupos, semilla) -> list[np.nd
 def resumen_documento(p: np.ndarray) -> list[float]:
     if len(p) == 0:
         return [0.0] * 8
-    return [p.max(), np.quantile(p, 0.95), np.quantile(p, 0.75), p.mean(), p.std(),
-            (p > 0.3).mean(), (p > 0.5).mean(), np.log1p(len(p))]  # fmt: skip
+    return [
+        p.max(),
+        np.quantile(p, 0.95),
+        np.quantile(p, 0.75),
+        p.mean(),
+        p.std(),
+        (p > 0.3).mean(),
+        (p > 0.5).mean(),
+        np.log1p(len(p)),
+    ]
 
 
 def entrenar_compuerta(probs, docs, pesos):

@@ -1,3 +1,5 @@
+"""Pruebas de los rasgos calculados en español sin alterar los de inglés."""
+
 from multiprocessing import get_context
 
 from pan_estilo import pan11_rasgos

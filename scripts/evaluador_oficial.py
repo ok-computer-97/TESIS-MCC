@@ -1,8 +1,9 @@
 """C1 de la enmienda 5 (PROPUESTA_ES.md): cotejo de plagdet con el evaluador oficial de PAN.
 
-El script oficial (pan-webis-de/pan-code, sepln09/pan09-plagiarism-detection-performance-measures.py,
-commit c7d74d0, licencia MIT) se adaptó a Python 3 solo en la sintaxis de `print` y de `except`
-(diferencia en data/raw/pan_oficial/adaptacion_py3.diff); sus pruebas unitarias pasan. Se ejecuta
+El script oficial (pan-webis-de/pan-code,
+sepln09/pan09-plagiarism-detection-performance-measures.py, commit c7d74d0, licencia MIT) se
+adaptó a Python 3 solo en la sintaxis de `print` y de `except` (diferencia en
+data/raw/pan_oficial/adaptacion_py3.diff); sus pruebas unitarias pasan. Se ejecuta
 como programa aparte, con las mismas anotaciones y detecciones que la implementación propia.
 
     uv run python scripts/evaluador_oficial.py
@@ -40,8 +41,10 @@ def escribir_detecciones(carpeta: Path, dets: dict[str, list[tuple[int, int]]]) 
     """Un XML por documento con detecciones, en el formato de PAN."""
     carpeta.mkdir(parents=True)
     for doc, tramos in dets.items():
-        lineas = ['<?xml version="1.0" encoding="UTF-8"?>',
-                  f"<document reference={quoteattr(doc + '.txt')}>"]  # fmt: skip
+        lineas = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            f"<document reference={quoteattr(doc + '.txt')}>",
+        ]
         lineas += [
             f'<feature name="detected-plagiarism" this_offset="{a}" this_length="{b - a}"/>'
             for a, b in tramos
@@ -54,7 +57,9 @@ def oficial(casos: Path, detecciones: Path, micro: bool = False) -> dict[str, fl
     salida = subprocess.run(
         orden + (["--micro"] if micro else []), capture_output=True, text=True, check=True
     ).stdout
-    valores = dict(re.findall(r"^(Plagdet Score|Recall|Precision|Granularity) (\S+)$", salida, re.M))
+    valores = dict(
+        re.findall(r"^(Plagdet Score|Recall|Precision|Granularity) (\S+)$", salida, re.M)
+    )
     nombres = dict(zip(("Plagdet Score", "Recall", "Precision", "Granularity"), MEDIDAS))
     return {nombres[k]: float(v) for k, v in valores.items()}
 
@@ -65,8 +70,12 @@ def casos_oficiales(carpeta: Path) -> int:
         "import sys; sys.path.insert(0, sys.argv[1]); import pan09_py3 as m; "
         "print(len(m.extract_annotations_from_files(sys.argv[2], 'plagiarism')))"
     )
-    r = subprocess.run([sys.executable, "-I", "-c", codigo, str(OFICIAL.parent), str(carpeta)],
-                       capture_output=True, text=True, check=True)  # fmt: skip
+    r = subprocess.run(
+        [sys.executable, "-I", "-c", codigo, str(OFICIAL.parent), str(carpeta)],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     return int(r.stdout.strip())
 
 
@@ -83,18 +92,30 @@ def cotejar(nombre, carpeta_casos, docs, dets_por_sistema, tmp, filas) -> None:
         propio = evaluar(casos, lista)
         of = oficial(carpeta_casos, destino)
         micro = oficial(carpeta_casos, destino, micro=True)
-        fila = {"conjunto": nombre, "sistema": sistema, "documentos": len(docs),
-                "casos_propios": n_propio, "casos_oficial": n_oficial,
-                "detecciones": sum(len(x) for x in lista),
-                "detecciones_duplicadas": sum(len(x) - len(set(x)) for x in lista),
-                "segundos_oficial": round(time.time() - inicio, 1)}  # fmt: skip
+        fila = {
+            "conjunto": nombre,
+            "sistema": sistema,
+            "documentos": len(docs),
+            "casos_propios": n_propio,
+            "casos_oficial": n_oficial,
+            "detecciones": sum(len(x) for x in lista),
+            "detecciones_duplicadas": sum(len(x) - len(set(x)) for x in lista),
+            "segundos_oficial": round(time.time() - inicio, 1),
+        }
         for m in MEDIDAS:
-            fila |= {f"{m}_propio": propio[m], f"{m}_oficial": of[m],
-                     f"{m}_dif": propio[m] - of[m], f"{m}_oficial_micro": micro[m]}  # fmt: skip
+            fila |= {
+                f"{m}_propio": propio[m],
+                f"{m}_oficial": of[m],
+                f"{m}_dif": propio[m] - of[m],
+                f"{m}_oficial_micro": micro[m],
+            }
         fila["dentro_tolerancia"] = all(abs(fila[f"{m}_dif"]) <= TOLERANCIA for m in MEDIDAS)
         filas.append(fila)
-        print(f"  {sistema}: plagdet propio {propio['plagdet']:.6f} oficial {of['plagdet']:.6f}"
-              f" ({fila['segundos_oficial']} s)", flush=True)  # fmt: skip
+        print(
+            f"  {sistema}: plagdet propio {propio['plagdet']:.6f} oficial {of['plagdet']:.6f}"
+            f" ({fila['segundos_oficial']} s)",
+            flush=True,
+        )
 
 
 def agrupar(tabla: pd.DataFrame, filtro=None) -> dict[str, dict[str, list]]:
@@ -132,16 +153,22 @@ def casos_limite(tmp: Path, solo: str = "") -> tuple[Path, list, dict]:
     carpeta.mkdir(parents=True)
     for doc, tramos in casos.items():
         lineas = ['<?xml version="1.0" encoding="UTF-8"?>', f'<document reference="{doc}.txt">']
-        lineas += [f'<feature name="plagiarism" this_offset="{a}" this_length="{b - a}"/>'
-                   for a, b in tramos]  # fmt: skip
+        lineas += [
+            f'<feature name="plagiarism" this_offset="{a}" this_length="{b - a}"/>'
+            for a, b in tramos
+        ]
         (carpeta / f"{doc}.xml").write_text("\n".join([*lineas, "</document>"]) + "\n", "utf-8")
     docs = [leer_documento(r) for r in sorted(carpeta.glob("*.xml"))]
     return carpeta, docs, {k: v for k, v in dets.items() if v}
 
 
 def main() -> None:
-    corrida = Corrida("cotejo-evaluador-oficial", "ambos", "pan-pc-11+es-tesis",
-                      {"oficial": str(OFICIAL.relative_to(RAIZ)), "tolerancia": TOLERANCIA})  # fmt: skip
+    corrida = Corrida(
+        "cotejo-evaluador-oficial",
+        "ambos",
+        "pan-pc-11+es-tesis",
+        {"oficial": str(OFICIAL.relative_to(RAIZ)), "tolerancia": TOLERANCIA},
+    )
     filas: list = []
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
@@ -160,8 +187,14 @@ def main() -> None:
         for variante in ("mismo_tema", "otro_tema"):
             carpeta = ES_CORPUS / variante
             docs = [leer_documento(r) for r in sorted(carpeta.glob("*.xml"))]
-            cotejar(f"es-{variante}", carpeta, docs, agrupar(tabla, tabla.variante == variante),
-                    tmp, filas)  # fmt: skip
+            cotejar(
+                f"es-{variante}",
+                carpeta,
+                docs,
+                agrupar(tabla, tabla.variante == variante),
+                tmp,
+                filas,
+            )
 
     t = pd.DataFrame(filas)
     t.to_csv(corrida.dir / "cotejo.csv", index=False)
@@ -170,10 +203,14 @@ def main() -> None:
     for nombre, ruta in (("pan-pc-11", PAN11_CORRIDA), ("es", ES_CORRIDA)):
         r = pd.read_csv(ruta / "resultados.csv")
         registrados.append(r.assign(conjunto_original=nombre))
-    corrida.guardar_json("resumen.json", {
-        "filas": len(t), "dentro_tolerancia": int(t.dentro_tolerancia.sum()),
-        "max_dif_abs": {m: float(np.abs(t[f"{m}_dif"]).max()) for m in MEDIDAS},
-    })  # fmt: skip
+    corrida.guardar_json(
+        "resumen.json",
+        {
+            "filas": len(t),
+            "dentro_tolerancia": int(t.dentro_tolerancia.sum()),
+            "max_dif_abs": {m: float(np.abs(t[f"{m}_dif"]).max()) for m in MEDIDAS},
+        },
+    )
     pd.concat(registrados).to_csv(corrida.dir / "resultados_registrados.csv", index=False)
     print(json.dumps(json.loads((corrida.dir / "resumen.json").read_text()), indent=1))
     print(corrida.dir)

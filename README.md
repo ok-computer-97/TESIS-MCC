@@ -1,146 +1,220 @@
-# Detección intrínseca de cambios de estilo (PAN@CLEF 2026)
+# 🔎 Detección intrínseca de fragmentos de estilo distinto en tesis en español
 
-Dado un documento, decide **para cada par de oraciones consecutivas** si cambia el autor.
-Usa el dataset [PAN26 Multi-Author Writing Style Analysis](https://zenodo.org/records/19068843)
-(CC-BY-4.0, en inglés, ficción de fans) en sus tres niveles: `easy`, `medium` y `hard`.
+Código, reglas y resultados de los experimentos de la tesis. El método evaluado recorre una tesis
+por ventanas, estima qué tan probable es que cada ventana no provenga del mismo autor que el resto
+del documento y señala los tramos que conviene revisar. **No prueba plagio:** marca fragmentos para
+revisión humana.
 
-> ⚠️ El corpus puede contener **material explícito**. Por eso ningún output copia el texto de las
-> oraciones.
+El proyecto también contiene la reproducción del método original en corpus públicos de PAN
+(PAN-PC-10, PAN-PC-11 y PAN 2026), que se usaron como punto de partida.
 
-## Uso
+## 📑 Contenido
 
-Requiere [uv](https://docs.astral.sh/uv/). Todo se ejecuta desde esta carpeta.
+- [⚡ Inicio rápido](#-inicio-rápido)
+- [🇪🇸 Flujo principal: tesis en español](#-flujo-principal-tesis-en-español)
+- [🔁 Reproducción desde un clon limpio](#-reproducción-desde-un-clon-limpio)
+- [📦 Manifiestos y artefactos de entrega](#-manifiestos-y-artefactos-de-entrega)
+- [🧪 Pruebas y calidad del código](#-pruebas-y-calidad-del-código)
+- [📊 Seguimiento de experimentos](#-seguimiento-de-experimentos)
+- [📂 Estructura del proyecto](#-estructura-del-proyecto)
+- [📚 Documentos de reglas y resultados](#-documentos-de-reglas-y-resultados)
+- [🧩 Corpus públicos de PAN](#-corpus-públicos-de-pan)
+- [⚖️ Datos y licencias](#️-datos-y-licencias)
+
+## 📋 Requisitos
+
+- [uv](https://docs.astral.sh/uv/) (instala Python 3.12 y las versiones exactas de `uv.lock`).
+- Probado en macOS (Apple M3 Pro, 18 GB de memoria); todo corre en CPU.
+- Para el flujo en español: el texto limpio de las tesis (ver [⚖️ Datos y licencias](#️-datos-y-licencias)).
+
+## ⚡ Inicio rápido
+
+Todos los comandos se ejecutan desde la raíz del proyecto.
 
 ```bash
-uv sync                      # crea .venv con Python 3.12 y las versiones de uv.lock
-uv run pan-estilo descargar  # ~215 MB, verifica el md5
-uv run pytest                # pruebas (incluye reproducir las líneas base oficiales)
-uv run pan-estilo evaluar    # experimento completo -> outputs/
+uv sync          # crea .venv con Python 3.12 y las dependencias fijadas
+uv run pytest    # 73 pruebas; 3 se omiten si faltan los datos locales
 ```
 
-Corrida rápida de comprobación:
+Analizar una tesis en PDF con los modelos entregados:
 
 ```bash
-uv run pan-estilo evaluar --docs-entrenamiento 100 --docs-ajuste 100 \
-    --docs-validacion 100 --bootstrap 100 --salida data/prueba
+uv run pan-estilo es-analizar documento.pdf --desde 20261129-113106-es-propuesta-desarrollo
 ```
 
-Predicción sobre un directorio nuevo (formato oficial `problem-X.txt`):
+> [!NOTE]
+> Los modelos (`.joblib`) no están en git. Los del método evaluado van en
+> `experimentos/20261129-113106-es-propuesta-desarrollo/` y se toman de la carpeta `modelos/`
+> de la entrega. Son archivos *pickle*:
+> cargar solo los propios.
 
-```bash
-uv run pan-estilo predecir -i <entrada> -o <salida> --modelo outputs/modelos/hard.joblib
-```
+## 🇪🇸 Flujo principal: tesis en español
 
-## Diseño experimental
+Las reglas se escribieron antes de cada cálculo y están en [PROPUESTA_ES.md](PROPUESTA_ES.md)
+(método evaluado y sus enmiendas) y en [ES.md](ES.md) (selección, limpieza y construcción del
+conjunto). Los cambios posteriores se agregan como enmiendas fechadas; no se reescribe lo anterior.
 
-| Etapa | Datos | Para qué |
+| Paso | Comando | Resultado |
 |---|---|---|
-| Entrenamiento | 3 000 documentos de `train` por nivel | Solo el método supervisado |
-| Ajuste | 2 000 documentos de `train`, disjuntos | Elegir umbrales, k y la regla de cada método |
-| Evaluación | `validation` completa (2 250 por nivel) | Resultados reportados |
+| 1. Metadatos | `uv run python -m pan_estilo.es_cosecha` | Registros OAI-PMH de los repositorios |
+| 2. Descarga | `uv run python -m pan_estilo.es_descarga` | ≈ 900 PDF (≈ 5 GB), reanudable |
+| 3. Conjuntos | `uv run pan-estilo es-construir-v2 desarrollo` (y `desarrollo_s43`, `prueba_nueva`) | Documentos con fragmentos insertados y su receta en `referencias/` |
+| 4. Desarrollo | `uv run pan-estilo es-desarrollar` | Validación cruzada por autor en desarrollo |
+| 5. Mejoras | `uv run pan-estilo es-mejorar` | Variantes de la enmienda 1 y modelos |
+| 6. Prueba final | `uv run pan-estilo es-propuesta-final --desde <run_id de es-desarrollar>` | Evaluación única en tesis no vistas |
+| 7. Uso | `uv run pan-estilo es-analizar documento.pdf --desde <run_id de es-desarrollar>` | Tramos señalados para revisión |
 
-- **Métrica:** F1 macro sobre todos los pares de un nivel. Se verificó reproduciendo las líneas base
-  *Predict 0* y *Predict 1* del artículo oficial.
-- **Referencia de azar (analítica):** marcar cambios al azar con la misma frecuencia real p da F1(cambio) = p y F1(sin cambio) = 1 − p, es decir, F1 macro = 0.5 para cualquier p. El piso útil de comparación es 0.50, no el de «nunca marcar».
-- **Reglas de decisión:** umbral global, o μ + kσ dentro de cada documento (la regla de la tesis).
-- **Incertidumbre:** bootstrap por documento y diferencia pareada frente a la línea base de longitud.
+La prueba final se ejecuta **una sola vez**: el comando se niega a repetirla salvo con
+`--verificar <run_id>`, que vuelve a calcularla y exige resultados idénticos.
 
-## Comparación con los resultados oficiales
+### Análisis complementarios (exploratorios)
 
-Los resultados oficiales
-([Zangerle et al., *Overview*, CEUR Vol-4283, paper 388](https://ceur-ws.org/Vol-4283/paper388.pdf))
-se midieron en el **test**, cuyas etiquetas no son públicas. Los de este proyecto se miden en
-**validación**. La comparación es orientativa: no equivale a participar en la competencia.
-
-## Propuesta (ventanas multi-vista y agrupamiento)
-
-La definición, la rejilla y las reglas de selección están en [PROPUESTA.md](PROPUESTA.md).
+Definidos en la enmienda 5 de [PROPUESTA_ES.md](PROPUESTA_ES.md) antes de calcularse. No cambian
+el método ni la prueba final.
 
 ```bash
-uv run pan-estilo propuesta   # resultados en outputs/propuesta/reporte.md
+uv run python scripts/evaluador_oficial.py                         # plagdet con el evaluador oficial
+uv run python -m pan_estilo.es_controles pesos                     # también: ablaciones, posproceso,
+                                                                   # subgrupos, sin_ventana
+uv run python -m pan_estilo.es_procedencia mismo_documento         # controles de procedencia
+uv run python -m pan_estilo.es_procedencia mismo_autor
+uv run python -m pan_estilo.es_procedencia evaluar
 ```
 
-Código en `propuesta.py` (puntuaciones) y `experimento_propuesta.py` (selección y reporte).
+Otros scripts que alimentan cuadros y figuras de la tesis:
 
-## Propuesta v2 (señales de orden de palabras)
+| Script | Para qué |
+|---|---|
+| `scripts/figuras_tesis.py` | Figuras a partir de resultados registrados |
+| `scripts/metricas_por_documento.py` | Conteos por documento de la prueba final |
+| `scripts/contraste_oberreuter.py` | Contraste del método evaluado con la réplica de Oberreuter et al. |
+| `scripts/esfuerzo_revision.py` | Estimación del tiempo de lectura de las alertas |
+| `scripts/tiempos_etapas.py` | Tiempo y memoria por etapa al analizar PDF |
+| `scripts/ejemplo_uso.py` | Ejemplo de uso sobre un documento, sin mostrar su texto |
+| `scripts/entrega.py` | Manifiestos, predicciones por documento y huellas |
 
-Reglas y resultados en [PROPUESTA_v2.md](PROPUESTA_v2.md). No mejoró a la propuesta anterior.
+## 🔁 Reproducción desde un clon limpio
+
+`scripts/reproducir_limpio.sh` parte de un `git bundle` del repositorio y del texto limpio de las
+tesis, y no usa ninguna caché:
 
 ```bash
-uv run pan-estilo propuesta-v2 --prueba 60 --salida data/prueba_v2   # no toca la reserva
+sh scripts/reproducir_limpio.sh implementacion_python_t01.bundle DATOS_ES MODELOS DESTINO_VACIO
 ```
 
-La corrida completa (≈ 12 min, hasta ≈ 10 GB de memoria) ya se hizo y la reserva se usa una sola
-vez. Requiere haber ejecutado antes `evaluar` y `propuesta`.
+1. Clona el bundle e instala el entorno exacto de `uv.lock`.
+2. Ejecuta las pruebas.
+3. Reconstruye los tres conjuntos y comprueba que las recetas coinciden con las versionadas.
+4. Calcula los rasgos y vuelve a entrenar el método evaluado.
+5. Repite la prueba final y la compara con la registrada (tolerancia 1e-9).
 
-## Seguimiento de experimentos
+Tarda ≈ 20 minutos. El resultado esperado termina en `Reproducido: 24 resultados idénticos`.
 
-Cada corrida nueva crea `experimentos/<fecha>-<nombre>/` con `config.json` (comando, parámetros,
-versiones, huellas del código y de `uv.lock`), `codigo.tar.gz` (copia exacta del código y las
-reglas), modelos, predicciones y reporte. Los resultados de todos los sistemas, supervisados o no,
-se acumulan en `experimentos/registro.csv`.
+## 📦 Manifiestos y artefactos de entrega
+
+La carpeta [`manifiestos/`](manifiestos/) describe los datos sin incluir texto ni nombres:
+
+| Archivo | Una fila por | Columnas principales |
+|---|---|---|
+| `manifiesto_tesis.csv` | Tesis descargada | repositorio, área, año, licencia, identificador OAI, estado de descarga, palabras, partición, huella SHA-256 del texto limpio |
+| `manifiesto_documentos.csv` | Documento construido | conjunto, anfitriona, tramo usado, variante, huella del documento, casos insertados (posición, longitud, categoría y donante) |
+
+Los genera `scripts/entrega.py`, que además escribe en `data/entrega/` (fuera de git) las
+predicciones y los conteos por documento de la prueba final y las huellas de los modelos.
+
+## 🧪 Pruebas y calidad del código
 
 ```bash
-uv run pan-estilo registro                      # ver el registro (--dataset pan26 | pan-pc-11)
-uv run pan-estilo registro --importar           # añade las corridas anteriores al seguimiento
-uv run pan-estilo supervisado --verificar <run_id>  # repite y exige resultados idénticos
-uv run pan-estilo pan11 --verificar <run_id>
+uv run pytest               # pruebas unitarias y de correctitud
+uv run ruff check .         # estilo y errores comunes
+uv run ruff format --check .
 ```
 
-Para reproducir con el código de una corrida antigua: descomprime su `codigo.tar.gz` en una carpeta
-vacía, copia o enlaza `data/` y `outputs/`, y ejecuta `uv sync` y el comando de `config.json`.
-Las tres corridas importadas (`retro-*`) no tienen copia del código.
+Las pruebas cubren, entre otras cosas, las medidas de PAN contra un cálculo carácter a carácter,
+la reproducción de las líneas base oficiales de PAN 2026, la limpieza del texto, la separación de
+autores entre particiones y la reproducibilidad de la construcción.
 
-## Versionado y comparación
+Convenciones: identificadores, comentarios y docstrings en español; cada módulo empieza con un
+docstring que dice qué hace y dónde están sus reglas.
 
-Repositorio git local (sin remoto). La etiqueta `linea-base-2026-11-28` marca el estado con las
-corridas de PAN26 (no supervisadas y supervisadas) y PAN-PC-11. Las corridas anteriores a esa
-etiqueta no tienen historia en git; su código está en `experimentos/<run_id>/codigo.tar.gz`
-(salvo las `retro-*`).
+## 📊 Seguimiento de experimentos
 
-Flujo para un enfoque nuevo:
+Cada corrida crea `experimentos/<fecha>-<nombre>/` con:
 
-1. `git switch -c enfoque/<nombre>`
-2. Escribir las reglas (`<NOMBRE>.md`) y hacer commit **antes** de evaluar.
-3. Ejecutar; la corrida queda en `experimentos/`.
-4. `uv run pan-estilo comparar`, commit de resultados y etiqueta `res/<nombre>`.
-5. Integrar en `main` también los enfoques que no mejoren, para no perder la evidencia.
+- `config.json`: comando, parámetros, versiones y huellas del código y de `uv.lock`;
+- `codigo.tar.gz`: copia exacta del código y de las reglas usadas;
+- resultados, reporte y, fuera de git, modelos y predicciones.
 
-No se versionan `data/`, los modelos ni las predicciones; de `outputs/` solo las tablas y reportes de las tres primeras corridas. En un clon limpio se regeneran:
-`descargar`, `evaluar` y `propuesta` crean lo que `supervisado` necesita.
-
-[COMPARACION.md](COMPARACION.md) reúne todos los resultados.
-
-## Supervisado en PAN26
-
-Reglas y resultados en [SUPERVISADO.md](SUPERVISADO.md).
+Todos los resultados se acumulan en `experimentos/registro.csv`:
 
 ```bash
-uv run pan-estilo supervisado --prueba 60   # comprobación rápida
-uv run pan-estilo supervisado               # ≈ 25 min; la evaluación final se hace una vez
+uv run pan-estilo registro                  # ver el registro
+uv run pan-estilo comparar                  # regenera COMPARACION.md
 ```
 
-Requiere `evaluar` y `propuesta` (modelo y variante anteriores).
+## 📂 Estructura del proyecto
 
-## PAN-PC-11 (detección intrínseca de plagio)
+```text
+src/pan_estilo/
+├── cli.py                  línea de comandos (uv run pan-estilo <comando>)
+├── config.py               rutas y parámetros
+├── registro.py             seguimiento de corridas
+├── es_cosecha.py           metadatos OAI-PMH
+├── es_descarga.py          selección y descarga de tesis
+├── es_limpieza.py          texto limpio del cuerpo de cada tesis
+├── es_construccion.py      documentos con fragmentos insertados
+├── es_rasgos.py            rasgos calculados en español
+├── es_propuesta.py         método evaluado: rasgos, desarrollo y prueba final
+├── es_experimento.py       evaluación y detecciones en español
+├── es_beto.py              BETO como rasgo añadido (enmienda 4)
+├── es_controles.py         controles exploratorios de la enmienda 5
+├── es_procedencia.py       controles de procedencia (enmienda 5)
+├── rasgos_sin_ventana.py   perfil del documento sin la ventana (enmienda 5)
+├── pan10_*.py, pan11_*.py  PAN-PC-10 y PAN-PC-11
+└── (resto)                 PAN 2026: datos, métodos, decisión, evaluación y reportes
+scripts/                    análisis puntuales, entrega y reproducción limpia
+tests/                      pruebas
+manifiestos/                manifiestos de tesis y documentos
+referencias/                recetas de los conjuntos y cuadro oficial de PAN 2026
+experimentos/               corridas registradas
+data/, outputs/             generados (no se versionan)
+```
 
-Reglas y resultados en [PAN11.md](PAN11.md). Descarga los dos volúmenes de
+## 📚 Documentos de reglas y resultados
+
+| Documento | Contenido |
+|---|---|
+| [PREGUNTA.md](PREGUNTA.md) | Pregunta de investigación e hipótesis |
+| [PROPUESTA_ES.md](PROPUESTA_ES.md) | Método evaluado en español, enmiendas y resultados |
+| [ES.md](ES.md) | Conjunto en español: fuentes, selección, limpieza y construcción |
+| [PAN10.md](PAN10.md), [PAN11.md](PAN11.md) | Desarrollo en PAN-PC-10 y evaluación en PAN-PC-11 |
+| [PROPUESTA.md](PROPUESTA.md), [PROPUESTA_v2.md](PROPUESTA_v2.md), [SUPERVISADO.md](SUPERVISADO.md) | Etapas anteriores en PAN 2026 |
+| [COMPARACION.md](COMPARACION.md) | Todos los resultados registrados |
+
+## 🧩 Corpus públicos de PAN
+
+<details>
+<summary><b>PAN-PC-11 (detección intrínseca de plagio)</b></summary>
+
+Reglas y resultados en [PAN11.md](PAN11.md). Descargar los dos volúmenes de
 [Zenodo 3250095](https://zenodo.org/records/3250095) (≈ 1.7 GB, CC-BY-4.0) en
-`data/raw/pan-pc-11/rar/` y extrae solo la parte intrínseca (está completa en el primer volumen):
+`data/raw/pan-pc-11/rar/` y extraer la parte intrínseca (está completa en el primer volumen):
 
 ```bash
 mkdir -p data/raw/pan-pc-11/corpus
 bsdtar -xf data/raw/pan-pc-11/rar/pan-plagiarism-corpus-2011.part1.rar \
     -C data/raw/pan-pc-11/corpus '*intrinsic-detection-corpus*'
-uv run pan-estilo pan11 --prueba 200
 uv run pan-estilo pan11
 ```
 
 md5: part1 `b2930f859497dd48ba5bb606d3f4a4f3`, part2 `b23d86c17a47d2bfbdc4c314ea5810df`.
 
-## PAN-PC-10 (desarrollo)
+</details>
 
-Reglas en [PAN10.md](PAN10.md). Descarga los dos volúmenes de
+<details>
+<summary><b>PAN-PC-10 (desarrollo)</b></summary>
+
+Reglas en [PAN10.md](PAN10.md). Descargar los dos volúmenes de
 [Zenodo 3250123](https://zenodo.org/records/3250123) (≈ 1.8 GB) en `data/raw/pan-pc-10/rar/`
 (md5: part1 `66e4f2801f097da2c1537453d6edf4ee`, part2 `629861d970aeda647ff7b7c4c1cc70f4`). Hay que
 extraer **de los dos**, porque algunos textos quedan en un volumen distinto al de su XML:
@@ -151,108 +225,43 @@ for n in 1 2; do
   bsdtar -xf data/raw/pan-pc-10/rar/pan-plagiarism-corpus-2010.part$n.rar \
       -C data/raw/pan-pc-10/corpus/v$n '*suspicious-documents/*'
 done
-```
-
-Un texto (`suspicious-document06125.txt`) queda partido entre volúmenes y no se extrae; no está en
-la selección. Los comprimidos se pueden borrar después de extraer.
-
-```bash
 uv run pan-estilo pan10                          # desarrollo; crea diseno.json
 uv run pan-estilo pan10-final --desde <run_id>   # evaluación única en PAN-PC-11
-uv run pan-estilo pan10-final --desde <run_id> --verificar <run_id_final>
 ```
 
-## Conjunto en español (tesis peruanas)
+Un texto (`suspicious-document06125.txt`) queda partido entre volúmenes y no se extrae; no está
+en la selección.
 
-Reglas, enmiendas y resultados en [ES.md](ES.md). Los textos son de uso local: no se versionan ni se
-redistribuyen.
+</details>
+
+<details>
+<summary><b>PAN 2026 (cambios de estilo entre oraciones)</b></summary>
+
+Usa [PAN26 Multi-Author Writing Style Analysis](https://zenodo.org/records/19068843) (CC-BY-4.0,
+ficción en inglés, niveles `easy`, `medium` y `hard`). El corpus puede contener material
+explícito; ningún resultado copia el texto de las oraciones.
 
 ```bash
-uv run python -m pan_estilo.es_cosecha          # metadatos OAI-PMH
-uv run python -m pan_estilo.es_descarga         # ≈ 900 PDF (≈ 5 GB), reanudable
-uv run pan-estilo es-construir                  # dos variantes y referencias/es_receta.json
-uv run pan-estilo es-evaluar --prueba 60        # solo adaptación
-uv run pan-estilo es-evaluar --verificar <run_id>
+uv run pan-estilo descargar     # ≈ 215 MB, verifica el md5
+uv run pan-estilo evaluar       # experimento completo -> outputs/
+uv run pan-estilo propuesta     # PROPUESTA.md
+uv run pan-estilo supervisado   # SUPERVISADO.md
+uv run pan-estilo predecir -i <entrada> -o <salida> --modelo outputs/modelos/hard.joblib
 ```
 
-`es-evaluar` necesita los modelos de `pan10-final` (no se versionan). Una descarga posterior puede
-no coincidir si cambian los repositorios; la receta guarda las huellas de cada texto.
+La métrica es F1 macro sobre todos los pares de un nivel; se verificó reproduciendo las líneas
+base *Predict 0* y *Predict 1* del artículo oficial. Los resultados oficiales se midieron en
+*test*, cuyas etiquetas no son públicas, y los de este proyecto en *validation*: la comparación es
+orientativa.
 
-### Propuesta reformulada (PROPUESTA_ES.md)
+</details>
 
-```bash
-uv run pan-estilo es-construir-v2 desarrollo      # y desarrollo_s43, prueba_nueva
-uv run pan-estilo es-desarrollar
-uv run pan-estilo es-mejorar
-uv run pan-estilo es-propuesta-final --desde <run_id_desarrollo> [--verificar <run_id>]
-uv run pan-estilo es-analizar documento.pdf --desde <run_id_desarrollo>
-```
+## ⚖️ Datos y licencias
 
-La primera descarga se identifica con `data/es/descargas_v1.csv`; las tesis posteriores forman la
-prueba nueva. `es-analizar` señala fragmentos para revisión humana; no prueba plagio.
-
-## Estructura
-
-```
-src/pan_estilo/
-  config.py      rutas y parámetros          decision.py    umbrales y regla μ+kσ
-  descargar.py   dataset + md5               evaluacion.py  F1 macro y bootstrap
-  datos.py       formato oficial             pipeline.py    experimento por nivel
-  etiquetado.py  UPOS con spaCy y caché      prediccion.py  soluciones oficiales
-  metodos.py     puntuaciones por par        reportes.py    outputs
-  cli.py         línea de comandos
-  registro.py    seguimiento de corridas
-  supervisado.py, experimento_supervisado.py
-  pan11_datos.py, pan11_rasgos.py, pan11_sistemas.py, pan11_medidas.py, pan11_experimento.py
-  pan10_*.py, es_*.py
-tests/           pruebas
-referencias/     cuadro oficial de resultados
-data/  outputs/  generados (no se versionan)
-```
-
-## Outputs generados (`outputs/`)
-
-| Archivo | Contenido |
-|---|---|
-| `reporte.md` | Resumen legible con todas las tablas |
-| `tabla_comparativa.csv` | Propios frente a oficiales |
-| `metricas.csv` / `.json` | Cada método y regla: F1, precisión, recall, matriz de confusión, IC 95 % |
-| `predicciones_pares_<nivel>.parquet` | Puntuación, predicción y verdad de cada par |
-| `conteos_por_documento_<nivel>.csv` | TN, FP, FN, TP por documento |
-| `f1_por_autores.csv` | F1 según el número de autores |
-| `sensibilidad_umbral.csv`, `sensibilidad_k.png` | Curvas de ajuste |
-| `comparacion_oficial.png`, `distribuciones.png` | Figuras |
-| `soluciones/<método>/<nivel>/` | `solution-problem-X.json` en formato oficial |
-| `modelos/<nivel>.joblib` | Modelo y umbrales (cargar solo archivos propios: usa pickle) |
-| `ejemplo_paso_a_paso.md` | Un documento por nivel, par a par |
-| `tiempos.csv`, `run_info.json` | Tiempos por etapa, versiones, parámetros y máquina |
-
-## Alcance y diferencias con la tesis
-
-- Idioma inglés (`en_core_web_sm`, etiquetas universales `pos_`). No sustituye una evaluación en
-  español.
-- El método original marca **oraciones** anómalas; esta tarea evalúa **fronteras**. La adaptación es
-  `|a(i) − a(i+1)|`, donde `a` es la mediana de distancias de la oración a las demás.
-- La distancia está corregida (Levenshtein normalizado, sin diagonal y sin borrar signos ni
-  caracteres). La versión publicada se incluye para medir el efecto.
-- `supervisado_combinado` es una referencia sin redes neuronales; **no** es el método de la tesis.
-- Los tiempos incluidos son los de esta máquina y no son comparables con los del cuadro oficial.
-
-## Tiempos de referencia
-
-MacBook con Apple M3 Pro (11 núcleos, 18 GB), solo CPU, parámetros por defecto, el 2026-11-28.
-
-| Ejecución | Tiempo total | Memoria máxima |
-|---|---|---|
-| Primera (sin caché) | 629.7 s (≈ 10.5 min) | ≈ 3.6 GB |
-| Siguientes (etiquetas en caché) | 130.7 s (≈ 2.2 min) | no medida |
-
-| Etapa (primera ejecución) | Segundos | Proporción de las etapas medidas |
-|---|---|---|
-| Etiquetado POS | 497 | 83 % |
-| Puntuaciones | 75 | 12 % |
-| Entrenamiento supervisado | 24 | 4 % |
-| Evaluación, bootstrap y umbrales | 6 | 1 % |
-
-`outputs/tiempos.csv` describe **la última ejecución**: si usó caché, el etiquetado aparece casi en
-cero. El registro de la primera corrida está en `data/ejecucion.log`.
+- **Tesis en español:** tesis de acceso abierto con licencia Creative Commons de repositorios
+  institucionales peruanos. Sus textos y los documentos construidos **no se versionan ni se
+  redistribuyen**; los manifiestos solo guardan metadatos, identificadores OAI y huellas SHA-256.
+  Una descarga posterior puede no coincidir si cambian los repositorios: las huellas permiten
+  comprobarlo.
+- **Corpus de PAN:** se descargan de Zenodo con su licencia (CC-BY-4.0).
+- `data/` y `outputs/` se generan localmente y no se versionan.

@@ -18,8 +18,14 @@ from pan_estilo.pan11_medidas import medidas_de_conteos
 RAIZ = Path(__file__).resolve().parents[1]
 FINAL = RAIZ / "experimentos" / "20261129-151648-es-propuesta-final"
 # Orden que espera medidas_de_conteos.
-CONTEOS = ["suma_cobertura", "casos", "suma_precision", "detecciones",
-           "suma_granularidad", "casos_detectados"]  # fmt: skip
+CONTEOS = [
+    "suma_cobertura",
+    "casos",
+    "suma_precision",
+    "detecciones",
+    "suma_granularidad",
+    "casos_detectados",
+]
 REPLICAS, SEMILLA = 1000, 42
 
 
@@ -38,11 +44,15 @@ def contrastes(variante: str, referencias: list[str]) -> list[dict]:
     for b in referencias:
         inf, sup = np.quantile(bolsa["propuesta"] - bolsa[b], [0.025, 0.975])
         filas.append(
-            {"variante": variante, "contraste": f"propuesta − {b}",
-             "diferencia": round(valor["propuesta"] - valor[b], 3),
-             "ic95_inf": round(float(inf), 3), "ic95_sup": round(float(sup), 3),
-             "sobre_0": bool(inf > 0)}
-        )  # fmt: skip
+            {
+                "variante": variante,
+                "contraste": f"propuesta − {b}",
+                "diferencia": round(valor["propuesta"] - valor[b], 3),
+                "ic95_inf": round(float(inf), 3),
+                "ic95_sup": round(float(sup), 3),
+                "sobre_0": bool(inf > 0),
+            }
+        )
     return filas
 
 

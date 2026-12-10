@@ -24,8 +24,12 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
         {"supervisado": "entrena", "no_supervisado": "solo elige umbral/variante"}
     )
     sin_etiquetas = (
-        "predict_0", "marcar_todo", "marcar_al_azar", "stamatatos_2009", "oberreuter_replica"
-    )  # fmt: skip
+        "predict_0",
+        "marcar_todo",
+        "marcar_al_azar",
+        "stamatatos_2009",
+        "oberreuter_replica",
+    )
     r.loc[r.metodo.str.startswith(sin_etiquetas), "etiquetas"] = "no usa"
 
     texto = [
@@ -47,8 +51,17 @@ def tabla_comparativa(registro: pd.DataFrame) -> str:
             )
             texto.append(_tabla_md(ancho))
         else:
-            columnas = ["enfoque", "etiquetas", "valor", "ic95_inf", "ic95_sup", "precision",
-                        "recall", "granularidad", "run_id"]  # fmt: skip
+            columnas = [
+                "enfoque",
+                "etiquetas",
+                "valor",
+                "ic95_inf",
+                "ic95_sup",
+                "precision",
+                "recall",
+                "granularidad",
+                "run_id",
+            ]
             texto.append(_tabla_md(t.sort_values("valor", ascending=False)[columnas]))
     corridas = (
         r[["run_id", "fecha", "sha_codigo", "sha_lock", "notas"]]

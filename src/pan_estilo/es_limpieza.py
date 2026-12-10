@@ -15,8 +15,11 @@ _FIN = re.compile(
     r"ap[eé]ndices?|fuentes\s+consultadas|lista\s+de\s+referencias)\s*:?$",
     re.I,
 )
-_LEYENDA = re.compile(r"^(figura|tabla|cuadro|gr[aá]fico|imagen|ilustraci[oó]n|fuente|"
-                      r"elaboraci[oó]n|nota)\b\s*[\d.:n°º-]", re.I)  # fmt: skip
+_LEYENDA = re.compile(
+    r"^(figura|tabla|cuadro|gr[aá]fico|imagen|ilustraci[oó]n|fuente|"
+    r"elaboraci[oó]n|nota)\b\s*[\d.:n°º-]",
+    re.I,
+)
 _CITA_PARENTESIS = re.compile(r"\([^()]{0,160}\b(19|20)\d\d[a-z]?\b[^()]{0,80}\)")
 _CITA_CORCHETE = re.compile(r"\[\s*\d{1,3}(\s*[,;–-]\s*\d{1,3})*\s*\]")
 _CITA_CORCHETE_ANIO = re.compile(r"\[[^\[\]]{0,120}\b(19|20)\d\d[a-z]?\b[^\[\]]{0,40}\]")

@@ -1,4 +1,4 @@
-"""OBS-001 y OBS-011: la puntuación publicada solo depende de la longitud; la usada no."""
+"""Método de la tesis: la puntuación publicada solo depende de la longitud; la usada no."""
 
 import random
 

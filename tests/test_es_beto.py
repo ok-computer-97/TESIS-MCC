@@ -1,3 +1,5 @@
+"""Pruebas del rasgo BETO: bloques, distancia por ventana y columnas añadidas."""
+
 import numpy as np
 from test_es_propuesta import _doc
 

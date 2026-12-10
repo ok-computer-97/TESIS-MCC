@@ -85,9 +85,13 @@ def incrustar(textos: list[str], torch, piezas, modelo) -> tuple[np.ndarray, int
         for a in range(0, len(textos), LOTE):
             lote = orden[a : a + LOTE]
             x = piezas(
-                [textos[i] for i in lote], truncation=True, max_length=MAX_PIEZAS, padding=True,
-                return_special_tokens_mask=True, return_tensors="pt",
-            )  # fmt: skip
+                [textos[i] for i in lote],
+                truncation=True,
+                max_length=MAX_PIEZAS,
+                padding=True,
+                return_special_tokens_mask=True,
+                return_tensors="pt",
+            )
             propias = x["attention_mask"] * (1 - x.pop("special_tokens_mask"))
             h = modelo(**x).last_hidden_state
             media = (h * propias[:, :, None]).sum(1) / propias.sum(1, keepdim=True).clamp(min=1)
@@ -96,8 +100,14 @@ def incrustar(textos: list[str], torch, piezas, modelo) -> tuple[np.ndarray, int
 
 
 def ruta_vectores(nombre: str, variante: str) -> Path:
-    marcas = [REVISION, str(MAX_PIEZAS), str(BLOQUE), version("torch"), version("transformers"),
-              hashlib.sha256(ruta_receta(nombre).read_bytes()).hexdigest()]  # fmt: skip
+    marcas = [
+        REVISION,
+        str(MAX_PIEZAS),
+        str(BLOQUE),
+        version("torch"),
+        version("transformers"),
+        hashlib.sha256(ruta_receta(nombre).read_bytes()).hexdigest(),
+    ]
     sha = hashlib.sha256("|".join(marcas).encode()).hexdigest()[:16]
     return DIR_CACHE / f"beto-{nombre}-{variante}-{sha}.joblib"
 
@@ -150,16 +160,25 @@ def mejorar_beto(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
     config = {k: anterior[k] for k in ("base", "multi", "clases")}
     vectores = joblib.load(ruta_vectores("desarrollo", "mismo_tema"))
     corrida = Corrida(
-        "es-propuesta-beto", "supervisado", "es-tesis",
-        {**p.__dict__, "desde": DESARROLLO, "revision_beto": REVISION,
-         "sha256_pesos": SHA256_PESOS, "bloques": vectores["bloques"],
-         "bloques_recortados": vectores["recortados"]},
+        "es-propuesta-beto",
+        "supervisado",
+        "es-tesis",
+        {
+            **p.__dict__,
+            "desde": DESARROLLO,
+            "revision_beto": REVISION,
+            "sha256_pesos": SHA256_PESOS,
+            "bloques": vectores["bloques"],
+            "bloques_recortados": vectores["recortados"],
+        },
         raiz,
-    )  # fmt: skip
+    )
     docs = anadir_rasgo(
-        preparar("desarrollo", "mismo_tema", p.procesos), "desarrollo", "mismo_tema",
+        preparar("desarrollo", "mismo_tema", p.procesos),
+        "desarrollo",
+        "mismo_tema",
         config["base"],
-    )  # fmt: skip
+    )
     pasos, filas, resultados = [], [], {}
     for nombre, c, grupos in (
         ("M0 punto de partida", config, GRUPOS),
@@ -168,23 +187,38 @@ def mejorar_beto(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
     ):
         r = resultados[nombre] = evaluar_cv(docs, c, grupos, p)
         inf, sup = np.quantile(r["bolsa"], [0.025, 0.975])
-        info = {"paso": nombre, "plagdet": r["plagdet"], "precision": r["precision"],
-                "recall": r["recall"]}  # fmt: skip
+        info = {
+            "paso": nombre,
+            "plagdet": r["plagdet"],
+            "precision": r["precision"],
+            "recall": r["recall"],
+        }
         if nombre != "M0 punto de partida":
             ref = resultados["M0 punto de partida"]
             dif = np.quantile(r["bolsa"] - ref["bolsa"], [0.025, 0.975])
-            info |= {"diferencia": r["plagdet"] - ref["plagdet"], "dif_inf": float(dif[0]),
-                     "dif_sup": float(dif[1])}  # fmt: skip
+            info |= {
+                "diferencia": r["plagdet"] - ref["plagdet"],
+                "dif_inf": float(dif[0]),
+                "dif_sup": float(dif[1]),
+            }
             if nombre == "M5 con BETO":
                 info["cumple"] = bool(info["diferencia"] >= MEJORA_MINIMA and dif[0] > 0)
         pasos.append(info)
         filas.append(
-            {"particion": "español desarrollo, BETO (CV 5 grupos, mismo_tema)",
-             "nivel": "intrinseco", "metodo": nombre, "metrica": "plagdet", "valor": r["plagdet"],
-             "ic95_inf": float(inf), "ic95_sup": float(sup), "precision": r["precision"],
-             "recall": r["recall"], "granularidad": r["granularidad"],
-             "notas": json.dumps(r["eleccion"])}
-        )  # fmt: skip
+            {
+                "particion": "español desarrollo, BETO (CV 5 grupos, mismo_tema)",
+                "nivel": "intrinseco",
+                "metodo": nombre,
+                "metrica": "plagdet",
+                "valor": r["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "granularidad": r["granularidad"],
+                "notas": json.dumps(r["eleccion"]),
+            }
+        )
         print(info, flush=True)
     if pasos[1]["cumple"]:
         e = resultados["M5 con BETO"]["eleccion"]

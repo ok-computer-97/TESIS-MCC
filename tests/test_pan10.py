@@ -1,3 +1,5 @@
+"""Pruebas de los rasgos y sistemas de PAN-PC-10: señal de palabras, posprocesado y pesos."""
+
 import numpy as np
 
 from pan_estilo.pan10_rasgos import matriz_palabras, rasgos_nuevos, senal_palabras

@@ -59,8 +59,13 @@ def verificar_corpus(receta: dict) -> None:
 
 def preparar(parte: str, variante: str, procesos: int, max_docs: int = 0) -> list[dict]:
     src = RAIZ / "src" / "pan_estilo"
-    archivos = ["analisis_v2.py", "es_rasgos.py", "pan10_rasgos.py", "pan11_datos.py",
-                "pan11_rasgos.py"]  # fmt: skip
+    archivos = [
+        "analisis_v2.py",
+        "es_rasgos.py",
+        "pan10_rasgos.py",
+        "pan11_datos.py",
+        "pan11_rasgos.py",
+    ]
     sha = huella([*(src / n for n in archivos), RUTA_RECETA, RAIZ / "uv.lock"])
     ruta = DIR_CACHE / f"es-{parte}-{variante}-{max_docs}-{sha}.joblib"
     if ruta.exists():
@@ -104,12 +109,22 @@ def solo_umbral(modelo, adaptacion, prueba, c: dict, procesos: int):
     rejilla, mats = matrices(adaptacion, probs, base, POSPROCESOS, procesos)
     todos = np.arange(len(adaptacion))
     valor, a, j, _ = elegir(
-        mats, vacios(adaptacion), np.ones(len(todos)), (0.0,), todos,
+        mats,
+        vacios(adaptacion),
+        np.ones(len(todos)),
+        (0.0,),
+        todos,
         pesos_documento(adaptacion),
-    )  # fmt: skip
+    )
     ancho, hueco, minimo = POSPROCESOS[a]
-    e = {"base": base, "suavizado": ancho, "hueco": hueco, "minimo": minimo,
-         "umbral": float(rejilla[j]), "plagdet_adaptacion": valor}  # fmt: skip
+    e = {
+        "base": base,
+        "suavizado": ancho,
+        "hueco": hueco,
+        "minimo": minimo,
+        "umbral": float(rejilla[j]),
+        "plagdet_adaptacion": valor,
+    }
     return detectar(prueba, predecir(modelo, prueba, base, grupos), e), e
 
 
@@ -161,8 +176,9 @@ def sistemas_de(
     funcion, *args = next(v for v in rejilla["propuesta"] if v[0] == e["variante"])[1]
     regla = e["variante"].rsplit("|", 1)[1]
     sistemas["propuesta (congelada)"] = (
-        "no_supervisado", aplicar(funcion(prueba, *args), regla, e["umbral"])
-    )  # fmt: skip
+        "no_supervisado",
+        aplicar(funcion(prueba, *args), regla, e["umbral"]),
+    )
     hechas["propuesta (congelada)"] = e
     dets, hechas["propuesta (adaptación)"] = _propuesta_pan10(
         adaptacion, prueba, pesos_documento(adaptacion), p.procesos
@@ -211,26 +227,44 @@ def medir(docs: list[dict], sistemas: dict, categorias: list, p: Parametros):
         bolsa[nombre] = _bootstrap(c, unos, p.replicas_bootstrap, p.semilla)
         inf, sup = np.quantile(bolsa[nombre], [0.025, 0.975])
         filas.append(
-            {"paradigma": paradigma, "metodo": nombre, "valor": m["plagdet"],
-             "ic95_inf": float(inf), "ic95_sup": float(sup), "precision": m["precision"],
-             "recall": m["recall"], "granularidad": m["granularidad"]}
-        )  # fmt: skip
+            {
+                "paradigma": paradigma,
+                "metodo": nombre,
+                "valor": m["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": m["precision"],
+                "recall": m["recall"],
+                "granularidad": m["granularidad"],
+            }
+        )
         for k, (cobertura, tocados, n) in por_longitud_de_caso(docs, dets, categorias).items():
             longitud.append(
-                {"metodo": nombre, "caso": k, "casos": n, "cobertura": cobertura,
-                 "casos_tocados": tocados}
-            )  # fmt: skip
+                {
+                    "metodo": nombre,
+                    "caso": k,
+                    "casos": n,
+                    "cobertura": cobertura,
+                    "casos_tocados": tocados,
+                }
+            )
         for t, etiqueta in enumerate(("cortos", "medios", "largos")):
             parcial = medidas_de_conteos(c[tercio == t].sum(axis=0))
             documento.append(
-                {"metodo": nombre, "documentos": etiqueta,
-                 **{k: float(v) for k, v in parcial.items()}}
-            )  # fmt: skip
+                {
+                    "metodo": nombre,
+                    "documentos": etiqueta,
+                    **{k: float(v) for k, v in parcial.items()},
+                }
+            )
         marcado = np.array([bool(x) for x in dets])
         cribado.append(
-            {"metodo": nombre, "con_insercion_marcados": float(marcado[con].mean()),
-             "sin_insercion_marcados": float(marcado[~con].mean())}
-        )  # fmt: skip
+            {
+                "metodo": nombre,
+                "con_insercion_marcados": float(marcado[con].mean()),
+                "sin_insercion_marcados": float(marcado[~con].mean()),
+            }
+        )
     return filas, longitud, documento, cribado, bolsa
 
 
@@ -240,9 +274,14 @@ def contrastar(bolsa: dict, valores: dict) -> list[dict]:
         for b in REFERENCIAS_CONTRASTE:
             inf, sup = np.quantile(bolsa[a] - bolsa[b], [0.025, 0.975])
             salida.append(
-                {"contraste": f"{a} − {b}", "diferencia": valores[a] - valores[b],
-                 "ic95_inf": float(inf), "ic95_sup": float(sup), "sobre_0": bool(inf > 0)}
-            )  # fmt: skip
+                {
+                    "contraste": f"{a} − {b}",
+                    "diferencia": valores[a] - valores[b],
+                    "ic95_inf": float(inf),
+                    "ic95_sup": float(sup),
+                    "sobre_0": bool(inf > 0),
+                }
+            )
     return salida
 
 
@@ -264,11 +303,16 @@ def evaluar_es(
         "verificacion" if verificar else "prueba" if prueba else "es-final",
         "ambos",
         "es-tesis",
-        {**p.__dict__, "prueba": prueba, "modelos_congelados": CONGELADOS, "sha256": sellos,
-         "modelo_spacy": MODELO, "sha256_receta": hashlib.sha256(
-             RUTA_RECETA.read_bytes()).hexdigest()},
+        {
+            **p.__dict__,
+            "prueba": prueba,
+            "modelos_congelados": CONGELADOS,
+            "sha256": sellos,
+            "modelo_spacy": MODELO,
+            "sha256_receta": hashlib.sha256(RUTA_RECETA.read_bytes()).hexdigest(),
+        },
         RAIZ / "data" / "pruebas" if prueba or verificar else raiz,
-    )  # fmt: skip
+    )
     # La comprobación rápida no toca la parte de prueba
     partes = ("adaptacion", "adaptacion") if prueba else PARTES
     categoria = {
@@ -288,16 +332,25 @@ def evaluar_es(
         bolsas[variante] = bolsa
         valores = {f["metodo"]: f["valor"] for f in filas}
         for clave, tabla in (
-            ("resultados", filas), ("contrastes", contrastar(bolsa, valores)),
-            ("casos", longitud), ("documentos", documento), ("cribado", cribado),
-        ):  # fmt: skip
+            ("resultados", filas),
+            ("contrastes", contrastar(bolsa, valores)),
+            ("casos", longitud),
+            ("documentos", documento),
+            ("cribado", cribado),
+        ):
             tablas[clave] += [{"variante": variante, **f} for f in tabla]
         registros += [
-            {**f, "particion": f"español {variante} (prueba)" if not prueba else
-             f"comprobación {variante}", "nivel": "intrinseco", "metrica": "plagdet",
-             "notas": json.dumps(elecciones[variante].get(f["metodo"], "sin elección"))}
+            {
+                **f,
+                "particion": f"español {variante} (prueba)"
+                if not prueba
+                else f"comprobación {variante}",
+                "nivel": "intrinseco",
+                "metrica": "plagdet",
+                "notas": json.dumps(elecciones[variante].get(f["metodo"], "sin elección")),
+            }
             for f in filas
-        ]  # fmt: skip
+        ]
         detecciones += [
             {"variante": variante, "sistema": s, "documento": d["id"], "inicio": a, "fin": b}
             for s, (_, dets) in sistemas.items()
@@ -311,9 +364,13 @@ def evaluar_es(
         inf, sup = np.quantile(otro[nombre] - mismo[nombre], [0.025, 0.975])
         v = {f["variante"]: f["valor"] for f in tablas["resultados"] if f["metodo"] == nombre}
         entre.append(
-            {"metodo": nombre, "otro_menos_mismo": v["otro_tema"] - v["mismo_tema"],
-             "ic95_inf": float(inf), "ic95_sup": float(sup)}
-        )  # fmt: skip
+            {
+                "metodo": nombre,
+                "otro_menos_mismo": v["otro_tema"] - v["mismo_tema"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+            }
+        )
     tablas["entre_variantes"] = entre
 
     corrida.registrar(registros)
@@ -322,9 +379,10 @@ def evaluar_es(
         pd.DataFrame(tabla).to_csv(corrida.dir / f"{nombre}.csv", index=False)
     pd.DataFrame(detecciones).to_parquet(corrida.dir / "detecciones.parquet", index=False)
     principal = [
-        f for f in tablas["contrastes"]
+        f
+        for f in tablas["contrastes"]
         if f["variante"] == "mismo_tema" and f["contraste"].startswith(PRINCIPAL)
-    ]  # fmt: skip
+    ]
     veredicto = "SÍ" if all(f["sobre_0"] for f in principal) else "NO"
     texto = [
         "# Evaluación en español (tesis peruanas con fragmentos insertados)",
@@ -337,10 +395,12 @@ def evaluar_es(
         t = r[r.variante == variante].sort_values("valor", ascending=False)
         texto += [f"## {variante}", _tabla_md(t.drop(columns="variante"))]
     for nombre, titulo in (
-        ("contrastes", "Contrastes (IC 95 %)"), ("entre_variantes", "Efecto del tema"),
-        ("casos", "Por longitud de caso"), ("documentos", "Por longitud de documento"),
+        ("contrastes", "Contrastes (IC 95 %)"),
+        ("entre_variantes", "Efecto del tema"),
+        ("casos", "Por longitud de caso"),
+        ("documentos", "Por longitud de documento"),
         ("cribado", "Como cribado de documentos"),
-    ):  # fmt: skip
+    ):
         texto += [f"## {titulo}", _tabla_md(pd.DataFrame(tablas[nombre]))]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
     if verificar:

@@ -167,8 +167,13 @@ def preparar(nombre: str, variante: str, procesos: int, max_docs: int = 0) -> li
         rutas.append(ruta.with_suffix(".xml"))
         grupo[d["id"]] = int(d["parte"][-1]) if d["parte"].startswith("grupo") else 0
     src = RAIZ / "src" / "pan_estilo"
-    archivos = ["analisis_v2.py", "es_rasgos.py", "pan10_rasgos.py", "pan11_datos.py",
-                "pan11_rasgos.py"]  # fmt: skip
+    archivos = [
+        "analisis_v2.py",
+        "es_rasgos.py",
+        "pan10_rasgos.py",
+        "pan11_datos.py",
+        "pan11_rasgos.py",
+    ]
     sha = huella([*(src / n for n in archivos), ruta_receta(nombre), RAIZ / "uv.lock"])
     cache = DIR_CACHE / f"es2-{nombre}-{variante}-{max_docs}-{sha}.joblib"
     if cache.exists():
@@ -303,8 +308,14 @@ def evaluar_cv(
             )
     todos = elegir(mats, nada, unos, (0.0,), np.arange(len(docs)), pesos)
     ancho, hueco, minimo = POSPROCESOS[todos[1]]
-    eleccion = {**c, "grupos": list(grupos), "suavizado": ancho, "hueco": hueco,
-                "minimo": minimo, "umbral": float(rejilla[todos[2]])}  # fmt: skip
+    eleccion = {
+        **c,
+        "grupos": list(grupos),
+        "suavizado": ancho,
+        "hueco": hueco,
+        "minimo": minimo,
+        "umbral": float(rejilla[todos[2]]),
+    }
     m = {k: float(v) for k, v in medidas_de_conteos((salida * pesos[:, None]).sum(axis=0)).items()}
     bolsa = _bootstrap(salida, pesos, p.replicas_bootstrap, p.semilla)
     return {"bolsa": bolsa, "dets": dets, "eleccion": eleccion, **m}
@@ -315,10 +326,13 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
         "prueba" if prueba else "es-propuesta-desarrollo",
         "supervisado",
         "es-tesis",
-        {**p.__dict__, "prueba": prueba,
-         "sha256_receta": hashlib.sha256(ruta_receta("desarrollo").read_bytes()).hexdigest()},
+        {
+            **p.__dict__,
+            "prueba": prueba,
+            "sha256_receta": hashlib.sha256(ruta_receta("desarrollo").read_bytes()).hexdigest(),
+        },
         RAIZ / "data" / "pruebas" if prueba else raiz,
-    )  # fmt: skip
+    )
     docs = preparar("desarrollo", "mismo_tema", p.procesos, prueba)
     receta = json.loads(ruta_receta("desarrollo").read_text(encoding="utf-8"))
     categoria = {
@@ -332,9 +346,14 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
         inicio = time.time()
         r = evaluar_cv(docs, c, grupos, p)
         inf, sup = np.quantile(r["bolsa"], [0.025, 0.975])
-        info = {"tabla": tabla, "configuracion": nombre, "plagdet": r["plagdet"],
-                "precision": r["precision"], "recall": r["recall"],
-                "granularidad": r["granularidad"]}  # fmt: skip
+        info = {
+            "tabla": tabla,
+            "configuracion": nombre,
+            "plagdet": r["plagdet"],
+            "precision": r["precision"],
+            "recall": r["recall"],
+            "granularidad": r["granularidad"],
+        }
         for k, (cobertura, tocados, _) in por_longitud_de_caso(docs, r["dets"], categorias).items():
             info |= {f"cobertura_{k}": cobertura, f"tocados_{k}": tocados}
         acepta = None
@@ -347,15 +366,25 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
                 info["aceptado"] = acepta
         pasos.append(info)
         filas.append(
-            {"particion": "español desarrollo (CV 5 grupos, mismo_tema)", "nivel": "intrinseco",
-             "metodo": f"{tabla}: {nombre}", "metrica": "plagdet", "valor": r["plagdet"],
-             "ic95_inf": float(inf), "ic95_sup": float(sup), "precision": r["precision"],
-             "recall": r["recall"], "granularidad": r["granularidad"],
-             "notas": json.dumps(r["eleccion"])}
-        )  # fmt: skip
+            {
+                "particion": "español desarrollo (CV 5 grupos, mismo_tema)",
+                "nivel": "intrinseco",
+                "metodo": f"{tabla}: {nombre}",
+                "metrica": "plagdet",
+                "valor": r["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "granularidad": r["granularidad"],
+                "notas": json.dumps(r["eleccion"]),
+            }
+        )
         pd.DataFrame(pasos).to_csv(corrida.dir / "pasos.csv", index=False)
-        print(f"[{tabla} {nombre}] plagdet {r['plagdet']:.4f} ({time.time() - inicio:.0f} s)",
-              flush=True)  # fmt: skip
+        print(
+            f"[{tabla} {nombre}] plagdet {r['plagdet']:.4f} ({time.time() - inicio:.0f} s)",
+            flush=True,
+        )
         return r, acepta
 
     actual, _ = probar("pasos", "P0 base 400", P0, GRUPOS)
@@ -420,12 +449,19 @@ def mejorar(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
     anterior = json.loads((raiz / DESARROLLO / "elecciones.json").read_text())["propuesta"]
     config = {k: anterior[k] for k in ("base", "multi", "clases")}
     corrida = Corrida(
-        "es-propuesta-mejoras", "supervisado", "es-tesis",
-        {**p.__dict__, "desde": DESARROLLO,
-         **{f"sha256_{n}": hashlib.sha256(ruta_receta(n).read_bytes()).hexdigest()
-            for n in ("desarrollo", "desarrollo_s43")}},
+        "es-propuesta-mejoras",
+        "supervisado",
+        "es-tesis",
+        {
+            **p.__dict__,
+            "desde": DESARROLLO,
+            **{
+                f"sha256_{n}": hashlib.sha256(ruta_receta(n).read_bytes()).hexdigest()
+                for n in ("desarrollo", "desarrollo_s43")
+            },
+        },
         raiz,
-    )  # fmt: skip
+    )
     docs = preparar("desarrollo", "mismo_tema", p.procesos)
     pasos, filas = [], []
 
@@ -435,32 +471,55 @@ def mejorar(p: Parametros, raiz: Path = DIR_EXPERIMENTOS) -> Path:
         ventanas = sum(len(d["ventanas"][c["base"]]["tramos"]) for d in (*docs, *extras))
         r = evaluar_cv(docs, c, grupos, p, extras)
         inf, sup = np.quantile(r["bolsa"], [0.025, 0.975])
-        info = {"paso": nombre, "plagdet": r["plagdet"], "precision": r["precision"],
-                "recall": r["recall"], "documentos_extra": len(extras),
-                "ventanas_totales": ventanas}  # fmt: skip
+        info = {
+            "paso": nombre,
+            "plagdet": r["plagdet"],
+            "precision": r["precision"],
+            "recall": r["recall"],
+            "documentos_extra": len(extras),
+            "ventanas_totales": ventanas,
+        }
         acepta = None
         if referencia is not None:
             dif = np.quantile(r["bolsa"] - referencia["bolsa"], [0.025, 0.975])
             mejora = r["plagdet"] - referencia["plagdet"]
             acepta = bool(mejora >= MEJORA_MINIMA and dif[0] > 0)
-            info |= {"diferencia": mejora, "dif_inf": float(dif[0]), "dif_sup": float(dif[1]),
-                     "cumple": acepta}  # fmt: skip
+            info |= {
+                "diferencia": mejora,
+                "dif_inf": float(dif[0]),
+                "dif_sup": float(dif[1]),
+                "cumple": acepta,
+            }
         pasos.append(info)
         filas.append(
-            {"particion": "español desarrollo, mejoras (CV 5 grupos, mismo_tema)",
-             "nivel": "intrinseco", "metodo": nombre, "metrica": "plagdet", "valor": r["plagdet"],
-             "ic95_inf": float(inf), "ic95_sup": float(sup), "precision": r["precision"],
-             "recall": r["recall"], "granularidad": r["granularidad"],
-             "notas": json.dumps(r["eleccion"])}
-        )  # fmt: skip
+            {
+                "particion": "español desarrollo, mejoras (CV 5 grupos, mismo_tema)",
+                "nivel": "intrinseco",
+                "metodo": nombre,
+                "metrica": "plagdet",
+                "valor": r["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "granularidad": r["granularidad"],
+                "notas": json.dumps(r["eleccion"]),
+            }
+        )
         pd.DataFrame(pasos).to_csv(corrida.dir / "pasos.csv", index=False)
-        print(f"[{nombre}] plagdet {r['plagdet']:.4f} cumple={acepta} ventanas {ventanas} "
-              f"({time.time() - inicio:.0f} s)", flush=True)  # fmt: skip
+        print(
+            f"[{nombre}] plagdet {r['plagdet']:.4f} cumple={acepta} ventanas {ventanas} "
+            f"({time.time() - inicio:.0f} s)",
+            flush=True,
+        )
         return r, acepta
 
     actual, _ = probar("M0 punto de partida", config)
-    for nombre, cambio in (("M1 otro_tema", "otro"), ("M2 semilla 43", "s43"),
-                           ("M3 vecindad", "vecinas")):  # fmt: skip
+    for nombre, cambio in (
+        ("M1 otro_tema", "otro"),
+        ("M2 semilla 43", "s43"),
+        ("M3 vecindad", "vecinas"),
+    ):
         candidata = {**config, cambio: True}
         r, ok = probar(nombre, candidata, referencia=actual)
         if ok:
@@ -511,11 +570,17 @@ def _referencias(docs: list[dict], variante: str, p: Parametros, raiz: Path) -> 
     grupos = _grupos(original["estilo_palabras"])
     salida = {}
     for etiqueta, ruta, clave in (
-        ("reentrenado", anterior / f"modelo_estilo_palabras_reentrenado_{variante}.joblib",
-         "estilo_palabras (reentrenado)"),
-        ("congelado", raiz / CONGELADOS / "modelo_estilo_palabras.joblib",
-         "estilo_palabras (congelado)"),
-    ):  # fmt: skip
+        (
+            "reentrenado",
+            anterior / f"modelo_estilo_palabras_reentrenado_{variante}.joblib",
+            "estilo_palabras (reentrenado)",
+        ),
+        (
+            "congelado",
+            raiz / CONGELADOS / "modelo_estilo_palabras.joblib",
+            "estilo_palabras (congelado)",
+        ),
+    ):
         e = elecciones[clave]
         modelo = joblib.load(ruta)["ventanas"]  # pickle propio
         dets = detectar(docs, predecir(modelo, docs, e["base"], grupos), e)
@@ -526,8 +591,9 @@ def _referencias(docs: list[dict], variante: str, p: Parametros, raiz: Path) -> 
     funcion, *args = next(v for v in rejilla if v[0] == e["variante"])[1]
     regla = e["variante"].rsplit("|", 1)[1]
     salida["propuesta (adaptación)"] = (
-        "no_supervisado", aplicar(funcion(docs, *args), regla, e["umbral"])
-    )  # fmt: skip
+        "no_supervisado",
+        aplicar(funcion(docs, *args), regla, e["umbral"]),
+    )
     for nombre, funcion, version in (
         ("tesis_corregida", sistema_oraciones, "corregida"),
         ("tesis_publicada", sistema_oraciones, "publicada"),
@@ -535,8 +601,9 @@ def _referencias(docs: list[dict], variante: str, p: Parametros, raiz: Path) -> 
     ):
         e = elecciones[nombre]
         salida[nombre] = (
-            "no_supervisado", aplicar(funcion(docs, version), e["variante"], e["umbral"])
-        )  # fmt: skip
+            "no_supervisado",
+            aplicar(funcion(docs, version), e["variante"], e["umbral"]),
+        )
     salida["stamatatos_2009"] = ("no_supervisado", detector_stamatatos(docs))
     salida["oberreuter_replica"] = ("no_supervisado", replica_oberreuter(docs))
     salida["marcar_todo"] = ("no_supervisado", marcar_todo(docs))
@@ -563,10 +630,15 @@ def evaluar_final(
         "verificacion" if verificar else "prueba" if prueba else "es-propuesta-final",
         "ambos",
         "es-tesis",
-        {**p.__dict__, "prueba": prueba, "desde": desde, "sha256": sellos,
-         "sha256_receta": hashlib.sha256(ruta_receta(conjunto).read_bytes()).hexdigest()},
+        {
+            **p.__dict__,
+            "prueba": prueba,
+            "desde": desde,
+            "sha256": sellos,
+            "sha256_receta": hashlib.sha256(ruta_receta(conjunto).read_bytes()).hexdigest(),
+        },
         RAIZ / "data" / "pruebas" if prueba or verificar else raiz,
-    )  # fmt: skip
+    )
     tablas = {k: [] for k in ("resultados", "contrastes", "casos", "documentos", "cribado")}
     registros, detecciones = [], []
     for variante in VARIANTES:
@@ -581,18 +653,30 @@ def evaluar_final(
         )
         valores = {f["metodo"]: f["valor"] for f in filas}
         contrastes = []
-        for b in ("stamatatos_2009", "marcar_todo", "estilo_palabras (reentrenado)",
-                  "propuesta_sin_gramatical"):  # fmt: skip
+        for b in (
+            "stamatatos_2009",
+            "marcar_todo",
+            "estilo_palabras (reentrenado)",
+            "propuesta_sin_gramatical",
+        ):
             dif = bolsa["propuesta"] - bolsa[b]
             inf, sup = np.quantile(dif, [0.025, 0.975])
             contrastes.append(
-                {"contraste": f"propuesta − {b}", "diferencia": valores["propuesta"] - valores[b],
-                 "ic95_inf": float(inf), "ic95_sup": float(sup), "sobre_0": bool(inf > 0)}
-            )  # fmt: skip
+                {
+                    "contraste": f"propuesta − {b}",
+                    "diferencia": valores["propuesta"] - valores[b],
+                    "ic95_inf": float(inf),
+                    "ic95_sup": float(sup),
+                    "sobre_0": bool(inf > 0),
+                }
+            )
         for clave, tabla in (
-            ("resultados", filas), ("contrastes", contrastes), ("casos", longitud),
-            ("documentos", documento), ("cribado", cribado),
-        ):  # fmt: skip
+            ("resultados", filas),
+            ("contrastes", contrastes),
+            ("casos", longitud),
+            ("documentos", documento),
+            ("cribado", cribado),
+        ):
             tablas[clave] += [{"variante": variante, **f} for f in tabla]
         particion = f"comprobación {variante}" if prueba else f"español {variante} (prueba nueva)"
         registros += [
@@ -610,9 +694,10 @@ def evaluar_final(
         pd.DataFrame(tabla).to_csv(corrida.dir / f"{nombre}.csv", index=False)
     pd.DataFrame(detecciones).to_parquet(corrida.dir / "detecciones.parquet", index=False)
     principal = [
-        f for f in tablas["contrastes"]
+        f
+        for f in tablas["contrastes"]
         if f["variante"] == "mismo_tema" and "sin_gramatical" not in f["contraste"]
-    ]  # fmt: skip
+    ]
     veredicto = "SÍ" if all(f["sobre_0"] for f in principal) else "NO"
     texto = [
         "# Propuesta en español: evaluación en tesis nuevas",
@@ -625,9 +710,11 @@ def evaluar_final(
         t = r[r.variante == variante].sort_values("valor", ascending=False)
         texto += [f"## {variante}", _tabla_md(t.drop(columns="variante"))]
     for nombre, titulo in (
-        ("contrastes", "Contrastes (IC 95 %)"), ("casos", "Por longitud de caso"),
-        ("documentos", "Por longitud de documento"), ("cribado", "Como cribado de documentos"),
-    ):  # fmt: skip
+        ("contrastes", "Contrastes (IC 95 %)"),
+        ("casos", "Por longitud de caso"),
+        ("documentos", "Por longitud de documento"),
+        ("cribado", "Como cribado de documentos"),
+    ):
         texto += [f"## {titulo}", _tabla_md(pd.DataFrame(tablas[nombre]))]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
     if verificar:
@@ -666,9 +753,14 @@ def analizar_pdf(pdf: Path, desde: str, raiz: Path = DIR_EXPERIMENTOS) -> Path:
         ventanas = docs[0]["ventanas"][e["base"]]["tramos"]
         dentro = (ventanas[:, 0] < b) & (ventanas[:, 1] > a)
         filas.append(
-            {"parrafo_inicial": primero, "parrafo_final": ultimo, "caracter_inicial": a,
-             "caracter_final": b, "puntuacion_maxima": round(float(probs[0][dentro].max()), 3)}
-        )  # fmt: skip
+            {
+                "parrafo_inicial": primero,
+                "parrafo_final": ultimo,
+                "caracter_inicial": a,
+                "caracter_final": b,
+                "puntuacion_maxima": round(float(probs[0][dentro].max()), 3),
+            }
+        )
     informe = [
         f"# Fragmentos para revisar: {pdf.name}",
         "Señala posibles cambios de estilo; **no prueba plagio**. Requiere revisión humana.",

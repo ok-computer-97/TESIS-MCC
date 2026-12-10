@@ -162,10 +162,17 @@ def descargar_corpus(objetivo: int = OBJETIVO) -> int:
                 estado, palabras = preparar_texto(r)
             licencia = next(x for x in r["rights"] if "creativecommons.org/licenses" in x)
             escritor.writerow(
-                {"clave": clave(r), "repositorio": r["repositorio"], "area": area(r),
-                 "anio": anio(r), "licencia": licencia, "oai": r["oai"], "estado": estado,
-                 "palabras": palabras}
-            )  # fmt: skip
+                {
+                    "clave": clave(r),
+                    "repositorio": r["repositorio"],
+                    "area": area(r),
+                    "anio": anio(r),
+                    "licencia": licencia,
+                    "oai": r["oai"],
+                    "estado": estado,
+                    "palabras": palabras,
+                }
+            )
             f.flush()
             utiles += estado == "ok"
             if estado == "ok" and utiles % 50 == 0:

@@ -1,4 +1,4 @@
-"""Esfuerzo estimado de revisar las alertas en la prueba final (OBS-008). No es una medición.
+"""Esfuerzo estimado de revisar las alertas en la prueba final. Es una estimación, no una medición.
 
 Supuesto: se lee solo el texto señalado, a la velocidad media de lectura silenciosa de textos
 expositivos de Brysbaert (2019): 238 palabras por minuto (rango habitual de 175 a 300).
@@ -52,12 +52,18 @@ def main() -> None:
     m["falsas"] = m.FP * por_caracter
     m["documento"] = m.caracteres * por_caracter
     filas = []
-    for nombre, g in (("todos", m), ("con fragmentos", m[m.casos > 0]),
-                      ("sin fragmentos", m[m.casos == 0])):  # fmt: skip
-        fila = {"conjunto": nombre, "documentos": len(g),
-                "palabras_senaladas": round(g.senaladas.mean()),
-                "palabras_falsa_alarma": round(g.falsas.mean()),
-                "palabras_documento": round(g.documento.mean())}  # fmt: skip
+    for nombre, g in (
+        ("todos", m),
+        ("con fragmentos", m[m.casos > 0]),
+        ("sin fragmentos", m[m.casos == 0]),
+    ):
+        fila = {
+            "conjunto": nombre,
+            "documentos": len(g),
+            "palabras_senaladas": round(g.senaladas.mean()),
+            "palabras_falsa_alarma": round(g.falsas.mean()),
+            "palabras_documento": round(g.documento.mean()),
+        }
         for k, v in VELOCIDADES.items():
             fila[f"min_senalado_{k}"] = round(g.senaladas.mean() / v, 1)
         fila["min_falsa_alarma_media"] = round(g.falsas.mean() / VELOCIDADES["media"], 1)

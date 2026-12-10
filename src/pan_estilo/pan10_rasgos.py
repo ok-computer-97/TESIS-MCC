@@ -21,8 +21,16 @@ from .pan11_rasgos import (
 )
 
 N_CLASES = 5
-ESTILO = ("largo_palabra", "largas", "funcionales", "mayusculas", "digitos", "puntuacion",
-          "riqueza", "hapax")  # fmt: skip
+ESTILO = (
+    "largo_palabra",
+    "largas",
+    "funcionales",
+    "mayusculas",
+    "digitos",
+    "puntuacion",
+    "riqueza",
+    "hapax",
+)
 _NO_LETRA = re.compile(r"[^a-z]")
 
 

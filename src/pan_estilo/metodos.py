@@ -46,7 +46,7 @@ def _coseno_consecutivo(vectorizador, textos, izq, der) -> np.ndarray:
 
 
 def _anomalia_tesis(distancias: np.ndarray) -> np.ndarray:
-    """Mediana de la distancia de cada oración a las demás, SIN la diagonal (OBS-011)."""
+    """Mediana de la distancia de cada oración a las demás, sin compararla consigo misma."""
     n = len(distancias)
     if n < 2:
         return np.zeros(n)
@@ -59,7 +59,7 @@ def puntuaciones_por_documento(pos: list[str]) -> tuple[np.ndarray, np.ndarray]:
 
     Devuelve (versión corregida, versión publicada).
     - Corregida: distancia de Levenshtein normalizada entre secuencias UPOS.
-    - Publicada: el alineamiento del Anexo B.5 vale exactamente len(s)+len(t) (OBS-001),
+    - Publicada: el alineamiento del Anexo B.5 vale exactamente len(s)+len(t),
       por lo que se usa esa forma cerrada (verificada con Biopython en los tests).
     """
     corregida = _anomalia_tesis(

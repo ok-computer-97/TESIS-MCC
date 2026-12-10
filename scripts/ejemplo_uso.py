@@ -47,8 +47,10 @@ def main(destino: Path) -> None:
     suave = suavizar(p, e["suavizado"])
 
     print(f"documentos con fragmentos: {len(docs)}; mediana de plagdet: {mediana:.3f}")
-    print(f"elegido: {d['id']}; plagdet {puntos[k]:.3f}; {len(parrafos)} párrafos; "
-          f"{d['largo']} caracteres; {len(ventanas)} ventanas")  # fmt: skip
+    print(
+        f"elegido: {d['id']}; plagdet {puntos[k]:.3f}; {len(parrafos)} párrafos; "
+        f"{d['largo']} caracteres; {len(ventanas)} ventanas"
+    )
     print("fragmentos insertados (inicio, fin, palabras aprox., % detectado):")
     for a, b in d["casos"]:
         print(f"  {a:>8} {b:>8} {(b - a) // 6:>6} {100 * solape(a, b, tramos) / (b - a):5.0f}%")
@@ -62,13 +64,25 @@ def main(destino: Path) -> None:
 
     fig, ax = plt.subplots(figsize=(7.5, 3.4))
     for i, (a, b) in enumerate(d["casos"]):
-        ax.axvspan(a / 1000, b / 1000, color="#f4a261", alpha=0.35, lw=0,
-                   label="Fragmento insertado" if i == 0 else None)  # fmt: skip
+        ax.axvspan(
+            a / 1000,
+            b / 1000,
+            color="#f4a261",
+            alpha=0.35,
+            lw=0,
+            label="Fragmento insertado" if i == 0 else None,
+        )
     ax.plot(centros, suave, color="#2a6f97", lw=1.4, label="Probabilidad suavizada")
     ax.axhline(e["umbral"], color="#444", ls="--", lw=1, label=f"Umbral ({e['umbral']:.3f})")
     for i, (a, b) in enumerate(tramos):
-        ax.plot([a / 1000, b / 1000], [-0.04, -0.04], color="#c0392b", lw=5, solid_capstyle="butt",
-                label="Tramo señalado" if i == 0 else None)  # fmt: skip
+        ax.plot(
+            [a / 1000, b / 1000],
+            [-0.04, -0.04],
+            color="#c0392b",
+            lw=5,
+            solid_capstyle="butt",
+            label="Tramo señalado" if i == 0 else None,
+        )
     ax.set_xlim(0, d["largo"] / 1000)
     ax.set_ylim(-0.08, 1)
     ax.set_xlabel("Posición en el documento (miles de caracteres)")

@@ -39,9 +39,8 @@ PUBLICADOS = [
     ("Kestemont et al.", "no supervisado", 0.17, 0.11, 0.43, 1.03),
     ("Akiva", "no supervisado", 0.08, 0.07, 0.13, 1.05),
     ("Rao et al.", "no supervisado", 0.07, 0.08, 0.11, 1.48),
-    ("Bensalem et al. 2014, cuadro 2", "supervisado", 0.28, 0.22, 0.50,
-     1.13),
-]  # fmt: skip
+    ("Bensalem et al. 2014, cuadro 2", "supervisado", 0.28, 0.22, 0.50, 1.13),
+]
 
 
 def preparar(procesos: int, max_docs: int = 0) -> list[dict]:
@@ -104,9 +103,14 @@ def no_supervisados(docs: list[dict], pliegue: np.ndarray, procesos: int):
             for i, d in zip(prueba, aplicar(funcion(elegidos, *args), regla, umbral)):
                 dets[i] = d
             elecciones.append(
-                {"familia": familia, "pliegue": k, "variante": nombre, "umbral": umbral,
-                 "plagdet_ajuste": valor}
-            )  # fmt: skip
+                {
+                    "familia": familia,
+                    "pliegue": k,
+                    "variante": nombre,
+                    "umbral": umbral,
+                    "plagdet_ajuste": valor,
+                }
+            )
         salida[familia] = (dets, elecciones)
         frecuente = pd.Series([e["variante"] for e in elecciones]).mode()[0]
         print(f"  {familia}: {frecuente}", flush=True)
@@ -146,9 +150,14 @@ def supervisado(docs: list[dict], pliegue: np.ndarray, semilla: int, procesos: i
         for i, d in zip(prueba, aplicar(sistema, "global", umbral)):
             dets[i] = d
         elecciones.append(
-            {"familia": "supervisado", "pliegue": k, "variante": f"{nombre}|{tam}",
-             "umbral": umbral, "plagdet_ajuste": valor}
-        )  # fmt: skip
+            {
+                "familia": "supervisado",
+                "pliegue": k,
+                "variante": f"{nombre}|{tam}",
+                "umbral": umbral,
+                "plagdet_ajuste": valor,
+            }
+        )
         print(f"  pliegue {k}: {nombre} {tam} ({time.time() - inicio:.0f} s)", flush=True)
     return dets, elecciones
 
@@ -212,12 +221,21 @@ def ejecutar_pan11(p: Parametros, prueba: int = 0, verificar: str = "", raiz=DIR
         m = {k: float(v) for k, v in medidas_de_conteos(c.sum(axis=0)).items()}
         inf, sup = np.quantile(bolsa[sistema][1], [0.025, 0.975])
         filas.append(
-            {"paradigma": paradigma, "particion": "PAN-PC-11 (CV 10 por autor)",
-             "nivel": "intrinseco", "metodo": sistema, "metrica": "plagdet",
-             "valor": m["plagdet"], "ic95_inf": float(inf), "ic95_sup": float(sup),
-             "precision": m["precision"], "recall": m["recall"],
-             "granularidad": m["granularidad"], "notas": variante}
-        )  # fmt: skip
+            {
+                "paradigma": paradigma,
+                "particion": "PAN-PC-11 (CV 10 por autor)",
+                "nivel": "intrinseco",
+                "metodo": sistema,
+                "metrica": "plagdet",
+                "valor": m["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": m["precision"],
+                "recall": m["recall"],
+                "granularidad": m["granularidad"],
+                "notas": variante,
+            }
+        )
         todas += [
             {"sistema": sistema, "documento": doc["id"], "pliegue": int(k), "inicio": a, "fin": b}
             for doc, k, tramos in zip(docs, pliegue, d)
@@ -237,9 +255,13 @@ def ejecutar_pan11(p: Parametros, prueba: int = 0, verificar: str = "", raiz=DIR
             - medidas_de_conteos(bolsa[b][0].sum(0))["plagdet"]
         )
         contrastes.append(
-            {"contraste": f"{a} − {b}", "diferencia": float(puntual), "ic95_inf": float(inf),
-             "ic95_sup": float(sup)}
-        )  # fmt: skip
+            {
+                "contraste": f"{a} − {b}",
+                "diferencia": float(puntual),
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+            }
+        )
 
     corrida.registrar(filas)
     corrida.guardar_json("tiempos.json", tiempos)
@@ -258,8 +280,17 @@ def _reporte(destino: Path, r: pd.DataFrame, contrastes: pd.DataFrame, docs: lis
         columns=["sistema", "paradigma", "plagdet", "precision", "recall", "granularidad"],
     )
     t = r.sort_values("valor", ascending=False)
-    columnas = ["metodo", "paradigma", "notas", "valor", "ic95_inf", "ic95_sup", "precision",
-                "recall", "granularidad"]  # fmt: skip
+    columnas = [
+        "metodo",
+        "paradigma",
+        "notas",
+        "valor",
+        "ic95_inf",
+        "ic95_sup",
+        "precision",
+        "recall",
+        "granularidad",
+    ]
     texto = [
         "# PAN-PC-11: detección intrínseca",
         f"{len(docs)} documentos, {sum(len(d['casos']) for d in docs)} casos. Reglas y enmienda "

@@ -1,3 +1,5 @@
+"""Pruebas de las medidas de PAN (precisión, cobertura, granularidad y plagdet)."""
+
 import numpy as np
 import pytest
 

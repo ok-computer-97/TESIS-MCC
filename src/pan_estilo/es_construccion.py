@@ -319,9 +319,13 @@ def construir(
                     receta["reservas"] += es_reserva
                     insertos.append((caso["posicion"], donantes[i].texto(*encontrado)))
                     usados.append(
-                        {**caso, "donante": donan[i].clave, "oraciones": list(encontrado),
-                         "reserva": es_reserva}
-                    )  # fmt: skip
+                        {
+                            **caso,
+                            "donante": donan[i].clave,
+                            "oraciones": list(encontrado),
+                            "reserva": es_reserva,
+                        }
+                    )
                     receta["licencias"][donan[i].clave] = donan[i].licencia
                 texto, desfases = ensamblar(t.parrafos[a:b], insertos)
                 for u, (inicio, longitud), (_, pasaje) in zip(usados, desfases, insertos):
@@ -332,10 +336,16 @@ def construir(
                 )
                 registro = registros.setdefault(
                     j,
-                    {"id": nombre, "parte": parte, "anfitriona": t.clave, "area": t.area,
-                     "tramo": [a, b], "palabras": sum(len(p.split()) for p in t.parrafos[a:b]),
-                     "variantes": {}},
-                )  # fmt: skip
+                    {
+                        "id": nombre,
+                        "parte": parte,
+                        "anfitriona": t.clave,
+                        "area": t.area,
+                        "tramo": [a, b],
+                        "palabras": sum(len(p.split()) for p in t.parrafos[a:b]),
+                        "variantes": {},
+                    },
+                )
                 registro["variantes"][variante] = {
                     "sha256": hashlib.sha256(texto.encode("utf-8")).hexdigest(),
                     "casos": usados,

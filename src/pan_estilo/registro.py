@@ -23,19 +23,50 @@ from .config import RAIZ
 
 DIR_EXPERIMENTOS = RAIZ / "experimentos"
 COLUMNAS = [
-    "run_id", "fecha", "paradigma", "dataset", "particion", "nivel", "metodo", "metrica",
-    "valor", "ic95_inf", "ic95_sup", "precision", "recall", "granularidad", "semilla",
-    "sha_codigo", "sha_lock", "notas",
-]  # fmt: skip
-PAQUETES = ("numpy", "scipy", "pandas", "scikit-learn", "spacy", "en-core-web-sm",
-            "es-core-news-lg", "rapidfuzz",
-            "torch", "transformers")  # fmt: skip
+    "run_id",
+    "fecha",
+    "paradigma",
+    "dataset",
+    "particion",
+    "nivel",
+    "metodo",
+    "metrica",
+    "valor",
+    "ic95_inf",
+    "ic95_sup",
+    "precision",
+    "recall",
+    "granularidad",
+    "semilla",
+    "sha_codigo",
+    "sha_lock",
+    "notas",
+]
+PAQUETES = (
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "spacy",
+    "en-core-web-sm",
+    "es-core-news-lg",
+    "rapidfuzz",
+    "torch",
+    "transformers",
+)
 
 
 def archivos_de_codigo() -> list[Path]:
     """Todo lo necesario para repetir una corrida (sin datos ni resultados)."""
-    patrones = ("src/**/*.py", "tests/*.py", "referencias/*", "*.md", "pyproject.toml",
-                "uv.lock", ".python-version")  # fmt: skip
+    patrones = (
+        "src/**/*.py",
+        "tests/*.py",
+        "referencias/*",
+        "*.md",
+        "pyproject.toml",
+        "uv.lock",
+        ".python-version",
+    )
     return sorted({r for p in patrones for r in RAIZ.glob(p) if r.is_file()})
 
 
@@ -148,28 +179,49 @@ def importar_anteriores(salidas: Path, raiz: Path = DIR_EXPERIMENTOS) -> int:
     for f in t.itertuples():
         sup = f.metodo == "supervisado_combinado"
         filas.append(
-            dict(run_id="retro-evaluar", paradigma="supervisado" if sup else "no_supervisado",
-                 particion="validation", nivel=f.nivel, metodo=f"{f.metodo}|{f.regla}",
-                 valor=f.f1_macro, ic95_inf=f.ic95_inf, ic95_sup=f.ic95_sup,
-                 precision=f.precision_cambio, recall=f.recall_cambio)
-        )  # fmt: skip
+            dict(
+                run_id="retro-evaluar",
+                paradigma="supervisado" if sup else "no_supervisado",
+                particion="validation",
+                nivel=f.nivel,
+                metodo=f"{f.metodo}|{f.regla}",
+                valor=f.f1_macro,
+                ic95_inf=f.ic95_inf,
+                ic95_sup=f.ic95_sup,
+                precision=f.precision_cambio,
+                recall=f.recall_cambio,
+            )
+        )
     t = pd.read_csv(salidas / "propuesta" / "resumen.csv")
     for f in t[t.sistema.str.startswith("propuesta")].itertuples():
         inf, sup = (float(x) for x in f.ic95.strip("[]").split(","))
         filas.append(
-            dict(run_id="retro-propuesta", paradigma="no_supervisado", particion="validation",
-                 nivel=f.nivel, metodo=f"{f.sistema}: {f.variante}|{f.regla}", valor=f.f1_macro,
-                 ic95_inf=inf, ic95_sup=sup)
-        )  # fmt: skip
+            dict(
+                run_id="retro-propuesta",
+                paradigma="no_supervisado",
+                particion="validation",
+                nivel=f.nivel,
+                metodo=f"{f.sistema}: {f.variante}|{f.regla}",
+                valor=f.f1_macro,
+                ic95_inf=inf,
+                ic95_sup=sup,
+            )
+        )
     t = pd.read_csv(salidas / "propuesta_v2" / "resumen_reserva.csv")
     for f in t.itertuples():
         sup = f.sistema == "supervisado"
         filas.append(
-            dict(run_id="retro-propuesta-v2",
-                 paradigma="supervisado" if sup else "no_supervisado",
-                 particion="train[7000:9250]", nivel=f.nivel, metodo=f"{f.sistema}: {f.variante}",
-                 valor=f.f1_macro, precision=f.precision_cambio, recall=f.recall_cambio)
-        )  # fmt: skip
+            dict(
+                run_id="retro-propuesta-v2",
+                paradigma="supervisado" if sup else "no_supervisado",
+                particion="train[7000:9250]",
+                nivel=f.nivel,
+                metodo=f"{f.sistema}: {f.variante}",
+                valor=f.f1_macro,
+                precision=f.precision_cambio,
+                recall=f.recall_cambio,
+            )
+        )
     tabla = pd.DataFrame(filas).assign(dataset="pan26", metrica="f1_macro", semilla=42, notas=nota)
     anexar(tabla, raiz / "registro.csv")
     return len(tabla)

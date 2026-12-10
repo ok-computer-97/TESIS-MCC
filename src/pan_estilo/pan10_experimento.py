@@ -61,8 +61,13 @@ GRUPOS = ("multi", "clases", "estilo", "palabras")
 def preparar(corpus: str, procesos: int, max_docs: int = 0) -> list[dict]:
     """Rasgos de un corpus. El nombre del corpus y la huella del código forman la caché."""
     src = RAIZ / "src" / "pan_estilo"
-    archivos = ["pan10_rasgos.py", "pan11_rasgos.py", "pan11_datos.py", "analisis_v2.py",
-                f"{corpus}_datos.py"]  # fmt: skip
+    archivos = [
+        "pan10_rasgos.py",
+        "pan11_rasgos.py",
+        "pan11_datos.py",
+        "analisis_v2.py",
+        f"{corpus}_datos.py",
+    ]
     rutas = sorted({src / n for n in archivos})
     if corpus == "pan10":
         rutas.append(pan10_datos.SELECCION)
@@ -149,24 +154,41 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
         inicio = time.time()
         r = d.evaluar(c)
         inf, sup = np.quantile(r["bolsa"], [0.025, 0.975])
-        info = {"paso": paso, "cambio": nombre, "plagdet": r["plagdet"],
-                "precision": r["precision"], "recall": r["recall"],
-                "granularidad": r["granularidad"]}  # fmt: skip
+        info = {
+            "paso": paso,
+            "cambio": nombre,
+            "plagdet": r["plagdet"],
+            "precision": r["precision"],
+            "recall": r["recall"],
+            "granularidad": r["granularidad"],
+        }
         acepta = None
         if anterior is not None:
             dif = np.quantile(r["bolsa"] - anterior["bolsa"], [0.025, 0.975])
             mejora = r["plagdet"] - anterior["plagdet"]
             acepta = bool(mejora >= MEJORA_MINIMA and dif[0] > 0)
-            info |= {"diferencia": mejora, "dif_inf": float(dif[0]), "dif_sup": float(dif[1]),
-                     "aceptado": acepta}  # fmt: skip
+            info |= {
+                "diferencia": mejora,
+                "dif_inf": float(dif[0]),
+                "dif_sup": float(dif[1]),
+                "aceptado": acepta,
+            }
         pasos.append(info)
         filas.append(
-            {"particion": "PAN-PC-10 desarrollo (CV 10 por autor, equilibrado)",
-             "nivel": "intrinseco", "metodo": f"{paso} {nombre}", "metrica": "plagdet",
-             "valor": r["plagdet"], "ic95_inf": float(inf), "ic95_sup": float(sup),
-             "precision": r["precision"], "recall": r["recall"],
-             "granularidad": r["granularidad"], "notas": json.dumps(c)}
-        )  # fmt: skip
+            {
+                "particion": "PAN-PC-10 desarrollo (CV 10 por autor, equilibrado)",
+                "nivel": "intrinseco",
+                "metodo": f"{paso} {nombre}",
+                "metrica": "plagdet",
+                "valor": r["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "granularidad": r["granularidad"],
+                "notas": json.dumps(c),
+            }
+        )
         extra = "" if acepta is None else f" dif {info['diferencia']:+.4f} aceptado={acepta}"
         print(
             f"[{paso} {nombre}] plagdet {r['plagdet']:.4f} P {r['precision']:.3f} "
@@ -191,8 +213,11 @@ def desarrollar(p: Parametros, prueba: int = 0, raiz: Path = DIR_EXPERIMENTOS) -
 
     corrida.registrar(filas)
     corrida.guardar_json("diseno.json", {"solo_estilo": config, "estilo_palabras": con_palabras})
-    texto = ["# Desarrollo en PAN-PC-10", _tabla_md(pd.DataFrame(pasos).fillna("")),
-             f"Diseño congelado: `{json.dumps(config)}` y la versión con palabras."]  # fmt: skip
+    texto = [
+        "# Desarrollo en PAN-PC-10",
+        _tabla_md(pd.DataFrame(pasos).fillna("")),
+        f"Diseño congelado: `{json.dumps(config)}` y la versión con palabras.",
+    ]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
     return corrida.dir
 
@@ -225,8 +250,15 @@ def _final_supervisado(dev: Desarrollo, nuevos: list[dict], c: dict, p: Parametr
         else []
         for d, s, q in zip(nuevos, nuevas, p_nuevos)
     ]
-    eleccion = {**c, "suavizado": ancho, "hueco": hueco, "minimo": minimo, "umbral": umbral,
-                "compuerta_umbral": g, "plagdet_pan10": valor}  # fmt: skip
+    eleccion = {
+        **c,
+        "suavizado": ancho,
+        "hueco": hueco,
+        "minimo": minimo,
+        "umbral": umbral,
+        "compuerta_umbral": g,
+        "plagdet_pan10": valor,
+    }
     return dets, eleccion, {"ventanas": modelo, "compuerta": segundo}
 
 
@@ -290,13 +322,21 @@ def evaluar_final(
         valores[nombre] = m["plagdet"]
         inf, sup = np.quantile(bolsa[nombre], [0.025, 0.975])
         filas.append(
-            {"paradigma": paradigma, "particion": "PAN-PC-11 (ajustado solo en PAN-PC-10)",
-             "nivel": "intrinseco", "metodo": nombre, "metrica": "plagdet",
-             "valor": m["plagdet"], "ic95_inf": float(inf), "ic95_sup": float(sup),
-             "precision": m["precision"], "recall": m["recall"],
-             "granularidad": m["granularidad"],
-             "notas": json.dumps(elecciones.get(nombre, "parámetros del artículo"))}
-        )  # fmt: skip
+            {
+                "paradigma": paradigma,
+                "particion": "PAN-PC-11 (ajustado solo en PAN-PC-10)",
+                "nivel": "intrinseco",
+                "metodo": nombre,
+                "metrica": "plagdet",
+                "valor": m["plagdet"],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+                "precision": m["precision"],
+                "recall": m["recall"],
+                "granularidad": m["granularidad"],
+                "notas": json.dumps(elecciones.get(nombre, "parámetros del artículo")),
+            }
+        )
         todas += [
             {"sistema": nombre, "documento": d["id"], "inicio": a, "fin": b}
             for d, tramos in zip(nuevos, dets)
@@ -306,9 +346,13 @@ def evaluar_final(
     for a, b in (("estilo_palabras", "solo_estilo"), ("solo_estilo", "oberreuter_replica")):
         inf, sup = np.quantile(bolsa[a] - bolsa[b], [0.025, 0.975])
         contrastes.append(
-            {"contraste": f"{a} − {b}", "diferencia": valores[a] - valores[b],
-             "ic95_inf": float(inf), "ic95_sup": float(sup)}
-        )  # fmt: skip
+            {
+                "contraste": f"{a} − {b}",
+                "diferencia": valores[a] - valores[b],
+                "ic95_inf": float(inf),
+                "ic95_sup": float(sup),
+            }
+        )
 
     corrida.registrar(filas)
     corrida.guardar_json("elecciones.json", elecciones)
@@ -319,8 +363,16 @@ def evaluar_final(
         PUBLICADOS,
         columns=["sistema", "paradigma", "plagdet", "precision", "recall", "granularidad"],
     )
-    columnas = ["metodo", "paradigma", "valor", "ic95_inf", "ic95_sup", "precision", "recall",
-                "granularidad"]  # fmt: skip
+    columnas = [
+        "metodo",
+        "paradigma",
+        "valor",
+        "ic95_inf",
+        "ic95_sup",
+        "precision",
+        "recall",
+        "granularidad",
+    ]
     texto = [
         "# PAN-PC-11 ajustando solo en PAN-PC-10",
         f"{len(nuevos)} documentos. Reglas en `PAN10.md`. Métrica de implementación propia.",

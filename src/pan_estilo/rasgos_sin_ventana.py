@@ -32,8 +32,9 @@ def distancias(ventanas: sparse.csr_matrix, documento: np.ndarray, sin_ventana: 
     resto_total = documento.sum() - total_v
     resto = documento[v.indices] - v.data  # D - w en las columnas de la ventana
     f_a = v.data / total_v[filas]
-    f_b = np.divide(resto, resto_total[filas], out=np.zeros_like(resto),
-                    where=resto_total[filas] > 0)  # fmt: skip
+    f_b = np.divide(
+        resto, resto_total[filas], out=np.zeros_like(resto), where=resto_total[filas] > 0
+    )
 
     punto_wd = np.bincount(filas, v.data * documento[v.indices], n)
     w2 = np.bincount(filas, v.data**2, n)
@@ -44,8 +45,9 @@ def distancias(ventanas: sparse.csr_matrix, documento: np.ndarray, sin_ventana: 
 
     termino = (2 * (f_a - f_b) / (f_a + f_b)) ** 2
     n_rasgos = np.diff(v.indptr)
-    nd1 = np.divide(np.bincount(filas, termino, n), 4 * n_rasgos, out=np.zeros(n),
-                    where=n_rasgos > 0)  # fmt: skip
+    nd1 = np.divide(
+        np.bincount(filas, termino, n), 4 * n_rasgos, out=np.zeros(n), where=n_rasgos > 0
+    )
     vacia = resto_total <= 0  # la ventana es todo el documento
     coseno[vacia], nd1[vacia] = np.nan, np.nan
     return coseno, nd1
@@ -57,9 +59,7 @@ def ventanas_x(texto: str, oraciones, tokens, sin_ventana: bool) -> dict:
     palabras = np.array([(m.start(), m.end()) for m in p11._PALABRA.finditer(texto)])
     n_bloques = max(-(-len(palabras) // p11.BLOQUE), 1)
     limites = palabras[:: p11.BLOQUE, 0]
-    fines_bloque = np.append(palabras[p11.BLOQUE - 1 :: p11.BLOQUE, 1], palabras[-1, 1])[
-        :n_bloques
-    ]
+    fines_bloque = np.append(palabras[p11.BLOQUE - 1 :: p11.BLOQUE, 1], palabras[-1, 1])[:n_bloques]
 
     def bloque_de(posiciones):
         return np.clip(np.searchsorted(limites, posiciones, side="right") - 1, 0, n_bloques - 1)
@@ -80,9 +80,15 @@ def ventanas_x(texto: str, oraciones, tokens, sin_ventana: bool) -> dict:
 
     resumenes = [resumir_tokens([_Token(*t) for t in b]) for b in por_bloque]
     upos = [r[0] for r in resumenes]
-    cadenas = {"car": crudo, "pos": upos, "func": crudo, "punt": crudo,
-               "funcsec": [r[1] for r in resumenes], "mascara": [r[2] for r in resumenes],
-               "pos3": upos}  # fmt: skip
+    cadenas = {
+        "car": crudo,
+        "pos": upos,
+        "func": crudo,
+        "punt": crudo,
+        "funcsec": [r[1] for r in resumenes],
+        "mascara": [r[2] for r in resumenes],
+        "pos3": upos,
+    }
     conteos = {v: p11._VECTORIZADORES[v].transform(cadenas[v]) for v in p11.VISTAS}
 
     b_oracion = bloque_de([o[0] for o in oraciones])
@@ -100,8 +106,9 @@ def ventanas_x(texto: str, oraciones, tokens, sin_ventana: bool) -> dict:
     media = np.divide(s_v, n_o, out=np.full(len(n_o), media_doc), where=n_o > 0)
     if sin_ventana:
         n_resto = numero.sum() - n_o
-        referencia = np.divide(suma.sum() - s_v, n_resto, out=np.full(len(n_o), np.nan),
-                               where=n_resto > 0)  # fmt: skip
+        referencia = np.divide(
+            suma.sum() - s_v, n_resto, out=np.full(len(n_o), np.nan), where=n_resto > 0
+        )
     else:
         referencia = media_doc
     columnas["long"] = np.abs(media - referencia) / np.maximum(media + referencia, 1)
@@ -170,11 +177,18 @@ def nuevos(texto: str, sin_ventana: bool) -> dict:
     total = np.maximum(np.asarray(w.sum(axis=1)).ravel(), 1)
     distintas = np.diff(w.indptr)
     unicas = np.asarray((w == 1).sum(axis=1)).ravel()
-    estilo = np.column_stack([
-        letras / np.maximum(n, 1), largas / np.maximum(n, 1), func / np.maximum(n, 1),
-        mayus / np.maximum(letras, 1), digitos / np.maximum(caracteres, 1),
-        signos / np.maximum(caracteres, 1), distintas / total, unicas / total,
-    ])  # fmt: skip
+    estilo = np.column_stack(
+        [
+            letras / np.maximum(n, 1),
+            largas / np.maximum(n, 1),
+            func / np.maximum(n, 1),
+            mayus / np.maximum(letras, 1),
+            digitos / np.maximum(caracteres, 1),
+            signos / np.maximum(caracteres, 1),
+            distintas / total,
+            unicas / total,
+        ]
+    )
     return {
         "clases": _clases(m @ trigramas, f_trigramas, sin_ventana).astype(np.float32),
         "estilo": estilo.astype(np.float32),

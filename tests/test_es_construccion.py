@@ -1,3 +1,5 @@
+"""Pruebas del conjunto en español: desfases, autores, límites y reproducibilidad."""
+
 import numpy as np
 import pytest
 

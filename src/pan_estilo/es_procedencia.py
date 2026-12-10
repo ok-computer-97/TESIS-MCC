@@ -10,7 +10,6 @@ import gzip
 import hashlib
 import json
 import re
-import time
 from collections import defaultdict
 from multiprocessing import get_context
 from pathlib import Path
@@ -36,7 +35,6 @@ from .es_descarga import anio, area, clave, cumple, descargar_pdf, preparar_text
 from .es_experimento import detectar
 from .es_propuesta import probabilidades, ruta_receta, sin_texto_visto
 from .es_rasgos import activar, rasgos_documento
-from .pan10_experimento import _bootstrap
 from .pan11_datos import leer_documento
 from .pan11_medidas import conteos_documento, medidas_de_conteos
 from .pan11_sistemas import conteos
@@ -95,10 +93,18 @@ def descargar_parejas() -> None:
                     estado, palabras = preparar_texto(r)
                 licencia = next(x for x in r["rights"] if "creativecommons.org/licenses" in x)
                 escritor.writerow(
-                    {"clave": clave(r), "pareja": pareja, "repositorio": r["repositorio"],
-                     "area": area(r), "anio": anio(r), "licencia": licencia, "oai": r["oai"],
-                     "estado": estado, "palabras": palabras}
-                )  # fmt: skip
+                    {
+                        "clave": clave(r),
+                        "pareja": pareja,
+                        "repositorio": r["repositorio"],
+                        "area": area(r),
+                        "anio": anio(r),
+                        "licencia": licencia,
+                        "oai": r["oai"],
+                        "estado": estado,
+                        "palabras": palabras,
+                    }
+                )
                 f.flush()
             if (k + 1) % 10 == 0:
                 print(f"  {k + 1}/{len(lista)} autores", flush=True)
@@ -139,12 +145,20 @@ def reconstruir(t: dict[str, Tesis], d: dict, variante: str) -> tuple[str, list]
 def similitud_prueba(t: dict[str, Tesis], receta: dict) -> pd.DataFrame:
     """Similitud TF-IDF anfitriona-donante de cada caso, con el ajuste de `construir` (C5)."""
     hosts = [(d, t[d["anfitriona"]]) for d in receta["documentos"]]
-    donantes = sorted({c["donante"] for d in receta["documentos"]
-                       for v in d["variantes"].values() for c in v["casos"]}
-                      | (set(t) - {d["anfitriona"] for d in receta["documentos"]}))  # fmt: skip
+    donantes = sorted(
+        {
+            c["donante"]
+            for d in receta["documentos"]
+            for v in d["variantes"].values()
+            for c in v["casos"]
+        }
+        | (set(t) - {d["anfitriona"] for d in receta["documentos"]})
+    )
     vec = TfidfVectorizer(sublinear_tf=True, stop_words=sorted(VACIAS_ES), min_df=2)
-    m = vec.fit_transform([" ".join(h.parrafos[slice(*d["tramo"])]) for d, h in hosts]
-                          + [" ".join(t[k].parrafos) for k in donantes])  # fmt: skip
+    m = vec.fit_transform(
+        [" ".join(h.parrafos[slice(*d["tramo"])]) for d, h in hosts]
+        + [" ".join(t[k].parrafos) for k in donantes]
+    )
     fila_donante = {k: len(hosts) + i for i, k in enumerate(donantes)}
     filas = []
     for j, (d, _) in enumerate(hosts):
@@ -174,22 +188,25 @@ def construir_mismo_documento(semilla: int = 42) -> dict:
         h = t[d["anfitriona"]]
         a, b = d["tramo"]
         # Antes y después del tramo por separado: un pasaje nunca cruza el hueco
-        partes = [(lado, Donante(Tesis(h.clave, h.area, h.licencia, ps)))
-                  for lado, ps in (("antes", h.parrafos[:a]), ("despues", h.parrafos[b:]))
-                  if ps]  # fmt: skip
+        partes = [
+            (lado, Donante(Tesis(h.clave, h.area, h.licencia, ps)))
+            for lado, ps in (("antes", h.parrafos[:a]), ("despues", h.parrafos[b:]))
+            if ps
+        ]
         azar = np.random.default_rng([semilla, 7, j])
         insertos, usados = [], []
         for c in casos:
             encontrado = None
             for k in azar.permutation(len(partes)).tolist():
-                if (encontrado := partes[k][1].pasaje(c["categoria"], c["objetivo"], azar)):
+                if encontrado := partes[k][1].pasaje(c["categoria"], c["objetivo"], azar):
                     break
             if not encontrado:
                 break
             insertos.append((c["posicion"], partes[k][1].texto(*encontrado)))
-            usados.append({k2: c[k2] for k2 in ("posicion", "categoria", "objetivo")}
-                          | {"donante": h.clave, "parte_fuera": partes[k][0],
-                             "oraciones": list(encontrado)})  # fmt: skip
+            usados.append(
+                {k2: c[k2] for k2 in ("posicion", "categoria", "objetivo")}
+                | {"donante": h.clave, "parte_fuera": partes[k][0], "oraciones": list(encontrado)}
+            )
         if len(usados) < len(casos):
             salida["excluidos"].append(d["id"])
             continue
@@ -197,8 +214,9 @@ def construir_mismo_documento(semilla: int = 42) -> dict:
         for u, (inicio, longitud), (_, pasaje) in zip(usados, desfases, insertos):
             u.update(inicio=inicio, longitud=longitud, palabras=len(pasaje.split()))
         sha = _escribir(destino, d["id"], h.clave, texto, usados)
-        salida["documentos"].append({"id": d["id"], "anfitriona": h.clave, "sha256": sha,
-                                     "casos": usados})  # fmt: skip
+        salida["documentos"].append(
+            {"id": d["id"], "anfitriona": h.clave, "sha256": sha, "casos": usados}
+        )
     ruta_receta("control_mismo_documento").write_text(
         json.dumps(salida, indent=1, ensure_ascii=False), encoding="utf-8"
     )
@@ -217,8 +235,9 @@ def construir_mismo_autor(semilla: int = 42) -> dict:
     por_pareja = defaultdict(list)
     for x in tesis:
         por_pareja[pareja_de[x.clave]].append(x)
-    completas = {k: sorted(v, key=lambda x: x.clave) for k, v in sorted(por_pareja.items())
-                 if len(v) == 2}  # fmt: skip
+    completas = {
+        k: sorted(v, key=lambda x: x.clave) for k, v in sorted(por_pareja.items()) if len(v) == 2
+    }
     todas = [x for v in completas.values() for x in v]
     vec = TfidfVectorizer(sublinear_tf=True, stop_words=sorted(VACIAS_ES), min_df=2)
     m = vec.fit_transform([" ".join(x.parrafos) for x in todas])
@@ -233,16 +252,31 @@ def construir_mismo_autor(semilla: int = 42) -> dict:
         # Otro autor: la tesis más parecida a la anfitriona, primero de su misma área
         otras = [x for x in todas if pareja_de[x.clave] != pareja]
         sim = (m[fila[anfitriona.clave]] @ m[[fila[x.clave] for x in otras]].T).toarray()[0]
-        orden = sorted(range(len(otras)), key=lambda i: (
-            otras[i].area != anfitriona.area, otras[i].area[0] != anfitriona.area[0], -sim[i]))
+        orden = sorted(
+            range(len(otras)),
+            key=lambda i: (
+                otras[i].area != anfitriona.area,
+                otras[i].area[0] != anfitriona.area[0],
+                -sim[i],
+            ),
+        )
         ajena = otras[orden[0]]
         nombre = f"suspicious-document{n:05d}"
-        registro = {"id": nombre, "pareja": pareja, "anfitriona": anfitriona.clave,
-                    "area": anfitriona.area, "tramo": [a, b], "palabras": palabras,
-                    "variantes": {}}  # fmt: skip
+        registro = {
+            "id": nombre,
+            "pareja": pareja,
+            "anfitriona": anfitriona.clave,
+            "area": anfitriona.area,
+            "tramo": [a, b],
+            "palabras": palabras,
+            "variantes": {},
+        }
         ok = True
-        for variante, donante in (("mismo_autor", propia), ("otro_autor", ajena),
-                                  ("ninguna", None)):  # fmt: skip
+        for variante, donante in (
+            ("mismo_autor", propia),
+            ("otro_autor", ajena),
+            ("ninguna", None),
+        ):
             sorteo = np.random.default_rng([semilla, n, len(variante)])
             insertos, usados = [], []
             if donante is not None:
@@ -259,13 +293,17 @@ def construir_mismo_autor(semilla: int = 42) -> dict:
             texto, desfases = ensamblar(anfitriona.parrafos[a:b], insertos)
             for u, (inicio, longitud), (_, pasaje) in zip(usados, desfases, insertos):
                 u.update(inicio=inicio, longitud=longitud, palabras=len(pasaje.split()))
-            sim_d = (float((m[fila[anfitriona.clave]] @ m[fila[donante.clave]].T).toarray()[0, 0])
-                     if donante is not None else None)  # fmt: skip
+            sim_d = (
+                float((m[fila[anfitriona.clave]] @ m[fila[donante.clave]].T).toarray()[0, 0])
+                if donante is not None
+                else None
+            )
             registro["variantes"][variante] = {
                 "sha256": _escribir(destino / variante, nombre, anfitriona.clave, texto, usados),
-                "casos": usados, "similitud_donante": sim_d,
+                "casos": usados,
+                "similitud_donante": sim_d,
                 "misma_area": donante is not None and donante.area == anfitriona.area,
-            }  # fmt: skip
+            }
         if ok:
             salida["documentos"].append(registro)
         else:
@@ -276,8 +314,11 @@ def construir_mismo_autor(semilla: int = 42) -> dict:
     ruta_receta("control_mismo_autor").write_text(
         json.dumps(salida, indent=1, ensure_ascii=False), encoding="utf-8"
     )
-    return {"parejas_completas": len(completas), "documentos": len(salida["documentos"]),
-            "excluidos": len(salida["excluidos"])}  # fmt: skip
+    return {
+        "parejas_completas": len(completas),
+        "documentos": len(salida["documentos"]),
+        "excluidos": len(salida["excluidos"]),
+    }
 
 
 # ---------------------------------------------------------------- evaluación
@@ -285,14 +326,17 @@ def construir_mismo_autor(semilla: int = 42) -> dict:
 
 def _rasgos(carpeta: Path, procesos: int) -> list[dict]:
     rutas = sorted(carpeta.glob("*.xml"))
-    sello = hashlib.sha256(b"".join(r.read_bytes() + r.with_suffix(".txt").read_bytes()
-                                    for r in rutas)).hexdigest()[:16]  # fmt: skip
+    sello = hashlib.sha256(
+        b"".join(r.read_bytes() + r.with_suffix(".txt").read_bytes() for r in rutas)
+    ).hexdigest()[:16]
     cache = DIR_CACHE / f"control-{carpeta.parent.name}-{carpeta.name}-{sello}.joblib"
     if cache.exists():
         return joblib.load(cache)
     with get_context("spawn").Pool(procesos, initializer=activar) as pool:
-        salida = sorted(pool.imap_unordered(rasgos_documento, [leer_documento(r) for r in rutas]),
-                        key=lambda r: r["id"])  # fmt: skip
+        salida = sorted(
+            pool.imap_unordered(rasgos_documento, [leer_documento(r) for r in rutas]),
+            key=lambda r: r["id"],
+        )
     joblib.dump(salida, cache)
     return salida
 
@@ -318,15 +362,21 @@ def _resumen(docs, dets, p: Parametros) -> tuple[dict, np.ndarray]:
     m = {k: float(v) for k, v in medidas_de_conteos(c.sum(axis=0)).items()}
     casos, _ = _por_caso(docs, dets)
     marcados = np.array([bool(x) for x in dets])
-    salida = {"documentos": len(docs), "casos": int(c[:, 1].sum()), **m,
-              "cobertura_media_caso": float(casos[:, 0].mean()) if len(casos) else np.nan,
-              "casos_tocados": float(casos[:, 1].mean()) if len(casos) else np.nan,
-              "documentos_marcados": float(marcados.mean())}  # fmt: skip
+    salida = {
+        "documentos": len(docs),
+        "casos": int(c[:, 1].sum()),
+        **m,
+        "cobertura_media_caso": float(casos[:, 0].mean()) if len(casos) else np.nan,
+        "casos_tocados": float(casos[:, 1].mean()) if len(casos) else np.nan,
+        "documentos_marcados": float(marcados.mean()),
+    }
     return salida, c
 
 
 def _remuestreo(n: int, p: Parametros) -> np.ndarray:
-    return np.random.default_rng(p.semilla).multinomial(n, np.full(n, 1 / n), size=p.replicas_bootstrap)
+    return np.random.default_rng(p.semilla).multinomial(
+        n, np.full(n, 1 / n), size=p.replicas_bootstrap
+    )
 
 
 def _bootstrap_marcados(dets_a, dets_b, p: Parametros) -> dict:
@@ -335,8 +385,11 @@ def _bootstrap_marcados(dets_a, dets_b, p: Parametros) -> dict:
     mb = np.array([bool(x) for x in dets_b], dtype=float)
     r = _remuestreo(len(ma), p)
     inf, sup = np.quantile((r * (ma - mb)).sum(1) / len(ma), [0.025, 0.975])
-    return {"documentos_marcados_dif": float(ma.mean() - mb.mean()),
-            "documentos_marcados_inf": float(inf), "documentos_marcados_sup": float(sup)}  # fmt: skip
+    return {
+        "documentos_marcados_dif": float(ma.mean() - mb.mean()),
+        "documentos_marcados_inf": float(inf),
+        "documentos_marcados_sup": float(sup),
+    }
 
 
 def _bootstrap_casos(docs_a, dets_a, docs_b, dets_b, p: Parametros) -> dict:
@@ -350,14 +403,21 @@ def _bootstrap_casos(docs_a, dets_a, docs_b, dets_b, p: Parametros) -> dict:
         va = (r[:, ia] * ca[:, j]).sum(1) / r[:, ia].sum(1)
         vb = (r[:, ib] * cb[:, j]).sum(1) / r[:, ib].sum(1)
         inf, sup = np.nanquantile(va - vb, [0.025, 0.975])
-        salida |= {f"{nombre}_dif": float(ca[:, j].mean() - cb[:, j].mean()),
-                   f"{nombre}_inf": float(inf), f"{nombre}_sup": float(sup)}  # fmt: skip
+        salida |= {
+            f"{nombre}_dif": float(ca[:, j].mean() - cb[:, j].mean()),
+            f"{nombre}_inf": float(inf),
+            f"{nombre}_sup": float(sup),
+        }
     return salida | _bootstrap_marcados(dets_a, dets_b, p)
 
 
 def evaluar_controles(p: Parametros) -> Path:
-    corrida = Corrida("es-control-procedencia", "supervisado", "es-tesis",
-                      {**p.__dict__, "enmienda": "5", "exploratorio": True, "modelo": MEJORAS})  # fmt: skip
+    corrida = Corrida(
+        "es-control-procedencia",
+        "supervisado",
+        "es-tesis",
+        {**p.__dict__, "enmienda": "5", "exploratorio": True, "modelo": MEJORAS},
+    )
     modelo, e = _modelo()
     resultados, contrastes, notas = [], [], []
 
@@ -369,47 +429,87 @@ def evaluar_controles(p: Parametros) -> Path:
     control = _rasgos(DIR_CONTROL / "mismo_documento", p.procesos)
     base = [prueba[d["id"]] for d in control]
     dets = {}
-    for nombre, docs in (("mismo_documento", control), ("mismo_tema (otro autor)", base),
-                         ("sin inserción (prueba)", sin)):  # fmt: skip
+    for nombre, docs in (
+        ("mismo_documento", control),
+        ("mismo_tema (otro autor)", base),
+        ("sin inserción (prueba)", sin),
+    ):
         dets[nombre] = detectar(docs, probabilidades(modelo, docs, e, tuple(e["grupos"])), e)
         m, _ = _resumen(docs, dets[nombre], p)
         resultados.append({"control": "C7a", "variante": nombre, **m})
-    contrastes.append({"control": "C7a", "contraste": "otro autor − misma tesis",
-                       **_bootstrap_casos(base, dets["mismo_tema (otro autor)"], control,
-                                          dets["mismo_documento"], p)})  # fmt: skip
+    contrastes.append(
+        {
+            "control": "C7a",
+            "contraste": "otro autor − misma tesis",
+            **_bootstrap_casos(
+                base, dets["mismo_tema (otro autor)"], control, dets["mismo_documento"], p
+            ),
+        }
+    )
     receta_a = json.loads(ruta_receta("control_mismo_documento").read_text(encoding="utf-8"))
-    notas.append(f"C7a: {len(receta_a['documentos'])} documentos; "
-                 f"{len(receta_a['excluidos'])} excluidos por falta de texto fuera del tramo.")
+    notas.append(
+        f"C7a: {len(receta_a['documentos'])} documentos; "
+        f"{len(receta_a['excluidos'])} excluidos por falta de texto fuera del tramo."
+    )
 
     # C7b: mismo autor, otro autor y sin inserción, mismas anfitrionas
     receta_b = json.loads(ruta_receta("control_mismo_autor").read_text(encoding="utf-8"))
     docs_b, dets_b = {}, {}
     for variante in ("mismo_autor", "otro_autor", "ninguna"):
         docs_b[variante] = _rasgos(DIR_CONTROL / "mismo_autor" / variante, p.procesos)
-        dets_b[variante] = detectar(docs_b[variante], probabilidades(
-            modelo, docs_b[variante], e, tuple(e["grupos"])), e)  # fmt: skip
+        dets_b[variante] = detectar(
+            docs_b[variante], probabilidades(modelo, docs_b[variante], e, tuple(e["grupos"])), e
+        )
         m, _ = _resumen(docs_b[variante], dets_b[variante], p)
         sims = [v["variantes"][variante]["similitud_donante"] for v in receta_b["documentos"]]
-        resultados.append({"control": "C7b", "variante": variante, **m,
-                           "similitud_donante_media": (float(np.mean(sims))
-                                                       if sims[0] is not None else None)})  # fmt: skip
-    contrastes.append({"control": "C7b", "contraste": "otro autor − mismo autor",
-                       **_bootstrap_casos(docs_b["otro_autor"], dets_b["otro_autor"],
-                                          docs_b["mismo_autor"], dets_b["mismo_autor"], p)})  # fmt: skip
-    contrastes.append({"control": "C7b", "contraste": "mismo autor − ninguna",
-                       **_bootstrap_marcados(dets_b["mismo_autor"], dets_b["ninguna"], p)})
+        resultados.append(
+            {
+                "control": "C7b",
+                "variante": variante,
+                **m,
+                "similitud_donante_media": (float(np.mean(sims)) if sims[0] is not None else None),
+            }
+        )
+    contrastes.append(
+        {
+            "control": "C7b",
+            "contraste": "otro autor − mismo autor",
+            **_bootstrap_casos(
+                docs_b["otro_autor"],
+                dets_b["otro_autor"],
+                docs_b["mismo_autor"],
+                dets_b["mismo_autor"],
+                p,
+            ),
+        }
+    )
+    contrastes.append(
+        {
+            "control": "C7b",
+            "contraste": "mismo autor − ninguna",
+            **_bootstrap_marcados(dets_b["mismo_autor"], dets_b["ninguna"], p),
+        }
+    )
     misma = sum(v["variantes"]["otro_autor"]["misma_area"] for v in receta_b["documentos"])
-    notas.append(f"C7b: {len(receta_b['documentos'])} anfitrionas "
-                 f"({len(receta_b['excluidos'])} excluidas); donante de otro autor de la misma "
-                 f"área de dos niveles en {misma}.")
+    notas.append(
+        f"C7b: {len(receta_b['documentos'])} anfitrionas "
+        f"({len(receta_b['excluidos'])} excluidas); donante de otro autor de la misma "
+        f"área de dos niveles en {misma}."
+    )
 
     sim = pd.read_csv(DIR_CONTROL / "similitud_prueba.csv")
     sim_t = sim.groupby("variante").similitud.agg(["mean", "median", "count"]).reset_index()
-    texto = ["# Controles de procedencia (C7)",
-             "Enmienda 5 de `PROPUESTA_ES.md`. **Exploratorio**: modelo final congelado, sin "
-             "elegir nada en estos datos.", *notas]  # fmt: skip
-    for nombre, t in (("resultados", resultados), ("contrastes", contrastes),
-                      ("similitud_tfidf_prueba", sim_t)):  # fmt: skip
+    texto = [
+        "# Controles de procedencia (C7)",
+        "Enmienda 5 de `PROPUESTA_ES.md`. **Exploratorio**: modelo final congelado, sin "
+        "elegir nada en estos datos.",
+        *notas,
+    ]
+    for nombre, t in (
+        ("resultados", resultados),
+        ("contrastes", contrastes),
+        ("similitud_tfidf_prueba", sim_t),
+    ):
         t = pd.DataFrame(t)
         t.to_csv(corrida.dir / f"{nombre}.csv", index=False)
         texto += [f"## {nombre}", _tabla_md(t.round(4))]

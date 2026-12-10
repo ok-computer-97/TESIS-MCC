@@ -35,8 +35,11 @@ def metadatos(ruta_xml: Path) -> tuple[str, str, bool]:
 
 def seleccionar() -> list[str]:
     """Rutas relativas (.txt) de los documentos de desarrollo, ordenadas."""
-    pan11 = [metadatos(r) for r in RUTA_PAN11.glob("**/suspicious-document*.xml")
-             if "intrinsic-detection-corpus" in r.parts]  # fmt: skip
+    pan11 = [
+        metadatos(r)
+        for r in RUTA_PAN11.glob("**/suspicious-document*.xml")
+        if "intrinsic-detection-corpus" in r.parts
+    ]
     if not pan11:
         raise FileNotFoundError("La selección necesita los XML intrínsecos de PAN-PC-11")
     autores, titulos = {a for a, _, _ in pan11}, {t for _, t, _ in pan11}

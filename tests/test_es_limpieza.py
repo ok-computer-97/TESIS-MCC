@@ -1,3 +1,5 @@
+"""Pruebas de la limpieza del texto de las tesis: citas, tablas, encabezados y fórmulas."""
+
 from pan_estilo.es_limpieza import es_encabezado, limpiar_parrafo
 
 PROSA = (

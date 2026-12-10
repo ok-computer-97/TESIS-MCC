@@ -1,4 +1,4 @@
-"""Conteos por documento de la prueba final (pregunta 4 del dictamen). Sin texto de tesis.
+"""Conteos por documento de la prueba final, sin texto de las tesis.
 
 Uso: uv run python scripts/metricas_por_documento.py
 """
@@ -32,13 +32,24 @@ if __name__ == "__main__":
                 fn = sum(f - i for i, f in casos) - vp
                 c = conteos_documento(d.casos, por_doc.get(d.id, []))
                 filas.append(
-                    {"variante": variante, "metodo": metodo, "documento": d.id,
-                     "casos": len(d.casos), "detecciones": len(det), "marcado": bool(det),
-                     "caracteres": largos[d.id], "VP": vp, "FP": fp, "FN": fn,
-                     "VN": largos[d.id] - vp - fp - fn, "suma_cobertura": c[0],
-                     "suma_precision": c[2], "suma_granularidad": c[4],
-                     "casos_detectados": int(c[5])}
-                )  # fmt: skip
+                    {
+                        "variante": variante,
+                        "metodo": metodo,
+                        "documento": d.id,
+                        "casos": len(d.casos),
+                        "detecciones": len(det),
+                        "marcado": bool(det),
+                        "caracteres": largos[d.id],
+                        "VP": vp,
+                        "FP": fp,
+                        "FN": fn,
+                        "VN": largos[d.id] - vp - fp - fn,
+                        "suma_cobertura": c[0],
+                        "suma_precision": c[2],
+                        "suma_granularidad": c[4],
+                        "casos_detectados": int(c[5]),
+                    }
+                )
     t = pd.DataFrame(filas)
     # Todos los métodos se evalúan sobre los mismos casos
     assert t.groupby(["variante", "metodo"]).casos.sum().nunique() == 1

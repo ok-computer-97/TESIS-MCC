@@ -35,10 +35,16 @@ def barras(destino: Path) -> None:
     r = pd.read_csv(FINAL / "resultados.csv")
     r = r[(r.variante == "mismo_tema") & r.metodo.isin(NOMBRES)].sort_values("valor")
     fig, ax = plt.subplots(figsize=(7, 4.2))
-    colores = ["#2a6f97" if m.startswith("propuesta") and "(" not in m else "#9aa5b1"
-               for m in r.metodo]  # fmt: skip
-    ax.barh([NOMBRES[m] for m in r.metodo], r.valor, color=colores,
-            xerr=[r.valor - r.ic95_inf, r.ic95_sup - r.valor], capsize=2)  # fmt: skip
+    colores = [
+        "#2a6f97" if m.startswith("propuesta") and "(" not in m else "#9aa5b1" for m in r.metodo
+    ]
+    ax.barh(
+        [NOMBRES[m] for m in r.metodo],
+        r.valor,
+        color=colores,
+        xerr=[r.valor - r.ic95_inf, r.ic95_sup - r.valor],
+        capsize=2,
+    )
     for y, (v, sup) in enumerate(zip(r.valor, r.ic95_sup)):
         ax.text(sup + 0.01, y, f"{v:.3f}", va="center", fontsize=9)
     ax.set_xlabel("plagdet (IC 95 % por bootstrap de documentos)")
@@ -49,15 +55,18 @@ def barras(destino: Path) -> None:
 
 def longitud(destino: Path) -> None:
     c = pd.read_csv(FINAL / "casos.csv")
-    c = c[(c.variante == "mismo_tema") & c.metodo.isin(
-        ["propuesta", "stamatatos_2009", "oberreuter_replica"])]  # fmt: skip
+    c = c[
+        (c.variante == "mismo_tema")
+        & c.metodo.isin(["propuesta", "stamatatos_2009", "oberreuter_replica"])
+    ]
     orden = ["corto", "medio", "largo"]
     fig, ax = plt.subplots(figsize=(6.5, 3.6))
     ancho = 0.26
     for i, (m, g) in enumerate(c.groupby("metodo", sort=False)):
         g = g.set_index("caso").loc[orden]
-        ax.bar([k + (i - 1) * ancho for k in range(3)], g.casos_tocados * 100, ancho,
-               label=NOMBRES[m])  # fmt: skip
+        ax.bar(
+            [k + (i - 1) * ancho for k in range(3)], g.casos_tocados * 100, ancho, label=NOMBRES[m]
+        )
     n = c[c.metodo == "propuesta"].set_index("caso").loc[orden].casos
     ax.set_xticks(range(3), [f"{k} (n = {v})" for k, v in zip(orden, n)])
     ax.set_ylabel("% de fragmentos con alguna detección")
@@ -95,13 +104,16 @@ def flujo(destino: Path) -> None:
     alto, sep = 0.1, 0.04
     for i, texto in enumerate(pasos):
         y = 1 - (i + 1) * (alto + sep)
-        ax.add_patch(FancyBboxPatch((0.05, y), 0.9, alto, boxstyle="round,pad=0.005",
-                                    fc="#dbe9f4", ec="#2a6f97"))  # fmt: skip
-        ax.text(0.5, y + alto / 2, texto.replace("\n", " "), ha="center", va="center",
-                fontsize=9)  # fmt: skip
+        ax.add_patch(
+            FancyBboxPatch(
+                (0.05, y), 0.9, alto, boxstyle="round,pad=0.005", fc="#dbe9f4", ec="#2a6f97"
+            )
+        )
+        ax.text(0.5, y + alto / 2, texto.replace("\n", " "), ha="center", va="center", fontsize=9)
         if i:
-            ax.annotate("", (0.5, y + alto), (0.5, y + alto + sep),
-                        arrowprops=dict(arrowstyle="->"))  # fmt: skip
+            ax.annotate(
+                "", (0.5, y + alto), (0.5, y + alto + sep), arrowprops=dict(arrowstyle="->")
+            )
     ax.set_xlim(0, 1)
     ax.set_ylim(1 - len(pasos) * (alto + sep) - 0.01, 1 - sep + 0.01)
     fig.tight_layout()
@@ -129,8 +141,10 @@ def ejemplo_estilometria(destino: Path) -> None:
     x, y, e = map(np.concatenate, (x, y, e))
     azar = np.random.default_rng(42)
     fig, ax = plt.subplots(figsize=(5.8, 4))
-    for etiqueta, color, nombre in ((0, "#9aa5b1", "Texto del autor"),
-                                    (1, "#c0392b", "Fragmento insertado")):  # fmt: skip
+    for etiqueta, color, nombre in (
+        (0, "#9aa5b1", "Texto del autor"),
+        (1, "#c0392b", "Fragmento insertado"),
+    ):
         idx = np.flatnonzero(e == etiqueta)
         idx = azar.choice(idx, min(1500, len(idx)), replace=False)
         ax.scatter(x[idx], y[idx], s=6, alpha=0.5, color=color, label=nombre)
@@ -153,15 +167,20 @@ def taxonomia(destino: Path) -> None:
     ]
     fig, ax = plt.subplots(figsize=(7, 3.2))
     ax.set_axis_off()
-    ax.add_patch(FancyBboxPatch((0.3, 0.78), 0.4, 0.14, boxstyle="round,pad=0.01",
-                                fc="#2a6f97", ec="#2a6f97"))  # fmt: skip
-    ax.text(0.5, 0.85, "Detección intrínseca", ha="center", va="center", color="white",
-            fontsize=10)  # fmt: skip
+    ax.add_patch(
+        FancyBboxPatch(
+            (0.3, 0.78), 0.4, 0.14, boxstyle="round,pad=0.01", fc="#2a6f97", ec="#2a6f97"
+        )
+    )
+    ax.text(0.5, 0.85, "Detección intrínseca", ha="center", va="center", color="white", fontsize=10)
     for i, (titulo, ejemplos) in enumerate(grupos):
         x = 0.02 + i * 0.245
         ax.annotate("", (x + 0.105, 0.6), (0.5, 0.77), arrowprops=dict(arrowstyle="->"))
-        ax.add_patch(FancyBboxPatch((x, 0.47), 0.21, 0.12, boxstyle="round,pad=0.01",
-                                    fc="#dbe9f4", ec="#2a6f97"))  # fmt: skip
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, 0.47), 0.21, 0.12, boxstyle="round,pad=0.01", fc="#dbe9f4", ec="#2a6f97"
+            )
+        )
         ax.text(x + 0.105, 0.53, titulo, ha="center", va="center", fontsize=8.5)
         ax.text(x + 0.105, 0.3, ejemplos, ha="center", va="center", fontsize=7)
     ax.set_xlim(0, 1)
@@ -178,18 +197,34 @@ def prisma(destino: Path) -> None:
     ax.set_ylim(0, 10)
 
     def caja(x, y, w, h, texto, color="#dbe9f4"):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02", fc=color,
-                                    ec="#2a6f97", lw=1))  # fmt: skip
+        ax.add_patch(
+            FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02", fc=color, ec="#2a6f97", lw=1)
+        )
         ax.text(x + w / 2, y + h / 2, texto, ha="center", va="center", fontsize=8.2)
 
     def flecha(x0, y0, x1, y1):
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="->", lw=1))
 
     for y, etapa in ((8.25, "Identificación"), (4.9, "Selección"), (1.05, "Inclusión")):
-        ax.text(0.15, y, etapa, rotation=90, ha="center", va="center", fontsize=9,
-                fontweight="bold", color="#2a6f97")  # fmt: skip
-    caja(0.5, 7.6, 4.6, 1.3, "Registros identificados en Google Scholar,\nIEEE Xplore y revistas "
-         "indexadas\n(ScienceDirect, entre otras)\n(n = 29 400)")  # fmt: skip
+        ax.text(
+            0.15,
+            y,
+            etapa,
+            rotation=90,
+            ha="center",
+            va="center",
+            fontsize=9,
+            fontweight="bold",
+            color="#2a6f97",
+        )
+    caja(
+        0.5,
+        7.6,
+        4.6,
+        1.3,
+        "Registros identificados en Google Scholar,\nIEEE Xplore y revistas "
+        "indexadas\n(ScienceDirect, entre otras)\n(n = 29 400)",
+    )
     caja(5.8, 7.6, 3.9, 1.3, "No se eliminaron duplicados\nantes de la selección", "#f2f2f2")
     caja(0.5, 5.85, 4.6, 0.9, "Registros revisados por título\n(n = 29 400)")
     caja(5.8, 5.85, 3.9, 0.9, "Excluidos por título\n(n = 29 307)", "#f2f2f2")
@@ -204,11 +239,24 @@ def prisma(destino: Path) -> None:
         "No incluidos tras la lectura completa,\npor su relación con los objetivos\n(n = 32)",
         "#f2f2f2",
     )
-    caja(0.5, 0.4, 4.6, 1.2, "Estudios retenidos (n = 20):\n"
-         "6 cumplen el protocolo y 14 son\n"
-         "estudios de contexto, clasificados\npor enfoque y calidad")  # fmt: skip
-    caja(5.8, 0.4, 3.9, 1.2, "Fase complementaria (fuera de\nla búsqueda): competencia PAN,\n"
-         "métodos de referencia y\nantecedentes en español", "#fdf1e4")  # fmt: skip
+    caja(
+        0.5,
+        0.4,
+        4.6,
+        1.2,
+        "Estudios retenidos (n = 20):\n"
+        "6 cumplen el protocolo y 14 son\n"
+        "estudios de contexto, clasificados\npor enfoque y calidad",
+    )
+    caja(
+        5.8,
+        0.4,
+        3.9,
+        1.2,
+        "Fase complementaria (fuera de\nla búsqueda): competencia PAN,\n"
+        "métodos de referencia y\nantecedentes en español",
+        "#fdf1e4",
+    )
     for y0, y1 in ((7.6, 6.75), (5.85, 5.0), (4.1, 3.25), (2.35, 1.6)):
         flecha(2.8, y0, 2.8, y1)
     for y in (6.3, 4.55, 2.8):

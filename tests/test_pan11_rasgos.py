@@ -1,3 +1,5 @@
+"""Pruebas de los rasgos de PAN-PC-11: distancias, método de 2009 y ventanas."""
+
 import numpy as np
 from scipy import sparse
 
@@ -96,6 +98,10 @@ def test_matriz_de_conteos_y_pliegues_por_autor():
 def test_oraciones_consecutivas_marcadas_forman_una_deteccion():
     from pan_estilo.pan11_sistemas import aplicar, sistema_oraciones_unidas
 
-    d = {"oraciones": {"tramos": np.array([(0, 10), (11, 20), (22, 30), (31, 40)]),
-                       "x": np.array([5.0, 5.0, 0.0, 5.0])}}  # fmt: skip
+    d = {
+        "oraciones": {
+            "tramos": np.array([(0, 10), (11, 20), (22, 30), (31, 40)]),
+            "x": np.array([5.0, 5.0, 0.0, 5.0]),
+        }
+    }
     assert aplicar(sistema_oraciones_unidas([d], "x"), "global", 1) == [[(0, 22), (31, 40)]]

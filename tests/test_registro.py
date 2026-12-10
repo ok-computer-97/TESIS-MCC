@@ -1,3 +1,5 @@
+"""Pruebas del registro de corridas: copia del código, columnas y estado de git."""
+
 import tarfile
 
 import pytest

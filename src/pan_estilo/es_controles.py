@@ -39,7 +39,7 @@ from .pan10_sistemas import (
 from .pan11_datos import leer_documento
 from .pan11_medidas import conteos_documento, medidas_de_conteos, unir
 from .pan11_rasgos import NOMBRES
-from .pan11_sistemas import conteos, detector_stamatatos, etiquetas_ventana, marcar_todo, z
+from .pan11_sistemas import conteos, detector_stamatatos, etiquetas_ventana, z
 from .registro import DIR_EXPERIMENTOS, RAIZ, Corrida, huella
 from .reportes import _tabla_md
 
@@ -145,13 +145,26 @@ def elegir_cv(docs, probs, posprocesos, p: Parametros, clave="ventanas") -> dict
         salida[prueba] = conteos_elegidos(mats, nada, unos, e, prueba)
         ancho, hueco, minimo = posprocesos[e[1]]
         for i in prueba:
-            dets[i] = detectar([base_docs[i]], [probs[i]], {"base": 400, "suavizado": ancho,
-                               "hueco": hueco, "minimo": minimo,
-                               "umbral": float(rejilla[e[2]])})[0]  # fmt: skip
+            dets[i] = detectar(
+                [base_docs[i]],
+                [probs[i]],
+                {
+                    "base": 400,
+                    "suavizado": ancho,
+                    "hueco": hueco,
+                    "minimo": minimo,
+                    "umbral": float(rejilla[e[2]]),
+                },
+            )[0]
     todos = elegir(mats, nada, unos, (0.0,), np.arange(len(docs)), pesos)
     ancho, hueco, minimo = posprocesos[todos[1]]
-    eleccion = {"base": 400, "suavizado": ancho, "hueco": hueco, "minimo": minimo,
-                "umbral": float(rejilla[todos[2]])}  # fmt: skip
+    eleccion = {
+        "base": 400,
+        "suavizado": ancho,
+        "hueco": hueco,
+        "minimo": minimo,
+        "umbral": float(rejilla[todos[2]]),
+    }
     m = {k: float(v) for k, v in medidas_de_conteos((salida * pesos[:, None]).sum(0)).items()}
     bolsa = _bootstrap(salida, pesos, p.replicas_bootstrap, p.semilla)
     return {"bolsa": bolsa, "dets": dets, "eleccion": eleccion, "conteos": salida, **m}
@@ -168,9 +181,7 @@ def localizacion(docs: list[dict], dets: list) -> dict:
     for d, det in zip(docs, dets, strict=True):
         union = unir([tuple(t) for t in det])
         total = sum(b - a for a, b in union)
-        dentro = sum(
-            max(0, min(b, f) - max(a, i)) for a, b in union for i, f in unir(d["casos"])
-        )
+        dentro = sum(max(0, min(b, f) - max(a, i)) for a, b in union for i, f in unir(d["casos"]))
         exceso.append(total - dentro)
         marcados.append(total)
         n_falsos = 0
@@ -194,14 +205,16 @@ def localizacion(docs: list[dict], dets: list) -> dict:
         "exceso_caracteres_total": int(np.sum(exceso)),
         "exceso_por_documento": float(np.mean(exceso)),
         "fraccion_marcada_fuera": float(np.sum(exceso) / max(np.sum(marcados), 1)),
-        "error_inicio_mediana": q(errores_i, 0.5), "error_inicio_p90": q(errores_i, 0.9),
-        "error_fin_mediana": q(errores_f, 0.5), "error_fin_p90": q(errores_f, 0.9),
+        "error_inicio_mediana": q(errores_i, 0.5),
+        "error_inicio_p90": q(errores_i, 0.9),
+        "error_fin_mediana": q(errores_f, 0.5),
+        "error_fin_p90": q(errores_f, 0.9),
         "segmentos_falsos_por_documento": float(np.mean(falsos)),
         "largo_segmento_falso_mediana": q(largos_falsos, 0.5),
         "triaje_sensibilidad": float(tp / max(tp + fn, 1)),
         "triaje_especificidad": float(tn / max(tn + fp, 1)),
         "triaje_precision": float(tp / max(tp + fp, 1)),
-    }  # fmt: skip
+    }
 
 
 def medir(docs, dets, p: Parametros) -> tuple[dict, np.ndarray]:
@@ -239,13 +252,21 @@ def eleccion_registrada() -> dict:
 
 
 def _corrida(nombre: str, p: Parametros, extra: dict | None = None) -> Corrida:
-    return Corrida(nombre, "supervisado", "es-tesis",
-                   {**p.__dict__, "enmienda": "5", "exploratorio": True, **(extra or {})})  # fmt: skip
+    return Corrida(
+        nombre,
+        "supervisado",
+        "es-tesis",
+        {**p.__dict__, "enmienda": "5", "exploratorio": True, **(extra or {})},
+    )
 
 
 def _guardar(corrida: Corrida, tablas: dict, titulo: str, notas: list[str]) -> Path:
-    texto = [f"# {titulo}", "Enmienda 5 de `PROPUESTA_ES.md`. **Análisis exploratorio**, "
-             "posterior a la prueba final; no cambia el veredicto registrado.", *notas]  # fmt: skip
+    texto = [
+        f"# {titulo}",
+        "Enmienda 5 de `PROPUESTA_ES.md`. **Análisis exploratorio**, "
+        "posterior a la prueba final; no cambia el veredicto registrado.",
+        *notas,
+    ]
     for nombre, t in tablas.items():
         t = pd.DataFrame(t)
         t.to_csv(corrida.dir / f"{nombre}.csv", index=False)
@@ -263,9 +284,16 @@ def variantes_modelo(p: Parametros, nombre: str, variantes: dict[str, dict]) -> 
 
     `variantes`: {nombre: {"fuera": set, "esquema": str}}; la primera es la referencia.
     """
-    corrida = _corrida(nombre, p, {"variantes": {k: {"fuera": sorted(v["fuera"]),
-                                                     "esquema": v["esquema"]}
-                                                 for k, v in variantes.items()}})  # fmt: skip
+    corrida = _corrida(
+        nombre,
+        p,
+        {
+            "variantes": {
+                k: {"fuera": sorted(v["fuera"]), "esquema": v["esquema"]}
+                for k, v in variantes.items()
+            }
+        },
+    )
     desarrollo, prueba = datos(p)
     ref = next(iter(variantes))
     cv, finales, filas_cv, filas_prueba = {}, {}, [], []
@@ -275,16 +303,23 @@ def variantes_modelo(p: Parametros, nombre: str, variantes: dict[str, dict]) -> 
             probs = probabilidades_cv(desarrollo, semilla, opc["fuera"], opc["esquema"])
             r = elegir_cv(desarrollo, probs, POSPROCESOS, p)
             cv[(v, semilla)] = r
-            fila = {"semilla": semilla, "variante": v, "plagdet": r["plagdet"],
-                    "precision": r["precision"], "recall": r["recall"],
-                    "granularidad": r["granularidad"],
-                    "eleccion": json.dumps(r["eleccion"])}  # fmt: skip
+            fila = {
+                "semilla": semilla,
+                "variante": v,
+                "plagdet": r["plagdet"],
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "granularidad": r["granularidad"],
+                "eleccion": json.dumps(r["eleccion"]),
+            }
             if v != ref:
                 b = cv[(ref, semilla)]
                 fila |= diferencia(r["bolsa"], b["bolsa"], r["plagdet"], b["plagdet"])
             filas_cv.append(fila)
-            print(f"[{nombre} cv s{semilla} {v}] {r['plagdet']:.4f} ({time.time() - inicio:.0f} s)",
-                  flush=True)  # fmt: skip
+            print(
+                f"[{nombre} cv s{semilla} {v}] {r['plagdet']:.4f} ({time.time() - inicio:.0f} s)",
+                flush=True,
+            )
     # Prueba (lectura secundaria): modelo con todo el desarrollo y la elección de la semilla 42
     for v, opc in variantes.items():
         modelo = entrenar(desarrollo, 42, opc["fuera"], opc["esquema"])
@@ -300,22 +335,31 @@ def variantes_modelo(p: Parametros, nombre: str, variantes: dict[str, dict]) -> 
             filas_prueba.append(fila)
     t = pd.DataFrame(filas_cv)
     media = t.groupby("variante", sort=False)[["plagdet", "diferencia"]].mean().reset_index()
-    return _guardar(corrida, {"desarrollo_cv": filas_cv, "desarrollo_media_semillas": media,
-                              "prueba": filas_prueba}, nombre, [])  # fmt: skip
+    return _guardar(
+        corrida,
+        {"desarrollo_cv": filas_cv, "desarrollo_media_semillas": media, "prueba": filas_prueba},
+        nombre,
+        [],
+    )
 
 
 def pesos(p: Parametros) -> Path:
-    return variantes_modelo(p, "es-control-pesos", {
-        "actual": {"fuera": set(), "esquema": "actual"},
-        "normalizado": {"fuera": set(), "esquema": "normalizado"},
-    })  # fmt: skip
+    return variantes_modelo(
+        p,
+        "es-control-pesos",
+        {
+            "actual": {"fuera": set(), "esquema": "actual"},
+            "normalizado": {"fuera": set(), "esquema": "normalizado"},
+        },
+    )
 
 
 def ablaciones(p: Parametros) -> Path:
     return variantes_modelo(
-        p, "es-control-ablaciones",
+        p,
+        "es-control-ablaciones",
         {k: {"fuera": v, "esquema": "actual"} for k, v in ABLACIONES.items()},
-    )  # fmt: skip
+    )
 
 
 # ---------------------------------------------------------------- C4
@@ -323,8 +367,10 @@ def ablaciones(p: Parametros) -> Path:
 
 def _referencias_crudas(docs) -> dict[str, list]:
     """Salida propia, sin unir huecos ni mínimo, de las referencias sin entrenamiento."""
-    return {"oberreuter_replica": replica_oberreuter(docs),
-            "stamatatos_2009": detector_stamatatos(docs)}  # fmt: skip
+    return {
+        "oberreuter_replica": replica_oberreuter(docs),
+        "stamatatos_2009": detector_stamatatos(docs),
+    }
 
 
 def posproceso(p: Parametros) -> Path:
@@ -337,8 +383,9 @@ def posproceso(p: Parametros) -> Path:
     finales = {n: entrenar(desarrollo, 42, f) for n, f in modelos.items()}
     probs_prueba = {
         (n, v): probabilidades(finales[n], docs, modelos[n])
-        for n in modelos for v, docs in prueba.items()
-    }  # fmt: skip
+        for n in modelos
+        for v, docs in prueba.items()
+    }
 
     # Par común: mayor plagdet medio de los cuatro métodos en desarrollo
     crudas_dev = _referencias_crudas(desarrollo)
@@ -350,14 +397,17 @@ def posproceso(p: Parametros) -> Path:
             for n in modelos:
                 valores[n] = elegir_cv(desarrollo, probs_cv[n], [(1, h, mn)], p)["plagdet"]
             for n, dets in crudas_dev.items():
-                c = conteos([d["casos"] for d in desarrollo],
-                            [posprocesar_tramos(x, h, mn) for x in dets])  # fmt: skip
+                c = conteos(
+                    [d["casos"] for d in desarrollo], [posprocesar_tramos(x, h, mn) for x in dets]
+                )
                 valores[n] = float(medidas_de_conteos((c * pesos_dev[:, None]).sum(0))["plagdet"])
             media = float(np.mean(list(valores.values())))
             rejilla_comun.append((media, h, mn))
             filas_eleccion.append({"hueco": h, "minimo": mn, **valores, "media": media})
     _, h_comun, m_comun = max(rejilla_comun)
-    print(f"Posprocesado común elegido en desarrollo: hueco {h_comun}, mínimo {m_comun}", flush=True)
+    print(
+        f"Posprocesado común elegido en desarrollo: hueco {h_comun}, mínimo {m_comun}", flush=True
+    )
 
     condiciones = {
         "nativa": None,
@@ -368,51 +418,87 @@ def posproceso(p: Parametros) -> Path:
     for cond, pp in condiciones.items():
         elecciones = {}
         for n in modelos:
-            elecciones[n] = (registrada[n] if pp is None
-                             else elegir_cv(desarrollo, probs_cv[n], pp, p)["eleccion"])  # fmt: skip
+            elecciones[n] = (
+                registrada[n]
+                if pp is None
+                else elegir_cv(desarrollo, probs_cv[n], pp, p)["eleccion"]
+            )
         for variante, docs in prueba.items():
-            sistemas = {n: detectar(docs, probs_prueba[(n, variante)], elecciones[n])
-                        for n in modelos}  # fmt: skip
+            sistemas = {
+                n: detectar(docs, probs_prueba[(n, variante)], elecciones[n]) for n in modelos
+            }
             crudas = _referencias_crudas(docs)
             for n, dets in crudas.items():
-                sistemas[n] = dets if cond != "comun" else [
-                    posprocesar_tramos(x, h_comun, m_comun) for x in dets
-                ]
+                sistemas[n] = (
+                    dets
+                    if cond != "comun"
+                    else [posprocesar_tramos(x, h_comun, m_comun) for x in dets]
+                )
             for n, dets in sistemas.items():
                 m, bolsa = medir(docs, dets, p)
                 bolsas[(cond, variante, n)] = (m, bolsa)
-                filas.append({"condicion": cond, "variante": variante, "metodo": n, **m,
-                              "eleccion": json.dumps(elecciones.get(n, {}))})  # fmt: skip
-                filas_loc.append({"condicion": cond, "variante": variante, "metodo": n,
-                                  **localizacion(docs, dets)})  # fmt: skip
+                filas.append(
+                    {
+                        "condicion": cond,
+                        "variante": variante,
+                        "metodo": n,
+                        **m,
+                        "eleccion": json.dumps(elecciones.get(n, {})),
+                    }
+                )
+                filas_loc.append(
+                    {
+                        "condicion": cond,
+                        "variante": variante,
+                        "metodo": n,
+                        **localizacion(docs, dets),
+                    }
+                )
     contrastes = []
     for variante in prueba:
         for cond in condiciones:
             for b in ("oberreuter_replica", "stamatatos_2009", "propuesta_sin_gramatical"):
                 ma, ba = bolsas[(cond, variante, "propuesta")]
                 mb, bb = bolsas[(cond, variante, b)]
-                contrastes.append({"variante": variante, "condicion": cond,
-                                   "contraste": f"propuesta − {b}",
-                                   **diferencia(ba, bb, ma["plagdet"], mb["plagdet"])})  # fmt: skip
+                contrastes.append(
+                    {
+                        "variante": variante,
+                        "condicion": cond,
+                        "contraste": f"propuesta − {b}",
+                        **diferencia(ba, bb, ma["plagdet"], mb["plagdet"]),
+                    }
+                )
 
     # Sensibilidad en prueba: rejilla completa, umbral de la propuesta fijo (el de la CV sin pp)
     sensibilidad = []
     umbral_crudo = elegir_cv(desarrollo, probs_cv["propuesta"], [(1, 0, 0)], p)["eleccion"]
     for variante, docs in prueba.items():
-        crudas = {"propuesta": detectar(docs, probs_prueba[("propuesta", variante)], umbral_crudo),
-                  **_referencias_crudas(docs)}  # fmt: skip
+        crudas = {
+            "propuesta": detectar(docs, probs_prueba[("propuesta", variante)], umbral_crudo),
+            **_referencias_crudas(docs),
+        }
         for h in HUECOS:
             for mn in MINIMOS:
                 for n, dets in crudas.items():
                     m, _ = medir(docs, [posprocesar_tramos(x, h, mn) for x in dets], p)
-                    sensibilidad.append({"variante": variante, "metodo": n, "hueco": h,
-                                         "minimo": mn, **m})  # fmt: skip
-    return _guardar(corrida, {"eleccion_comun_desarrollo": filas_eleccion, "resultados": filas,
-                              "localizacion": filas_loc, "contrastes": contrastes,
-                              "sensibilidad_prueba": sensibilidad},
-                    "Posprocesamiento y localización (C4)",
-                    [f"Posprocesado común elegido en desarrollo: hueco {h_comun}, "
-                     f"mínimo {m_comun} caracteres."])  # fmt: skip
+                    sensibilidad.append(
+                        {"variante": variante, "metodo": n, "hueco": h, "minimo": mn, **m}
+                    )
+    return _guardar(
+        corrida,
+        {
+            "eleccion_comun_desarrollo": filas_eleccion,
+            "resultados": filas,
+            "localizacion": filas_loc,
+            "contrastes": contrastes,
+            "sensibilidad_prueba": sensibilidad,
+        },
+        "Posprocesamiento y localización (C4)",
+        [
+            f"Posprocesado común elegido en desarrollo: hueco {h_comun}, "
+            f"mínimo {m_comun} caracteres."
+        ],
+    )
 
 
 # ---------------------------------------------------------------- C5
@@ -452,24 +538,41 @@ def subgrupos(p: Parametros) -> Path:
                     m = medidas_de_conteos(c[sel].sum(axis=0))
                     bolsa = _bootstrap(c[sel], np.ones(sel.sum()), p.replicas_bootstrap, p.semilla)
                     inf, sup = np.quantile(bolsa, [0.025, 0.975])
-                    filas.append({"variante": variante, "metodo": metodo, "criterio": criterio,
-                                  "grupo": g, "documentos": int(sel.sum()),
-                                  "con_insercion": int(sum(bool(d["casos"]) for d, x in
-                                                           zip(docs, sel) if x)),
-                                  "plagdet": float(m["plagdet"]), "ic95_inf": float(inf),
-                                  "ic95_sup": float(sup), "precision": float(m["precision"]),
-                                  "recall": float(m["recall"])})  # fmt: skip
-        pares = [(d["area"], c) for d in receta["documentos"]
-                 for c in d["variantes"][variante]["casos"]]  # fmt: skip
-        emparejamiento.append({
-            "variante": variante, "casos": len(pares),
-            "misma_area_dos_niveles": int(sum(areas[c["donante"]] == a for a, c in pares)),
-            "misma_area_un_nivel": int(sum(areas[c["donante"]][0] == a[0] for a, c in pares)),
-            "reserva_area_un_nivel": int(sum(c["reserva"] for _, c in pares)),
-        })  # fmt: skip
-    return _guardar(corrida, {"subgrupos": filas, "emparejamiento": emparejamiento},
-                    "Resultados por subgrupo (C5)",
-                    ["Con las detecciones registradas de la prueba final; no se recalcula nada."])  # fmt: skip
+                    filas.append(
+                        {
+                            "variante": variante,
+                            "metodo": metodo,
+                            "criterio": criterio,
+                            "grupo": g,
+                            "documentos": int(sel.sum()),
+                            "con_insercion": int(
+                                sum(bool(d["casos"]) for d, x in zip(docs, sel) if x)
+                            ),
+                            "plagdet": float(m["plagdet"]),
+                            "ic95_inf": float(inf),
+                            "ic95_sup": float(sup),
+                            "precision": float(m["precision"]),
+                            "recall": float(m["recall"]),
+                        }
+                    )
+        pares = [
+            (d["area"], c) for d in receta["documentos"] for c in d["variantes"][variante]["casos"]
+        ]
+        emparejamiento.append(
+            {
+                "variante": variante,
+                "casos": len(pares),
+                "misma_area_dos_niveles": int(sum(areas[c["donante"]] == a for a, c in pares)),
+                "misma_area_un_nivel": int(sum(areas[c["donante"]][0] == a[0] for a, c in pares)),
+                "reserva_area_un_nivel": int(sum(c["reserva"] for _, c in pares)),
+            }
+        )
+    return _guardar(
+        corrida,
+        {"subgrupos": filas, "emparejamiento": emparejamiento},
+        "Resultados por subgrupo (C5)",
+        ["Con las detecciones registradas de la prueba final; no se recalcula nada."],
+    )
 
 
 # ---------------------------------------------------------------- C6
@@ -482,8 +585,14 @@ def preparar_sin_ventana(nombre: str, variante: str, procesos: int) -> list[dict
 
     receta = json.loads(ruta_receta(nombre).read_text(encoding="utf-8"))
     src = RAIZ / "src" / "pan_estilo"
-    archivos = ["analisis_v2.py", "es_rasgos.py", "pan10_rasgos.py", "pan11_datos.py",
-                "pan11_rasgos.py", "rasgos_sin_ventana.py"]  # fmt: skip
+    archivos = [
+        "analisis_v2.py",
+        "es_rasgos.py",
+        "pan10_rasgos.py",
+        "pan11_datos.py",
+        "pan11_rasgos.py",
+        "rasgos_sin_ventana.py",
+    ]
     sha = huella([*(src / n for n in archivos), ruta_receta(nombre), RAIZ / "uv.lock"])
     cache = DIR_CACHE / f"lwo-{nombre}-{variante}-{sha}.joblib"
     if cache.exists():
@@ -497,12 +606,16 @@ def preparar_sin_ventana(nombre: str, variante: str, procesos: int) -> list[dict
         grupo[d["id"]] = int(d["parte"][-1]) if d["parte"].startswith("grupo") else 0
     inicio = time.time()
     with get_context("spawn").Pool(procesos, initializer=activar) as pool:
-        salida = sorted(pool.imap_unordered(rasgos_ambos, [leer_documento(r) for r in rutas]),
-                        key=lambda r: r["id"])  # fmt: skip
+        salida = sorted(
+            pool.imap_unordered(rasgos_ambos, [leer_documento(r) for r in rutas]),
+            key=lambda r: r["id"],
+        )
     for r in salida:
         r["grupo"] = grupo[r["id"]]
-    print(f"  rasgos con y sin ventana de {nombre}/{variante}: {time.time() - inicio:.0f} s",
-          flush=True)  # fmt: skip
+    print(
+        f"  rasgos con y sin ventana de {nombre}/{variante}: {time.time() - inicio:.0f} s",
+        flush=True,
+    )
     joblib.dump(salida, cache)
     return salida
 
@@ -512,26 +625,44 @@ def sin_ventana(p: Parametros) -> Path:
     desarrollo = preparar_sin_ventana("desarrollo", "mismo_tema", p.procesos)
     prueba = {v: preparar_sin_ventana("prueba_nueva", v, p.procesos) for v in VARIANTES}
     tiempos = pd.DataFrame(
-        [{"conjunto": n, **d["tiempos"]} for n, docs in
-         (("desarrollo", desarrollo), *((f"prueba {v}", x) for v, x in prueba.items()))
-         for d in docs]
-    )  # fmt: skip
+        [
+            {"conjunto": n, **d["tiempos"]}
+            for n, docs in (
+                ("desarrollo", desarrollo),
+                *((f"prueba {v}", x) for v, x in prueba.items()),
+            )
+            for d in docs
+        ]
+    )
     filas_cv, filas_prueba, acuerdo, cv, finales = [], [], [], {}, {}
     for semilla in SEMILLAS:
         for clave in ("actual", "sin_ventana"):
             inicio = time.time()
-            r = elegir_cv(desarrollo, probabilidades_cv(desarrollo, semilla, clave=clave),
-                          POSPROCESOS, p, clave)  # fmt: skip
+            r = elegir_cv(
+                desarrollo,
+                probabilidades_cv(desarrollo, semilla, clave=clave),
+                POSPROCESOS,
+                p,
+                clave,
+            )
             cv[(clave, semilla)] = r
-            fila = {"semilla": semilla, "perfil": clave, "plagdet": r["plagdet"],
-                    "precision": r["precision"], "recall": r["recall"],
-                    "eleccion": json.dumps(r["eleccion"])}  # fmt: skip
+            fila = {
+                "semilla": semilla,
+                "perfil": clave,
+                "plagdet": r["plagdet"],
+                "precision": r["precision"],
+                "recall": r["recall"],
+                "eleccion": json.dumps(r["eleccion"]),
+            }
             if clave == "sin_ventana":
                 b = cv[("actual", semilla)]
                 fila |= diferencia(r["bolsa"], b["bolsa"], r["plagdet"], b["plagdet"])
             filas_cv.append(fila)
-            print(f"[sin ventana cv s{semilla} {clave}] {r['plagdet']:.4f} "
-                  f"({time.time() - inicio:.0f} s)", flush=True)  # fmt: skip
+            print(
+                f"[sin ventana cv s{semilla} {clave}] {r['plagdet']:.4f} "
+                f"({time.time() - inicio:.0f} s)",
+                flush=True,
+            )
     for clave in ("actual", "sin_ventana"):
         inicio = time.time()
         modelo = entrenar(desarrollo, 42, clave=clave)
@@ -541,13 +672,17 @@ def sin_ventana(p: Parametros) -> Path:
             dets = detectar(base, probabilidades(modelo, docs, clave=clave), e)
             m, bolsa = medir(docs, dets, p)
             finales[(clave, variante)] = (m, bolsa, dets)
-            fila = {"variante_prueba": variante, "perfil": clave, **m,
-                    "segundos_entrenar_y_predecir": round(time.time() - inicio, 1)}  # fmt: skip
+            fila = {
+                "variante_prueba": variante,
+                "perfil": clave,
+                **m,
+                "segundos_entrenar_y_predecir": round(time.time() - inicio, 1),
+            }
             if clave == "sin_ventana":
                 mb, bb, _ = finales[("actual", variante)]
                 fila |= diferencia(bolsa, bb, m["plagdet"], mb["plagdet"])
             filas_prueba.append(fila)
-    for variante, docs in prueba.items():
+    for variante in prueba:
         a, b = finales[("actual", variante)][2], finales[("sin_ventana", variante)][2]
         jac = []
         for x, y in zip(a, b):
@@ -556,25 +691,47 @@ def sin_ventana(p: Parametros) -> Path:
             union = sum(q - o for o, q in ux) + sum(s - r for r, s in uy) - inter
             if union:
                 jac.append(inter / union)
-        acuerdo.append({"variante": variante, "documentos_con_alguna_marca": len(jac),
-                        "jaccard_caracteres_media": float(np.mean(jac)),
-                        "jaccard_caracteres_mediana": float(np.median(jac)),
-                        "mismos_documentos_marcados": float(np.mean(
-                            [bool(x) == bool(y) for x, y in zip(a, b)]))})  # fmt: skip
-    resumen_t = tiempos.groupby("conjunto")[["spacy", "actual", "sin_ventana"]].agg(
-        ["sum", "mean"]).round(3)  # fmt: skip
+        acuerdo.append(
+            {
+                "variante": variante,
+                "documentos_con_alguna_marca": len(jac),
+                "jaccard_caracteres_media": float(np.mean(jac)),
+                "jaccard_caracteres_mediana": float(np.median(jac)),
+                "mismos_documentos_marcados": float(
+                    np.mean([bool(x) == bool(y) for x, y in zip(a, b)])
+                ),
+            }
+        )
+    resumen_t = (
+        tiempos.groupby("conjunto")[["spacy", "actual", "sin_ventana"]]
+        .agg(["sum", "mean"])
+        .round(3)
+    )
     resumen_t.columns = [f"{a}_{b}" for a, b in resumen_t.columns]
-    return _guardar(corrida, {"desarrollo_cv": filas_cv, "prueba": filas_prueba,
-                              "acuerdo_detecciones": acuerdo,
-                              "tiempos_segundos": resumen_t.reset_index()},
-                    "Perfil del documento sin la ventana (C6)",
-                    ["Tiempos de extracción por documento en un proceso: spaCy es común a "
-                     "ambos perfiles; `actual` y `sin_ventana` son solo los rasgos de la "
-                     "ventana de 400 palabras."])  # fmt: skip
+    return _guardar(
+        corrida,
+        {
+            "desarrollo_cv": filas_cv,
+            "prueba": filas_prueba,
+            "acuerdo_detecciones": acuerdo,
+            "tiempos_segundos": resumen_t.reset_index(),
+        },
+        "Perfil del documento sin la ventana (C6)",
+        [
+            "Tiempos de extracción por documento en un proceso: spaCy es común a "
+            "ambos perfiles; `actual` y `sin_ventana` son solo los rasgos de la "
+            "ventana de 400 palabras."
+        ],
+    )
 
 
-COMANDOS = {"pesos": pesos, "ablaciones": ablaciones, "posproceso": posproceso,
-            "subgrupos": subgrupos, "sin_ventana": sin_ventana}  # fmt: skip
+COMANDOS = {
+    "pesos": pesos,
+    "ablaciones": ablaciones,
+    "posproceso": posproceso,
+    "subgrupos": subgrupos,
+    "sin_ventana": sin_ventana,
+}
 
 if __name__ == "__main__":
     import sys

@@ -1,4 +1,4 @@
-"""Tiempo por etapa, memoria máxima y número de segmentos al analizar PDF de tesis (OBS-008).
+"""Tiempo por etapa, memoria máxima y número de segmentos al analizar PDF de tesis.
 
 Elige PDF locales de distinto tamaño (cuantiles del tamaño de archivo, sin azar) y analiza cada
 uno en un proceso nuevo, para que la memoria máxima sea la de ese documento. Las etapas son las de
@@ -99,10 +99,15 @@ def principal(n: int) -> None:
         escritor = csv.DictWriter(f, list(filas[0]))
         escritor.writeheader()
         escritor.writerows(filas)
-    equipo = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True,
-                            text=True).stdout.strip()  # fmt: skip
-    config = {"n_pdf": n, "regla": "cuantiles del tamaño de archivo", "equipo": equipo,
-              "modelo": str(DESARROLLO.name)}  # fmt: skip
+    equipo = subprocess.run(
+        ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True
+    ).stdout.strip()
+    config = {
+        "n_pdf": n,
+        "regla": "cuantiles del tamaño de archivo",
+        "equipo": equipo,
+        "modelo": str(DESARROLLO.name),
+    }
     (destino / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2))
     print("Resultados en", destino)
 

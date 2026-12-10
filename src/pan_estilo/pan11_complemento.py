@@ -54,13 +54,21 @@ def ejecutar_complemento(p: Parametros):
         m = {k: float(v) for k, v in medidas_de_conteos(c.sum(axis=0)).items()}
         rep = _replicas(c, p.replicas_bootstrap, p.semilla)
         filas.append(
-            {"paradigma": "no_supervisado", "particion": "PAN-PC-11 (CV 10 por autor)",
-             "nivel": "intrinseco", "metodo": f"tesis_{version}_unida", "metrica": "plagdet",
-             "valor": m["plagdet"], "ic95_inf": float(pd.Series(rep).quantile(0.025)),
-             "ic95_sup": float(pd.Series(rep).quantile(0.975)), "precision": m["precision"],
-             "recall": m["recall"], "granularidad": m["granularidad"],
-             "notas": pd.Series(usadas).mode()[0] + "; corrección posterior"}
-        )  # fmt: skip
+            {
+                "paradigma": "no_supervisado",
+                "particion": "PAN-PC-11 (CV 10 por autor)",
+                "nivel": "intrinseco",
+                "metodo": f"tesis_{version}_unida",
+                "metrica": "plagdet",
+                "valor": m["plagdet"],
+                "ic95_inf": float(pd.Series(rep).quantile(0.025)),
+                "ic95_sup": float(pd.Series(rep).quantile(0.975)),
+                "precision": m["precision"],
+                "recall": m["recall"],
+                "granularidad": m["granularidad"],
+                "notas": pd.Series(usadas).mode()[0] + "; corrección posterior",
+            }
+        )
 
     variantes = rejilla_no_supervisada()["propuesta"]
     todos = pd.Series(range(len(docs))).to_numpy()
@@ -85,12 +93,22 @@ def ejecutar_complemento(p: Parametros):
     texto = [
         "# Complemento PAN-PC-11",
         "## Métodos por oración con oraciones consecutivas unidas",
-        _tabla_md(pd.DataFrame(filas)[
-            ["metodo", "notas", "valor", "ic95_inf", "ic95_sup", "precision", "recall",
-             "granularidad"]
-        ]),
+        _tabla_md(
+            pd.DataFrame(filas)[
+                [
+                    "metodo",
+                    "notas",
+                    "valor",
+                    "ic95_inf",
+                    "ic95_sup",
+                    "precision",
+                    "recall",
+                    "granularidad",
+                ]
+            ]
+        ),
         "## Diagnóstico: mejor variante por conjunto de señales (optimista, no selecciona nada)",
         _tabla_md(mejores),
-    ]  # fmt: skip
+    ]
     (corrida.dir / "reporte.md").write_text("\n\n".join(texto) + "\n", encoding="utf-8")
     return corrida.dir

@@ -32,24 +32,30 @@ _VECTORIZADORES = {
     "pos": HashingVectorizer(
         analyzer="char", ngram_range=(1, 2), lowercase=False, n_features=2**10, **_comun
     ),
-    "func": CountVectorizer(
-        vocabulary=sorted(ENGLISH_STOP_WORDS), token_pattern=r"(?u)\b\w+\b"
-    ),
+    "func": CountVectorizer(vocabulary=sorted(ENGLISH_STOP_WORDS), token_pattern=r"(?u)\b\w+\b"),
     "punt": CountVectorizer(
         analyzer="char", vocabulary=list(",.;:!?\"'“”‘’()-—…*"), lowercase=False
     ),
     "funcsec": HashingVectorizer(
-        analyzer="word", token_pattern=r"\S+", ngram_range=(1, 3), n_features=2**18,
-        lowercase=False, **_comun,
+        analyzer="word",
+        token_pattern=r"\S+",
+        ngram_range=(1, 3),
+        n_features=2**18,
+        lowercase=False,
+        **_comun,
     ),
     "mascara": HashingVectorizer(
-        analyzer="word", token_pattern=r"\S+", ngram_range=(1, 3), n_features=2**18,
-        lowercase=False, **_comun,
+        analyzer="word",
+        token_pattern=r"\S+",
+        ngram_range=(1, 3),
+        n_features=2**18,
+        lowercase=False,
+        **_comun,
     ),
     "pos3": HashingVectorizer(
         analyzer="char", ngram_range=(3, 3), n_features=2**15, lowercase=False, **_comun
     ),
-}  # fmt: skip
+}
 _nlp = None
 
 

@@ -1,3 +1,5 @@
+"""Pruebas del método evaluado: grupos de rasgos, particiones y pliegues por autor."""
+
 import json
 
 import numpy as np
